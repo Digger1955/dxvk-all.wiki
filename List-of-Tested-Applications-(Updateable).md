@@ -1,0 +1,28 @@
+# List of Tested Applications (Updateable):
+
+List of Applications that have been tested (i.e. completed) by Digger1955 with all performance tweaks that are mentioned in [Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#performance-tweaks) applied, if not specified otherwise. Application version and/or application engine are specified where possible.
+
+## D3D8:
+
+|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| WarCraft 3                                    | 1.26a                     |                      |                                                                               |
+
+## D3D9:
+
+|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911   | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`  |
+
+## D3D10:
+
+|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+
+## D3D11:
+
+|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| Final Fantasy XV                              | SteamDB 6575095           | Luminous Engine      |                                                                               |
+| Back4Blood                                    | SteamDB 14216215          | Unreal Engine 4.25   |                                                                               |
+| Tunguska: The Visitation                      | 1.94 - SteamDB 18254301   | Unity Engine         |                                                                               |
