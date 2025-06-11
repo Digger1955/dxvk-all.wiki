@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-## Q: Why LTO is not applied in LLVM and GCC builds?
+## Q: Why LTO is not applied in GCC builds?
 
 ### A: *Reasons:*
 
