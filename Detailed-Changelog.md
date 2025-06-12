@@ -3,8 +3,8 @@
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
 It consists of:
- - DXVK-GPLALL-GCC-Universal 2.6.1-4
- - DXVK-GPLALL-GCC-Universal-AVX2 2.6.1-4
+ - DXVK-GPLALL-GCC-WinMacLinux 2.6.1-4
+ - DXVK-GPLALL-GCC-WinMacLinux-AVX2 2.6.1-4
  - DXVK-GPLALL-MSVC-Windows 2.6.1-4
  - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG 2.6.1-4
  - DXVK Native-GPLALL-GCC 2.6.1-4
