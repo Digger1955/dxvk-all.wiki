@@ -1,15 +1,5 @@
 # Frequently Asked Questions (FAQ)
 
-## Q: Why LTO is not applied in GCC builds?
-
-### A: *Reasons:*
-
-1. In order to use any DXVK build with LTO on Linux/Mac, [Wine must be compiled with LTO](https://github.com/doitsujin/dxvk/issues/1473) - specifcally, at least `wine/libwinecrt0.a`. 
-
-2. Static libraries built with clang LTO or LTO-thin are not understandable by GCC and vice versa: static libraries built by GCC with LTO are not understandable by clang.
-
-3. State of LTO implementation in GCC leaves much to be desired.
-
 ## Q: Why GPL is disabled by default?
 
 ### A: *Reasons:*
