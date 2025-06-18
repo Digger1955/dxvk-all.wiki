@@ -14,11 +14,11 @@
 
 **Note**: GPL is disabled by default since 2.6.1-4. GPL still can be enabled by setting `dxvk.enableGraphicsPipelineLibrary = True` in `dxvk.conf`.
 
-## Q: Why there is no AVX512 (x86-64-v4) build?
+## Q: Why there is no `AVX512` (`x86-64-v4`) build?
 
 ### A: *Reasons:*
 
-1. DXVK code is hard to vectorize for any C/C++ compiler. DXVK-GPLALL-AVX2-AMD64 branch, ver. 2.6.1-5, MSVC build log:
+1. DXVK code is hard to vectorize for any C/C++ compiler. `DXVK-GPLALL-AVX2-AMD64` branch, ver. 2.6.1-5, MSVC build log:
 
 ```
 src\util\util_string.h(113) : info C5002: loop not vectorized due to reason '500'
@@ -35,9 +35,9 @@ src\d3d11\d3d11_context.cpp(4880) : info C5012: loop not parallelized due to rea
 ```
 and etc... Log size is 22 MB. 
 
-2. AVX512 instruction set works best only on CPUs with 512 bit datapath. The only such consumer CPUs are AMD Zen 5. And even on them any use of AVX512 instructions leads to [severe downclocking](https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/#power_transitions), which will lead to lower in-game performance, especially in stock.
+2. `AVX512` instruction set works best only on CPUs with 512 bit datapath. The only such consumer CPUs are AMD Zen 5. And even on them any use of `AVX512` instructions leads to [severe downclocking](https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/#power_transitions), which will lead to lower in-game performance, especially in stock.
 
-3. DXVK-GPLALL developers do not have CPUs with AVX512 support, so they cannot test such builds. Untested builds will not be provided.
+3. DXVK-GPLALL developers do not have CPUs with `AVX512` support, so they cannot test such builds. Untested builds will not be provided.
 
-4. GCC-MinGW toolchain has a known bug, which leads to crashes in applications, when DXVK is compiled with AVX2 with more than 128 bit datapath and optimizations.
+4. GCC-MinGW toolchain has a known bug, which leads to crashes in applications, when DXVK is compiled with `AVX2` with more than 128 bit datapath and optimizations.
 
