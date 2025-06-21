@@ -39,5 +39,4 @@ and etc... Log size is 22 MB.
 
 3. DXVK-GPLALL developers do not have CPUs with `AVX512` support, so they cannot test such builds. Untested builds will not be provided.
 
-4. GCC-MinGW toolchain has a known bug, which leads to crashes in applications, when DXVK is compiled with `AVX2` with more than 128 bit datapath and optimizations.
-
+4. GCC-MinGW toolchain has a known bug, which leads to crashes in applications, when DXVK is compiled with `AVX2` with more than 128 bit datapath and optimizations. It is [acknowledged](https://github.com/doitsujin/dxvk/commit/d2c8e54d04b970342293e565377b8431b0bbe3fa) by upstream DXVK developers.
