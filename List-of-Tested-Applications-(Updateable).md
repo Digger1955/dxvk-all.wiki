@@ -25,4 +25,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
 | Final Fantasy XV                              | SteamDB 6575095           | Luminous Engine      |                                                                               |
 | Back4Blood                                    | SteamDB 14216215          | Unreal Engine 4.25   |                                                                               |
-| Tunguska: The Visitation                      | 1.94 - SteamDB 18254301   | Unity Engine         |                                                                               |
+| Tunguska: The Visitation                      | 1.94 - SteamDB 18254301   | Unity Engine 2019.4  |                                                                               |
+| Dragon Quest XI S - Definitive Edition        | SteamDB 6291077           | Unreal Engine 4.18   |                                                                               |
+| MechWarrior 5: Mercenaries                    | 1.1.361 - SteamDB 14135168| Unreal Engine 4.26.2 |                                                                               |
+| Ace Combat 7: Skies Unknown                   | SteamDB 9855922           | Unreal Engine 4.18   |                                                                               |
