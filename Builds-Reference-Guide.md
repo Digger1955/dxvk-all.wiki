@@ -16,11 +16,11 @@ The purpose of this guide is to explain difference between various builds of `DX
 
       - Recommended build, if you have: 
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Skylake: `SSE2-O2-LTCG`
+        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O2-LTCG`
 
-        b) AMD Zen or newer: `AVX2-O2-LTCG-AMD64`
+        b) AMD CPU, such as AMD Zen (Zen1) and newer: `AVX2-O2-LTCG-AMD64`
 
-        c) Intel Skylake or newer: `SSE4.2-O2-LTCG-INTEL64`
+        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O2-LTCG-INTEL64`
 
   - Compiler: `GCC`
 
@@ -28,11 +28,11 @@ The purpose of this guide is to explain difference between various builds of `DX
 
       - Recommended build, if you have: 
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Skylake: `SSE2-O3-LTO`
+        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O3-LTO`
 
-        b) AMD Zen or newer: `SSE4.2-O3-LTO-GENERIC`
+        b) AMD CPU, such as AMD Zen (Zen1) and newer: `SSE4.2-O3-LTO-GENERIC`
 
-        c) Intel Skylake or newer: `SSE4.2-O3-LTO-INTEL`
+        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O3-LTO-INTEL`
 
 ## `DXVK Native-GPLALL`
 
@@ -42,10 +42,10 @@ Use case - Development of native or port application.
 
     - Operating System - depends on target of native or port application.
 
-      - Recommended build, if you have:
+      - Recommended build, if you target:
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Skylake: `SSE2-O3-LTO`
+        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O3-LTO`
 
-        b) AMD Zen or newer: `SSE4.2-O3-LTO-GENERIC`
+        b) Any up-to-date CPU, such as AMD Zen (Zen1) and newer, or Intel Haswell and newer: `SSE4.2-O3-LTO-GENERIC`
 
-        c) Intel Skylake or newer: `SSE4.2-O3-LTO-INTEL`
+        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O3-LTO-INTEL`
