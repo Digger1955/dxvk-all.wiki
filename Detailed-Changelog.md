@@ -1,3 +1,25 @@
+## DXVK-GPLAsync-LowLatency 2.7-1 (DXVK-GPLALL 2.7-1)
+
+Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.7-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.7-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.7-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O2-LTCG 2.7-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG-AMD64 2.7-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O2-LTCG-INTEL64 2.7-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.7-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.7-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.7-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+- Adjusted and implemented upstream DXVK change to HUD `devinfo` format.
+  - _Reason:_ New `devinfo` format is better for Linux/MacOS and tolerable on Windows.
+
 ## DXVK-GPLAsync-LowLatency 2.6.1-6 (DXVK-GPLALL 2.6.1-6)
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
