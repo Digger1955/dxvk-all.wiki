@@ -16,7 +16,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `dxvk.enableAsync = True`
 
-#### `dxvk.gplAsyncCache`
+#### `dxvk.gplAsyncCache` (DXVK 2.6.x only)
 
 This option enables or disables fixes for DXVK state cache that allow to use both Async and GPL together or separately. It is always useful for Async and it can be useful for GPL depending on game.
 
@@ -32,17 +32,23 @@ Supported values: `True`, `False`
 
 Frame pacing mode managing CPU-GPU synchronization.
 
- - `"max-frame-latency"` provides stable latency in the GPU-limit as long as GPU render times are stable. Latency generally is higher but offers great visual smoothness.
+ - `"max-frame-latency"` provides stable latency in the GPU-limit as long as GPU render times are stable. Latency generally is higher but offers great visual smoothness. 
+`"max-frame-latency"` is the behaviour of upstream dxvk. Frame `i` won't start as long as frame `(i-1)-x` isn't finished, where `x` is the value of `dxgi.maxFrameLatency` / `d3d9.maxFrameLatency`. This pacing usually looks smooth, but has latency issues when GPU bound. Optimized for highest fps.
 
- - `"low-latency"` provides lower latency in the GPU-limit and can be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`.
+ - `"min-latency"` possibly provides the lowest latency (low-latency can be quicker in some situations), and offers less fps in the GPU-limit due to stalling the GPU between frames. Generally not recommended, but helpful to get insights to fine-tune the low-latency mode and possibly is useful for running games in the CPU-limit. 
+`"min-latency"` is essential like `max-frame-latency-0` (not selectable for the mode above), which means the start of a frame will wait until the previous one is finished. CPU/GPU no longer overlap during the transition from one frame to another and thus a lot of fps are sacrificed for prioritizing low latency. This mode is generally not recommended, but might be useful to get insights.
 
- - `"min-latency"` possibly provides the lowest latency (low-latency can be quicker in some situations), and offers less fps in the GPU-limit due to stalling the GPU between frames. Generally not recommended, but helpful to get insights to fine-tune the low-latency mode and possibly is useful for running games in the CPU-limit.
+ - `"low-latency"` provides lower latency in the GPU-limit and can be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`. 
+`"low-latency"` is the default mode: It combines high fps throughput with excellent game responsiveness and low input lag. Looking at a scale of a few seconds, pacing is usually more accurate in time than `max-frame-latency` since latency variations are minimized, especially when moving in and out of the GPU limit and when GPU frametimes vary a lot while being GPU bound. Looking at the pacing frame by frame, this mode relies on the game providing stable frame times for smoothness. When the game generates occasional stutters, these are filtered out nicely such that they don't interfere with the presentation of the other frames.
+
+- `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz VRR display, then option must be `"low-latency-vrr-360"`. **Important:** Care has to be taken that the system is configured such that the display is indeed using a variable refresh rate, otherwise this mode won't work properly.
+`"low-latency-vrr-x"` enhances the `"low-latency"` mode by taking v-blank information into account, which prevents additional v-sync buffering latency. This mode automatically enables v-sync to get informed when v-blanks are happening. It will make the pacer predict future v-blanks based on the given refresh rate of `x` Hz. Replace `x` with the refresh rate of your monitor. This mode works with x11-flip and native Wayland (can be enabled in Wine via `DISPLAY= `), but cannot work on Xwayland because v-blank information is not available there (tested on Nvidia).
 
 `"low/min-latency"` also supports its own fps-limiting enabled via common variables.
 
 **Default** value: `dxvk.framePace = "low-latency"`
 
-Supported values: `"max-frame-latency"`, `"low-latency"`, `"min-latency"`
+Supported values: `"max-frame-latency"`, `"min-latency"`, `"low-latency"` and `"low-latency-vrr-x"`, where `x` is VRR display refresh rate.
 
 **Recommended** value: `dxvk.framePace = "low-latency"`
 
@@ -56,7 +62,13 @@ Observations from Digger1955's own testing:
 
 #### `dxvk.lowLatencyOffset`
 
-Allows fine-tuning the `"low-latency"` frame pacing mode. Positive values make a frame begin later which might improve responsiveness, although only very slightly, but may be relevant for edge cases. Negative values make a frame begin earlier which might improve fps. Values are given in microseconds.
+Allows fine-tuning the `"low-latency"` frame pacing mode. Positive value will make frames start later by the given amount (in microseconds), which make it less likely to run into buffering and thus may improve latency. Positive value might improve responsiveness, although only very slightly, but may be relevant for edge cases. Negative values will make frames start earlier by the given amount (in microseconds), and thus those frames will more likely run into buffering, which in turns may increase fps.
+
+In other words, this option has an effect on the percentage of frames which go into GPU buffering and/or v-sync buffering. A value of zero will make 50% of frames go (mostly slightly) into buffering, since for most games, the prediction is so accurate that it will average out to 0 microseconds.
+
+For 360 fps gameplay, you may want to experiment with values in the range of -100 to 100. For less fps, you may want to use larger values respectively.
+
+The offset is applied after predictions have been made to align the frame, but doesn't affect fps limiting.
 
 **Default** value: `dxvk.lowLatencyOffset = 0`
 
@@ -66,7 +78,7 @@ Observations from Digger1955's own testing:
 
 1. It is **NOT RECOMMENDED** to set positive values for `dxvk.lowLatencyOffset` option, because setting such values significantly degrades performance and image smoothness for small (if any) improvement to input delay.
 
-2. It is recommended to try negative values for `dxvk.lowLatencyOffset` option, because setting such values improves performance and image smoothness for small (if any) penalty to input delay. Usually:
+2. It is recommended to try negative values for `dxvk.lowLatencyOffset` option, because setting such values improves performance and image smoothness for small (if any) penalty to input delay. Usually for 60 Hz refresh rate display:
 
   - For best performance/delay ratio recommended value is `dxvk.lowLatencyOffset = 0`
 
@@ -80,9 +92,15 @@ Observations from Digger1955's own testing:
 
 Determines whether a frame is allowed to begin before finishing processing the cpu-part of the previous one, when low-latency frame pacing is used. Snappiness may be improved when disallowing overlap. On the other hand, this might also decrease fps in certain cases.
 
+In case a game is generating a very high load (or specific load) on dxvk's CS thread (see `DXVK_HUD=cs`), setting `dxvk.lowLatencyAllowCpuFramesOverlap = False` will prevent the CS thread queue from creating additional latency. 
+
+By default, this option is set to `True`, because setting it to `False` can lead to certain type of stutters being magnified, for example from shader compiling, which can lead to strong fps loss in those cases.
+
 **Default** value: `dxvk.lowLatencyAllowCpuFramesOverlap = True`
 
 Supported values: `True`, `False`
+
+**Note:** Since DXVK-GPLALL has `dxvk.enableAsync = True` by default, it is recommended to try `dxvk.lowLatencyAllowCpuFramesOverlap = False`
 
 Observations from Digger1955's own testing:
 
@@ -210,6 +228,12 @@ On Windows 10/11, if you are not using HDR or Variable Refresh Rate (VRR) or app
 
 Enables frame rate limiter. The main purpose of this is to work around bugs in games that have physics or other simulation tied to their frame rate, but do not provide their own limiter.
 
+Fps limiting is very helpful when used together with VRR to give the pacing enough space to not hit the v-sync buffering. For 240 Hz VRR, a limit of about 225 fps is recommended, and similarly for other refresh rates. Finding the best fps-limit for VRR will require some testing and also depends on the game and how much frametime variation it generates on the user's system. 
+
+Fps limiting is also useful in other modes to improve consistency and/or to save power. Limiting in the low-latency modes is tightly integrated into the frame pacing and is strongly recommended to be used in place of most ingame limiters. 
+
+If setting an fps limit so low that it will bore your GPU, this may result in your driver's heuristic clocking down the GPU, which can cause the latency to quadruple if you are unlucky. So you may want to watch out for that and take appropriate measures if desired.
+
 **Default** value: `dxgi.maxFrameRate = 0` (for D3D11/D3D10 applications) and `d3d9.maxFrameRate = 0` (for D3D9/D3D8 applications)
 
 Supported values:
@@ -220,7 +244,7 @@ Supported values:
 
  -  n: Limit to n frames per second.
 
-**IMPORTANT:** it is not recommended to use DXVK frame rate limiter for GPU drivers that do not have `VK_KHR_present_id` and `VK_KHR_present_wait` extensions. Set `dxgi.maxFrameRate = -1` and `d3d9.maxFrameRate = -1`, and use another way to limit FPS. If you will use DXVK frame rate limiter without aforementioned extensions, it will lead to **SEVERE** frame pacing issues (in some applications it affects other methods of FPS limiting too). 
+**IMPORTANT:** Using DXVK frame rate limiter with GPU drivers that do not have `VK_KHR_present_id` and `VK_KHR_present_wait` extensions, and FPS limit lower than your display refresh rate, can lead to **SEVERE** frame pacing issues. You can try to resolve these issues, by setting `dxgi.maxFrameRate = -1` and `d3d9.maxFrameRate = -1`, and use another way to limit FPS, but in some applications (Unreal Engine 4 applications, for example), it affects other methods of FPS limiting too.
 
 ### Performance Tweaks
 
