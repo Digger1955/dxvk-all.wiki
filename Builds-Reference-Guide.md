@@ -6,13 +6,13 @@ The purpose of this guide is to explain difference between various builds of `DX
 
 [CPU Database](https://www.techpowerup.com/cpu-specs/) - to check CPU instructions support.
 
-[MSVC Redistributable Runtimes](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) - for Windows users only, to update MSVC to the latest version.
+[MSVC Redistributable Runtimes](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) - to update MSVC to the latest version.
 
 ## `DXVK-GPLALL`
 
   - Compiler: `MSVC`
 
-    - Operating System: `Windows`
+    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide/_edit#important-note-about-msvc-builds)
 
       - Recommended build, if you have: 
 
@@ -33,6 +33,10 @@ The purpose of this guide is to explain difference between various builds of `DX
         b) AMD CPU, such as AMD Zen (Zen1) and newer: `SSE4.2-O3-LTO-GENERIC`
 
         c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O3-LTO-INTEL`
+
+### **IMPORTANT NOTE ABOUT `MSVC` BUILDS:**
+
+It is possible to use `MSVC` builds of `DXVK` on `Linux` systems with `Wine` and they might be more performant than `GCC` builds - [Proof](https://flightlessmango.com/games/25831/logs/681). But in order to use `MSVC` builds of `DXVK-GPLALL` on `Linux` systems the user must have latest [MSVCRT](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) in their `Wine` prefix.
 
 ## `DXVK Native-GPLALL`
 
