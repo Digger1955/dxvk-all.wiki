@@ -1,3 +1,131 @@
+## DXVK-GPLAsync-LowLatency 2.6.3-1 (DXVK-GPLALL 2.6.3-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.3-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.3-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.3-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O2-LTCG 2.6.3-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG-AMD64 2.6.3-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O2-LTCG-INTEL64 2.6.3-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.3-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.3-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.3-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+**IMPORTANT:** DXVK-GPLALL 2.6.x version will be maintained for GPUs/drivers that do not have `VK_KHR_maintenance5` and/or `maxPushConstantsSize=256`. Commits from DXVK, DXVK GPLAsync and DXVK Low Latency will be ported to DXVK-GPLALL 2.6.x, if possible. Also, DXVK-GPLALL 2.6.x will be recompiled from time to time, when new compiler versions with significant improvements are out.
+
+First maintenance release of DXVK-GPLALL 2.6.x branch. Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+- Enabled additional optimization (`/Qpar`) for MSVC SSE2-optimized (`/arch:SSE2`) builds of DXVK-GPLALL to futher increase performance in CPU-bound situations, speed ​​up shader compilation. - Author - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases)
+  - Note: `/Qpar-report:2` and `/Qvec-report:2` for MSVC builds are enabled for logging purposes and do not affect runtime performance in any way.
+
+**List of ported and adapted upstream DXVK commits**:
+  - Note: The most significant and important change is [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989) PR with all fixes for it and defragmentation for Intel Battlemage GPUs
+
+[9afa095](https://github.com/doitsujin/dxvk/commit/9afa095c1212335bceaf5f82eaa7eb4d3863af72) - [d3d9] Fix GetAvailableTextureMem
+
+[06e5081](https://github.com/doitsujin/dxvk/commit/06e5081f32d26abba50f6590af6f5271fceb7a05) - [d3d9] Clarify vendor hack support
+
+[f4e67e5](https://github.com/doitsujin/dxvk/commit/f4e67e53611dc72c39f5a29ac5a7af368d4db720) - [d3d9] Don't change offset when skipping binding null VB
+
+[fe6a45e](https://github.com/doitsujin/dxvk/commit/fe6a45e43fe7dbd24b4626dac32cd9fa6cf6e7fe) - [d3d9] Only show unsupported vendor hack warnings once
+
+[0038671](https://github.com/doitsujin/dxvk/commit/0038671753f083d03a152a2da6250f48cac42a6b) - [dxvk] Fall back to system memory when exceeding vram budget - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[d10abad](https://github.com/doitsujin/dxvk/commit/d10abadb68e7039c24e9dcdea94e58f00065150e) - [dxvk] Move resource allocator pointer to base class - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[4ecaa93](https://github.com/doitsujin/dxvk/commit/4ecaa932052b7cff8a2ad522080805df54068f35) - [dxvk] Allow passing null storage to relocation list - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[d7251f9](https://github.com/doitsujin/dxvk/commit/d7251f9b2ef3b749a0c191d8ea6b98567f151d31) - [dxvk] Migrate resources from system memory to VRAM on use - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[1cf8bb0](https://github.com/doitsujin/dxvk/commit/1cf8bb0bd82cafb981c5883312f4f592b9f6a420) - [dxvk] Periodically evict resources when under memory pressure - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[8c32bef](https://github.com/doitsujin/dxvk/commit/8c32befb20c9c966a5d113f3cdc0058b93b159e0) - [dxvk] Do not try to reclaim chunks from other memory pools - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[cb92aee](https://github.com/doitsujin/dxvk/commit/cb92aee3c4b9a0b12aacbe2b881b00655b38e5a1) - [dxvk] Introduce new "move" access type - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[6a78506](https://github.com/doitsujin/dxvk/commit/6a785068f4299c6f84fd350a1289b6400d32a7ab) - [dxvk] Add config option to override memory budget - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[9640b39](https://github.com/doitsujin/dxvk/commit/9640b3943f21972d112a8adeb343c57617671545) - [dxvk] Also defrag fallback memory types - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[7668000](https://github.com/doitsujin/dxvk/commit/76680001a1208ca4d0f0621267caa13d28beda09) - [dxvk] Add proper heap property to enforce memory budget - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[8ea8093](https://github.com/doitsujin/dxvk/commit/8ea8093dd12f5468719901056b0cf58dea51b8ec) - [dxvk] Also defrag chunks that resources get evicted from - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[39ccbc1](https://github.com/doitsujin/dxvk/commit/39ccbc16fcfa80b8266faa280c1950a58bcd3462) - [hud] Separate fallback chunks from mapped chunks - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[680bf24](https://github.com/doitsujin/dxvk/commit/680bf24ffd9ab20a32e23cc1098aead04221ec78) - [dxvk] Only consider one heap for device-local memory allocations - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[d51422e](https://github.com/doitsujin/dxvk/commit/d51422e0b0ca832768153ce71c1a572b25df1677) - [dxvk] Be less aggressive about defragmenting fallback memory - [Resource eviction](https://github.com/doitsujin/dxvk/pull/4989)
+
+[dedeee1](https://github.com/doitsujin/dxvk/commit/dedeee19498c796746bc11480975ea0084476e3c) - [d3d9/dxgi] Add a force refresh rate config option - [[d3d9/dxgi] Add a force refresh rate config option](https://github.com/doitsujin/dxvk/pull/4991)
+
+[78eded8](https://github.com/doitsujin/dxvk/commit/78eded8459d343acdc7215f1ac43a992ed725eec) - [d3d8] Optimize D3D8 adapter format caching - [[d3d9/dxgi] Add a force refresh rate config option](https://github.com/doitsujin/dxvk/pull/4991)
+
+[2316680](https://github.com/doitsujin/dxvk/commit/23166803a479def92b9bb55f263b037a33e7f823) - [util] Disable direct image mapping for LEGO City Undercover
+
+[21e1d92](https://github.com/doitsujin/dxvk/commit/21e1d92c969872e3d40b2d836fec18f8ed664d78) - [dxvk] Fix layers crashing when passing null swapchain to vkDestroySwapchainKHR
+
+[f1b60fd](https://github.com/doitsujin/dxvk/commit/f1b60fd9228fd97cea666deadf4c705f12def47f) - [dxvk] Keep roughly 1% of device-local memory heaps unused
+
+[cb44610](https://github.com/doitsujin/dxvk/commit/cb446100e7945c964437a26c25f0424fc44fd0f5) - [util] Don't error out for otherwise unknown CPU architectures
+
+[d2c8e54](https://github.com/doitsujin/dxvk/commit/d2c8e54d04b970342293e565377b8431b0bbe3fa) - [dxvk] Error out at build time if AVX is enabled
+
+[d2ee3ff](https://github.com/doitsujin/dxvk/commit/d2ee3ffea0485b5ca282a9a38c47262a40d2c6e7) - [d3d9] Remove support for d3d9ex specific depth formats
+
+[389702c](https://github.com/doitsujin/dxvk/commit/389702c0997c6587538c6ed9963a0756fcdb0f54) - [dxvk] Enable memory defragmentation on Intel Battlemage GPUs
+
+[f6d790e](https://github.com/doitsujin/dxvk/commit/f6d790eac2aec2211add89d36b51620b643686d1) - [util] Fix black screen on return from the A.I.M. options window
+
+[5270f64](https://github.com/doitsujin/dxvk/commit/5270f64d5af7b731ef6deb79b198b27d399aaf2c) - [spirv] Exclude unique types from type look-up
+
+[e668e33](https://github.com/doitsujin/dxvk/commit/e668e335e4f92abef277e98311bb16fc27ca6c4d) - [d3d9] Remove the forceSwapchainMSAA option
+
+[9c5c310](https://github.com/doitsujin/dxvk/commit/9c5c310a40bb4cb9546d2e73cc9ec4a2a3364d80) - [util] Don't count losable resources for Astebreed
+
+[dd46e48](https://github.com/doitsujin/dxvk/commit/dd46e48bb572a240754656036d1f772aa3f9624f) - [util] disable d3d9.textureMemory for Dungeon Lords
+
+[fae0af9](https://github.com/doitsujin/dxvk/commit/fae0af9c484a28ed30ff0d6fe0d78d24e56a282f) - [util] Disable losable resource tracking for SFC3
+
+[c2d59b0](https://github.com/doitsujin/dxvk/commit/c2d59b066021e729922f56d73cce9e8bf1c4686a) - [util] Hide Nvidia GPU for Wargame: European Escalation
+
+[24fcf38](https://github.com/doitsujin/dxvk/commit/24fcf3817ed5dd815f2e4d28c2f3cdc24238e60a) - [util] Splinter Cell config option tweaks
+
+[5c40598](https://github.com/doitsujin/dxvk/commit/5c40598972219d5476f6d45dec1060d8f5820328) - [util] Add configs for GTR - FIA GT Racing Game
+
+[2ac295f](https://github.com/doitsujin/dxvk/commit/2ac295f7df43e9e85f838f04d91a131cf7fe6d73) - [util] Enable deviceLossOnFocusLoss for Test Drive Unlimited 2
+
+[e940893](https://github.com/doitsujin/dxvk/commit/e940893bdc00c3f76529bd05df4616d90ddb2444) - [util] Explicitly flush log stream
+
+[b8db71b](https://github.com/doitsujin/dxvk/commit/b8db71be68f0392c867a670b8b6713df91330317) - [dxgi] Support presenting swap chains without a window
+
+[35aa75e](https://github.com/doitsujin/dxvk/commit/35aa75e68af0927ad5860eb69a5411a08adc20dd) - [d3d9] Only fail on DISCARD|READONLY locks of D3DPOOL_DEFAULT resources
+
+[629a5f0](https://github.com/doitsujin/dxvk/commit/629a5f0d2bb8f7d7241833cfcd1a9d9032c3bfe0) - [util] Enable d3d9.hideNvidiaGpu for Perilous Warp
+
+[6a5544f](https://github.com/doitsujin/dxvk/commit/6a5544f03419689e23df4fe79a6fd649f48a3902) - [dxvk] Fix isoline tessellation enum order
+
+**Ported D3D8 part and `d3d9_bridge` of upstream DXVK commits**:
+
+[118094c](https://github.com/doitsujin/dxvk/commit/118094c0b3e8507868f8c1e30c0b59fb16130c35) - [d3d8/9] General and format helpers cleanup
+
+[6847d00](https://github.com/doitsujin/dxvk/commit/6847d00387f4618f0ef06ff47b0988c59914dbed) - [d3d8/9] Clean up CheckDeviceFormat and CreateImageSurface formats
+
+**List of ported and adapted DXVK Low Latency commits**: 
+
+[c29abbe](https://github.com/netborg-afps/dxvk/commit/c29abbed7b756432d307aae6429f013b989d6c59) - [dxvk] Collect GPU and V-Sync buffer stats - [[hud] Latency Details: Show GPU buffer, V-Sync buffer, etc.](https://github.com/netborg-afps/dxvk/pull/4)
+
+[6d40102](https://github.com/netborg-afps/dxvk/commit/6d40102b5605755e2581244a46b06d09158e1e56) - [hud] Add latency details - [[hud] Latency Details: Show GPU buffer, V-Sync buffer, etc.](https://github.com/netborg-afps/dxvk/pull/4)
+
+[cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247) - [dxvk] Track frame pacing buffer stats only on demand - [[hud] Latency Details: Show GPU buffer, V-Sync buffer, etc.](https://github.com/netborg-afps/dxvk/pull/4)
+
+
 ## DXVK-GPLAsync-LowLatency 2.7-2 (DXVK-GPLALL 2.7-2)
 
 Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit 1b5f3ac](https://github.com/netborg-afps/dxvk/commit/1b5f3ac6b451ec405722ea6e52988cd22bb74b19).
@@ -16,8 +144,6 @@ It consists of:
  - dxvk.conf
 
 **Release Notes:**
-
-**IMPORTANT:** DXVK-GPLALL 2.6.x version will be maintained for GPUs/drivers that do not have `VK_KHR_maintenance5` and/or `maxPushConstantsSize=256`. Commits from DXVK, DXVK GPLAsync and DXVK Low Latency will be ported to DXVK-GPLALL 2.6.x, if possible. Also, DXVK-GPLALL 2.6.x will be recompiled from time to time, when new compiler versions with significant improvements are out.
 
 - Lowered number of required draw calls for render target, after which asynchronous pipeline compilation for corresponding shader will be enabled, which leads to lower peak CPU load during shader compilation process, which leads to less stutters in both amount and longevity. - Author - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases), scientific info - [Britt Yazel](https://gitlab.com/Ph42oN/dxvk-gplasync/-/merge_requests/12#note_2632543876)
   - Based on tests results `m_rtBindingFrameCount` was changed from `m_rtBindingFrameCount >= 5` to `m_rtBindingFrameCount >= 2`.
