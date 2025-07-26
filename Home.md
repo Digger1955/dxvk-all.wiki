@@ -1,6 +1,6 @@
 ## Welcome to the DXVK-GPLAsync-LowLatency (DXVK-GPLALL) wiki!
 
-Vulkan-based implementation of D3D8, D3D9, D3D10, D3D11 with improvements for real-world usage.
+Vulkan 1.3-based implementation of D3D8, D3D9, D3D10, D3D11 with "Async" and "Low Latency" features for real-world usage.
 
 ### Useful Links:
 
