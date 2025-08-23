@@ -1,6 +1,8 @@
 # Builds Reference Guide
 
-The purpose of this guide is to explain difference between various builds of `DXVK-GPLALL` and to provide recommendations on which build type to use depending on use case, OS and CPU. 
+The purpose of this guide is to explain difference between various builds of `DXVK-GPLALL` and to provide recommendations on which build type to use depending on use case, OS and CPU.
+
+Builds that are provided are the most efficient (highest perormance with lowest power draw) for every target Compiler+OS+CPU.
 
 ### **Useful Links**:
 
