@@ -16,7 +16,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `dxvk.enableAsync = True`
 
-#### `dxvk.gplAsyncCache` (DXVK 2.6.x only)
+#### `dxvk.gplAsyncCache` (DXVK-GPLALL 2.6.x and DXVK-GPLALL 2.7-3 only)
 
 This option enables or disables fixes for DXVK state cache that allow to use both Async and GPL together or separately. It is always useful for Async and it can be useful for GPL depending on game.
 
@@ -223,6 +223,10 @@ Supported values: `True`, `False`
 **Recommended** value: `dxvk.allowFse = False`
 
 On Windows 10/11, if you are not using HDR or Variable Refresh Rate (VRR) or application specifically does not require Fullscreen mode - it is recommended to leave it at default value, because in new Windows versions WDDM and DWM are optimised for Fullscreen Borderless and Windowed modes, but not for Exclusive Fullscreen mode.
+
+Also, the Exclusive Fullscreen mode can be dangerous on application's first launch, because, if application on its first launch fails to properly autodetect your display parameters (happens all the time to old D3D8/D3D9 games and even some newer D3D11 games) - this can lead to GPU driver crash in some cases.
+
+It is recommended to check the effect of `dxvk.allowFse = True` after configuring the application's display settings.
 
 #### `dxgi.maxFrameRate`/`d3d9.maxFrameRate`
 
