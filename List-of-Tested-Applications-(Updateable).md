@@ -30,3 +30,4 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | MechWarrior 5: Mercenaries                    | 1.1.361 - SteamDB 14135168| Unreal Engine 4.26.2 |                                                                               |
 | Ace Combat 7: Skies Unknown                   | SteamDB 9855922           | Unreal Engine 4.18   |                                                                               |
 | Chains of Freedom                             | 1.0.3 - SteamDB 18894568  | Unity Engine 2022.3  |                                                                               |
+| Red Solstice 2: Survivors                     | 2.999 - SteamDB 12546450  | Unreal Engine 4.27.2 |                                                                               |
