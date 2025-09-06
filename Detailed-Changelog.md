@@ -1,3 +1,132 @@
+## DXVK-GPLAsync-LowLatency 2.6.4-1 (DXVK-GPLALL 2.6.4-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit d9d9c8f](https://github.com/netborg-afps/dxvk/commit/d9d9c8fea3750648a7810d0904c4b47bf5445a8e)
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.4-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.4-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.4-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O2-LTCG 2.6.4-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG-AMD64 2.6.4-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O2-LTCG-INTEL64 2.6.4-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.4-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.4-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.4-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+**IMPORTANT:** DXVK-GPLALL 2.6.x version will be maintained for GPUs/drivers that do not have `VK_KHR_maintenance5` and/or `maxPushConstantsSize=256`. Commits from DXVK, DXVK GPLAsync and DXVK Low Latency will be ported to DXVK-GPLALL 2.6.x, if possible. Also, DXVK-GPLALL 2.6.x will be recompiled from time to time, when new compiler versions with significant improvements are out.
+
+Second maintenance release of DXVK-GPLALL 2.6.x branch. Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+**List of ported and adapted upstream DXVK commits**:
+
+[3265e4a](https://github.com/doitsujin/dxvk/commit/3265e4aa43b9d3893c82b6157fafb7fa45388cb9) - [util] Remove Crysis 3 vendor override
+
+[070a0a6](https://github.com/doitsujin/dxvk/commit/070a0a668135dc308a30d7f5f3c53df0f11551d0) - [d3d9] Adjust texture memory reporting - [d3d8/9] [Assorted fixes and nits](https://github.com/doitsujin/dxvk/pull/5114)
+
+[9738d6c](https://github.com/doitsujin/dxvk/commit/9738d6c3f504ea19cf169ea561d44c1250fd48aa) - [util] Atempt to align most config profiles - [d3d8/9] [Assorted fixes and nits](https://github.com/doitsujin/dxvk/pull/5114)
+
+[1b213e8](https://github.com/doitsujin/dxvk/commit/1b213e8eb24f61c3e7628631bfb0f66df5f3ccb9) - [d3d9] Adjust DrawRect/TriPatch returns - [d3d8/9] [Assorted fixes and nits](https://github.com/doitsujin/dxvk/pull/5114)
+
+[5743ae9](https://github.com/doitsujin/dxvk/commit/5743ae96b4ff422fed8ae60855b2435e4f156084) - [d3d9] Silence GetPresentStats warn loggers - [d3d8/9] [Assorted fixes and nits](https://github.com/doitsujin/dxvk/pull/5114)
+
+[842b812](https://github.com/doitsujin/dxvk/commit/842b8128ac95f763b2096a0a784c08143fd67803) - [util] Add a custom device ID for Comanche 4 - [d3d8/9] [Assorted fixes and nits](https://github.com/doitsujin/dxvk/pull/5114)
+
+[07f0d8e](https://github.com/doitsujin/dxvk/commit/07f0d8ebab18033cbcf1aa973256d30edc3efa83) - [d3d9] Validate present parameters on calls to ResetEx - [d3d9] [Fix several Wine 9Ex tests](https://github.com/doitsujin/dxvk/pull/5103)
+
+[65f9c3e](https://github.com/doitsujin/dxvk/commit/65f9c3e3428ff203e5fcd67db5f6589ce2637f18) - [d3d9] Validate SetMaximumFrameLatency MaxLatency values - [d3d9] [Fix several Wine 9Ex tests](https://github.com/doitsujin/dxvk/pull/5103)
+
+[df0f17c](https://github.com/doitsujin/dxvk/commit/df0f17c4f073fc7aa4835d552c98e58bcf0c4f1b) - [d3d9] Don't allow D3DPOOL_MANAGED use on extended devices - [d3d9] [Fix several Wine 9Ex tests](https://github.com/doitsujin/dxvk/pull/5103)
+
+[0286e99](https://github.com/doitsujin/dxvk/commit/0286e994ee329c6a3b67d75e6f71d360984741fa) - [d3d9] Validate shader constant register count - [d3d9] [Fix several Wine 9Ex tests](https://github.com/doitsujin/dxvk/pull/5103)
+
+[61eec75](https://github.com/doitsujin/dxvk/commit/61eec75325947d3c867ff5ad7893a34c45ca9c8a) - [d3d9] Add a modeCountCompatibility config option - [d3d9] [Add a modeCountCompatibility config option](https://github.com/doitsujin/dxvk/pull/4998)
+
+[2476135](https://github.com/doitsujin/dxvk/commit/247613563d4fdcafa40033543b5a57475538dbaa) - [util] Add modeCountCompatibility for the first 2 AquaNox games - [d3d9] [Add a modeCountCompatibility config option](https://github.com/doitsujin/dxvk/pull/4998)
+
+[08c98f6](https://github.com/doitsujin/dxvk/commit/08c98f6145f88e56bf816e64a49a4165b2db9940) - [d3d11] Slience video related log spam in Overcooked AYCE
+
+[15dd702](https://github.com/doitsujin/dxvk/commit/15dd7028c26444ac08cdfc2816696e0f13579791) - [d3d9] Add some missing texture validation - [d3d9] [Texture creation cleanup + missing D3D9Ex texture creation validations](https://github.com/doitsujin/dxvk/pull/5111)
+
+[e915668](https://github.com/doitsujin/dxvk/commit/e9156681fd02fbea7806dbbad181f5c64b51514e) - [d3d9] Don't add RT usage for every offscreen surface - [d3d9] [Texture creation cleanup + missing D3D9Ex texture creation validations](https://github.com/doitsujin/dxvk/pull/5111)
+
+[835e98c](https://github.com/doitsujin/dxvk/commit/835e98cf27d39fcff3cafa6bcddd53cb8a771389) - [d3d9] Improve naming in StretchRect - [d3d9] [Texture creation cleanup + missing D3D9Ex texture creation validations](https://github.com/doitsujin/dxvk/pull/5111)
+
+[c3125fe](https://github.com/doitsujin/dxvk/commit/c3125fe454c3f29bca150decbb07565687c86c28) - [util] Hide Nvidia in Fallout New Vegas
+
+[5ef9412](https://github.com/doitsujin/dxvk/commit/5ef9412cc889a503ae838551ee69c194edd2c726) - [util] Cap Witcher 1 at 300 fps
+
+[9f39fef](https://github.com/doitsujin/dxvk/commit/9f39fef2c65142868afb68e41b238655a4a84bbf) - [util] Cap Guilty Gear at 60 fps
+
+[3425b1c](https://github.com/doitsujin/dxvk/commit/3425b1c51b3dd45b9b27457a263b5415c30fe252) - [util] Add a frame rate cap for Psi-Ops
+
+[2014db4](https://github.com/doitsujin/dxvk/commit/2014db4c181b6af2cf6539dfb3faf768eee02df5) - [d3d9] Allow using StretchRect for simple copies on 9Ex devices - [v.2.6.x Backport: TF2 fixes](https://github.com/doitsujin/dxvk/pull/5146)
+
+[8ec25ef](https://github.com/doitsujin/dxvk/commit/8ec25ef8ad5b5856ecfc8c531772a216b057401c) - [d3d9] Properly set alpha test dirty flag when changing RT - [v.2.6.x Backport: TF2 fixes](https://github.com/doitsujin/dxvk/pull/5146)
+
+[120fa71](https://github.com/doitsujin/dxvk/commit/120fa71fada4b70008b8d6476b6e9e82bf901ffc) - [d3d9] Address several d3d9Ex specific behaviors - [[d3d9] Additional d3d9Ex Wine test fixes](https://github.com/doitsujin/dxvk/pull/5146)
+
+[bb2a46c](https://github.com/doitsujin/dxvk/commit/bb2a46c6e744ca05a955c6caf5a97a8cbefdc7fe) - [d3d9] Restrict ATI2 format use - [[d3d9] Additional d3d9Ex Wine test fixes](https://github.com/doitsujin/dxvk/pull/5146)
+
+[097c1a5](https://github.com/doitsujin/dxvk/commit/097c1a5ad27d08ea435ddc6bf39ed4e3d8238bd4) - [d3d8] Don't ref D3D9 state blocks in D3D8Device::CreateStateBlock - [[d3d8] Top Spin fixes](https://github.com/doitsujin/dxvk/pull/5155)
+
+[3485312](https://github.com/doitsujin/dxvk/commit/348531223bcd6134c0d0b88e395876dc27463f86) - [util] Enforce legacy DISCARD behavior for Top Spin - [[d3d8] Top Spin fixes](https://github.com/doitsujin/dxvk/pull/5155)
+
+[d0c3cde](https://github.com/doitsujin/dxvk/commit/d0c3cdee4eca229074a9708a2ed8b3ac32d4c6c3) - [d3d9] Handle setting/getting texture palettes - [[d3d9] Handling more state-related setters/getters](https://github.com/doitsujin/dxvk/pull/5153)
+
+[ba88d0c](https://github.com/doitsujin/dxvk/commit/ba88d0cd1c71dcffa9352d15c9c4fc69e1e25b50) - [d3d9] Handle setting/getting NPatchMode - [[d3d9] Handling more state-related setters/getters](https://github.com/doitsujin/dxvk/pull/5153)
+
+[dee6649](https://github.com/doitsujin/dxvk/commit/dee664963a1c640def119ee397353e5d79358fd2) - [d3d9] Return 0 on calls to GetGPUThreadPriority - [[d3d9] Handling more state-related setters/getters](https://github.com/doitsujin/dxvk/pull/5153)
+
+[46488ce](https://github.com/doitsujin/dxvk/commit/46488ce22c9b0d6839b6c88dbf12528fcae16be9) - [d3d8] Use Set/GetNPatchMode for D3DRS_PATCHSEGMENTS - [[d3d9] Handling more state-related setters/getters](https://github.com/doitsujin/dxvk/pull/5153)
+
+[448fd8f](https://github.com/doitsujin/dxvk/commit/448fd8fa081e14b2241c723e9226e61c8899f0a6) - [util] Track memory use for Alone in the Dark
+
+[bcb0abd](https://github.com/doitsujin/dxvk/commit/bcb0abde99af4c86b9662309b40f6d6e98b72cae) - [util] Set cachedDynamicResources for Everybody's Gone to the Rapture
+
+[1e1551e](https://github.com/doitsujin/dxvk/commit/1e1551e562abf4195bdac73bd9dfcf0011381caa) - [d3d9] Fix crash in GetVulkanImageInfo for SYSMEM or NULL textures
+
+[84c233b](https://github.com/doitsujin/dxvk/commit/84c233b6c7e0d845e81f00c7fb89c2325691488e) - [d3d9] Validate the cursor bitmap against adapter mode dimensions - [[d3d8/9] Yet another motley crew of fixes](https://github.com/doitsujin/dxvk/pull/5164)
+
+[fdf0d9d](https://github.com/doitsujin/dxvk/commit/fdf0d9d4fd97a1fc750097dd6e8d6665d46ad556) - [d3d8] Consolidate the present param validations - [[d3d8/9] Yet another motley crew of fixes](https://github.com/doitsujin/dxvk/pull/5164)
+
+[97b220d](https://github.com/doitsujin/dxvk/commit/97b220d91753d7a5532268cc30b225acc8fe1d2b) - [d3d9] Allow the creation of D3DDEVTYPE_REF devices - [[d3d8/9] Yet another motley crew of fixes](https://github.com/doitsujin/dxvk/pull/5164)
+
+[f0b9a1c](https://github.com/doitsujin/dxvk/commit/f0b9a1c1ef88cc691dd40c9888fd0fd73e059cfd) - [util] Add a cautionary note on samplerAnisotropy - [[d3d8/9] Yet another motley crew of fixes](https://github.com/doitsujin/dxvk/pull/5164)
+
+[5bf84f3](https://github.com/doitsujin/dxvk/commit/5bf84f39ee4e9947946ace28153f70a143378700) - [d3d9] Bring back allowDiscard hack - [[d3d9] Bring back allowDiscard hack](https://github.com/doitsujin/dxvk/pull/5159)
+
+[5621bd0](https://github.com/doitsujin/dxvk/commit/5621bd01c191cee459130d664ac2f2b2baea9580) - [util] Disable allowDiscard for Scarface - [[d3d9] Bring back allowDiscard hack](https://github.com/doitsujin/dxvk/pull/5159)
+
+[1ed752a](https://github.com/doitsujin/dxvk/commit/1ed752a19e5bc57a4a6a4a42cb1fb768adb76dde) - [util] Fix annoying config warning
+
+[5346de7](https://github.com/doitsujin/dxvk/commit/5346de72a9d850e48637f57aea64275cf0d82341) - [dxvk] Flush overlapping clears in clearImageView
+
+[ac59b1d](https://github.com/doitsujin/dxvk/commit/ac59b1d3ee49d9e40512fa2504b29fbae55ba877) - [dxvk] Consider inactive render pass when clearing image views
+
+[6450041](https://github.com/doitsujin/dxvk/commit/6450041b7ae949ee63ab75cc4b20131e2170eb6c) - [util] Add a frame cap for HoAE
+
+[465b5b7](https://github.com/doitsujin/dxvk/commit/465b5b7e83bae26a0112d73b38c7294afbd3b010) - [util] Enable dummy composition for Anno 117
+
+**List of ported and adapted DXVK Low Latency commits**: 
+
+[32d1d41](https://github.com/netborg-afps/dxvk/commit/32d1d41fd8a1cc6e33749f5a71db4d8aa7849586) - [dxvk] Add GpuProgress to track GPU submits in realtime to improve low-latency frame pacing - [Tracking GPU progress in real-time](https://github.com/netborg-afps/dxvk/pull/5)
+
+[5aa86b4](https://github.com/netborg-afps/dxvk/commit/5aa86b47852235f24aad6205b235e4e8af750511) - [dxvk] Integrate GpuProgress into FramePacer - [Tracking GPU progress in real-time](https://github.com/netborg-afps/dxvk/pull/5)
+
+[c8c26f9](https://github.com/netborg-afps/dxvk/commit/c8c26f9afdf37c6a6fd64755bed41354159d385c) - [dxvk] Store firstFrameId for frame pacing - [Tracking GPU progress in real-time](https://github.com/netborg-afps/dxvk/pull/5)
+
+[ec04dc0](https://github.com/netborg-afps/dxvk/commit/ec04dc09ce30ec2c16334d967944eb30f57fea73) - [dxvk] Integrate GpuProgress into low-latency frame pacing - [Tracking GPU progress in real-time](https://github.com/netborg-afps/dxvk/pull/5)
+
+[d56ed70](https://github.com/netborg-afps/dxvk/commit/d56ed7051c94c9e9f4e0b85bc9576f0a076c4fc9) - [dxvk] Change outlier detection for low-latency frame pacing - [Tracking GPU progress in real-time](https://github.com/netborg-afps/dxvk/pull/5)
+
+[a3503cc](https://github.com/netborg-afps/dxvk/commit/a3503cc67b9dd48674bbd005cd69a4dff781b417) - [dxvk] Revert to calling vkWaitForPresentKHR only with V-Sync on
+
+[d9d9c8f](https://github.com/netborg-afps/dxvk/commit/d9d9c8fea3750648a7810d0904c4b47bf5445a8e) - [hud] Remove presentlatency
+
 ## DXVK-GPLAsync-LowLatency 2.7-3 (DXVK-GPLALL 2.7-3)
 
 Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247).
