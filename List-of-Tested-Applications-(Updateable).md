@@ -4,30 +4,34 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 
 ## D3D8
 
-|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
-| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
-| WarCraft 3                                    | 1.26a                     |                      |                                                                               |
+|                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| WarCraft 3                                    | 1.26a                        |                      |                                                                               |
+| Command & Conquer: Generals                   | 1.05                         | SAGE                 |                                                                               |
+| Command & Conquer: Generals - Zero Hour       | 1.09                         | SAGE                 |                                                                               |
 
 ## D3D9
 
-|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
-| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
-| Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911   | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`  |
+|                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911      | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`  |
 
 ## D3D10
 
-|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
-| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+|                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------- |
 
 ## D3D11
 
-|                **Application**                |       **App Ver.**        |    **App Engine**    |                                   **Notes**                                   |
-| --------------------------------------------- | ------------------------- | -------------------- | ----------------------------------------------------------------------------- |
-| Final Fantasy XV                              | SteamDB 6575095           | Luminous Engine      |                                                                               |
-| Back4Blood                                    | SteamDB 14216215          | Unreal Engine 4.25   |                                                                               |
-| Tunguska: The Visitation                      | 1.94 - SteamDB 18254301   | Unity Engine 2019.4  |                                                                               |
-| Dragon Quest XI S - Definitive Edition        | SteamDB 6291077           | Unreal Engine 4.18   |                                                                               |
-| MechWarrior 5: Mercenaries                    | 1.1.361 - SteamDB 14135168| Unreal Engine 4.26.2 |                                                                               |
-| Ace Combat 7: Skies Unknown                   | SteamDB 9855922           | Unreal Engine 4.18   |                                                                               |
-| Chains of Freedom                             | 1.0.3 - SteamDB 18894568  | Unity Engine 2022.3  |                                                                               |
-| Red Solstice 2: Survivors                     | 2.999 - SteamDB 12546450  | Unreal Engine 4.27.2 |                                                                               |
+|                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                   |
+| --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------- |
+| Final Fantasy XV                              | SteamDB 6575095              | Luminous Engine      |                                                                               |
+| Back4Blood                                    | SteamDB 14216215             | Unreal Engine 4.25   |                                                                               |
+| Tunguska: The Visitation                      | 1.94 - SteamDB 18254301      | Unity Engine 2019.4  |                                                                               |
+| Dragon Quest XI S - Definitive Edition        | SteamDB 6291077              | Unreal Engine 4.18   |                                                                               |
+| MechWarrior 5: Mercenaries                    | 1.1.361 - SteamDB 14135168   | Unreal Engine 4.26.2 |                                                                               |
+| Ace Combat 7: Skies Unknown                   | SteamDB 9855922              | Unreal Engine 4.18   |                                                                               |
+| Chains of Freedom                             | 1.0.3 - SteamDB 18894568     | Unity Engine 2022.3  |                                                                               |
+| Red Solstice 2: Survivors                     | 2.999 - SteamDB 12546450     | Unreal Engine 4.27.2 |                                                                               |
+| Wolcen: Lords of Mayhem                       | 1.1.7.16 - SteamDB 11748300  | CryEngine 3.8.6      |                                                                               |
+| System Shock Remake                           | 1.2.18898 - SteamDB 14321957 | Unreal Engine 4.27.2 |                                                                               |
