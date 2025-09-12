@@ -15,6 +15,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 |                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                   |
 | --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------- |
 | Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911      | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`  |
+| Star Wars: Empire at War - Gold Pack          | SteamDB 15987880             | Alamo Game Engine    |                                                                               |
 
 ## D3D10
 
