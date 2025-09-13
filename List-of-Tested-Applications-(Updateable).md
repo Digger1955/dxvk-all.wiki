@@ -16,9 +16,9 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------|
 | Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911      | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`|
 | Star Wars: Empire at War - Gold Pack          | SteamDB 15987880             | Alamo Game Engine    |                                                                             |
-| Heroes of Might and Magic V                   | 1.6                          | Silent Storm Engine  |                                                                             |
-| HoMM V: Hammers of Fate                       | 2.1                          | Silent Storm Engine  |                                                                             |
-| HoMM V: Tribes of the East                    | 3.1                          | Silent Storm Engine  | Heroes 5.5 mod works properly - use DXVK x32, despite MMH5.5.exe being x64  |
+| Heroes of Might and Magic V                   | 1.6                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
+| HoMM V: Hammers of Fate                       | 2.1                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
+| HoMM V: Tribes of the East                    | 3.1                          | Silent Storm Engine  | For Heroes 5.5 use DXVK x32 and `d3d9.maxAvailableMemory = 2048`            |
 
 ## D3D10
 
