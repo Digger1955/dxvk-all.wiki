@@ -7,8 +7,8 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 |                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                 |
 | --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------|
 | WarCraft 3                                    | 1.26a                        |                      |                                                                             |
-| Command & Conquer: Generals                   | 1.05                         | SAGE                 |                                                                             |
-| Command & Conquer: Generals - Zero Hour       | 1.09                         | SAGE                 |                                                                             |
+| Command & Conquer: Generals                   | 1.09 - SteamDB 13685961      | SAGE                 |                                                                             |
+| Command & Conquer: Generals - Zero Hour       | 1.05 - SteamDB 13685995      | SAGE                 |                                                                             |
 
 ## D3D9
 
@@ -19,6 +19,9 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | Heroes of Might and Magic V                   | 1.6                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
 | HoMM V: Hammers of Fate                       | 2.1                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
 | HoMM V: Tribes of the East                    | 3.1                          | Silent Storm Engine  | For Heroes 5.5 use DXVK x32 and `d3d9.maxAvailableMemory = 2048`            |
+| Command & Conquer 3: Tiberium Wars            | 1.10 - SteamDB 13686146      | SAGE                 |                                                                             |
+| Command & Conquer 3: Kane's Wrath             | 1.03 - SteamDB 13686210      | SAGE                 |                                                                             |
+| Alpha Protocol                                | 1.1                          | Unreal Engine 3      |                                                                             |
 
 ## D3D10
 
@@ -40,3 +43,6 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | Wolcen: Lords of Mayhem                       | 1.1.7.16 - SteamDB 11748300  | CryEngine 3.8.6      |                                                                             |
 | System Shock Remake                           | 1.2.18898 - SteamDB 14321957 | Unreal Engine 4.27.2 |                                                                             |
 | StarCraft Remastered                          | 1.23.9.10756                 |                      |                                                                             |
+| Classified: France '44                        | 1.03 - SteamDB 14361058      | Unity Engine 2021.3  |                                                                             |
+| Act of Aggression                             | SteamDB 4170236              | IRISZOOM             |                                                                             |
+| Dysmantle                                     | SteamDB 14715959             |                      |                                                                             |
