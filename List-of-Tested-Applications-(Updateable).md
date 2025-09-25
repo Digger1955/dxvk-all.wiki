@@ -46,3 +46,4 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | Classified: France '44                        | 1.03 - SteamDB 14361058      | Unity Engine 2021.3  |                                                                             |
 | Act of Aggression                             | SteamDB 4170236              | IRISZOOM             |                                                                             |
 | Dysmantle                                     | SteamDB 14715959             |                      |                                                                             |
+| Granblue Fantasy: Relink                      | 1.3.1 - SteamDB 14468096     | Platinum Engine      |                                                                             |
