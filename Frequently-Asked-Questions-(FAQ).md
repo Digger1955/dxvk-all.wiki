@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-## Q: Why applications do not start on Windows 10/11 with NVIDIA GPUs?
+## Q: How to run applications with DXVK on Windows 10/11 with NVIDIA GPUs?
 
 ### A: Solution:
 
