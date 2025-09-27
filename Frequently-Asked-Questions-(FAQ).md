@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-## Q: I have NVIDIA GPU, I want to use DXVK on Windows, but games do not start, why?
+## Q: Why applications do not start on Windows 10/11 with NVIDIA GPUs?
 
 ### A: Solution:
 
