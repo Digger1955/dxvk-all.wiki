@@ -15,6 +15,7 @@ Additional Info on the subject:
  - https://www.pcgamingwiki.com/wiki/Nvidia_Profile_Inspector#Layer_Vulkan.2FOpenGL_on_DXGI_swapchain
  - https://old.reddit.com/r/nvidia/comments/yf6hiw/psa_you_can_now_elevate_openglvulkan_games_to_a/
  - https://wiki.special-k.info/en/Presentation_Model
+ - https://wiki.special-k.info/en/SwapChain
 
 ## Q: Why is GPL disabled by default?
 
