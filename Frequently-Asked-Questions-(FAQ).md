@@ -1,5 +1,21 @@
 # Frequently Asked Questions (FAQ)
 
+## Q: I have NVIDIA GPU, I want to use DXVK on Windows, but games do not start, why?
+
+### A: Solution:
+
+In order to get DXVK working on WIndows 10/11 user have to change a specific setting within the Nvidia Control Panel. There is a specific setting named `Vulkan/OpenGL present method` that by default is set to `AUTO`, but instead needs to be set to `Prefer layered on DXGI Swapchain` for DXVK to load. It appears that without this setting set, the Nvidia driver tries to use a direct native GDI copy present method.
+
+<img width="472" height="34" alt="DXVK_NVIDIA_Prefer layered on DXGI Swapchain" src="https://github.com/user-attachments/assets/6be64fb9-5e08-4692-a90a-1c728ce77872" />
+
+Solution discovered by [Britt Yazel in upstream DXVK Issues section](https://github.com/doitsujin/dxvk/issues/5171).
+
+Additional Info on the subject:
+
+ - https://www.pcgamingwiki.com/wiki/Nvidia_Profile_Inspector#Layer_Vulkan.2FOpenGL_on_DXGI_swapchain
+ - https://old.reddit.com/r/nvidia/comments/yf6hiw/psa_you_can_now_elevate_openglvulkan_games_to_a/
+ - https://wiki.special-k.info/en/Presentation_Model
+
 ## Q: Why is GPL disabled by default?
 
 ### A: *Reasons:*
