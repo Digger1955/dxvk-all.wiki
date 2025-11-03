@@ -22,6 +22,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | Command & Conquer 3: Tiberium Wars            | 1.10 - SteamDB 13686146      | SAGE                 |                                                                             |
 | Command & Conquer 3: Kane's Wrath             | 1.03 - SteamDB 13686210      | SAGE                 |                                                                             |
 | Alpha Protocol                                | 1.1                          | Unreal Engine 3      |                                                                             |
+| Titan Quest Anniversary Edition               | 2.10.6 - SteamDB 9739432     |                      |                                                                             |
 
 ## D3D10
 
