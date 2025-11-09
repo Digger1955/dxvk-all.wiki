@@ -294,6 +294,49 @@ Supported values: `True`, `False`
 
 It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d11.relaxedGraphicsBarriers = True` has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
+#### `d3d11.cachedDynamicResources`
+
+Allocates dynamic resources with the given set of bind flags in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU. This may reduce GPU-bound performance.
+
+**Default** value: `d3d11.cachedDynamicResources = ""`
+
+Supported values: Any combination of the following:
+`v` - Vertex buffers
+`i` - Index buffers
+`c` - Constant buffers
+`r` - Shader resources
+`a` - All dynamic resources
+
+**Recommended** value: Depends on end-user setup.
+
+Observations from Digger1955's own testing:
+
+`d3d11.cachedDynamicResources = a` when used as a per=game performance tweak may help to get higher application performance in VRAM-heap (`Vidmem heap 1` in DXVK HUD) overuse or VRAM-limited situations by allocating approximately 100-300 MB of memory (exact value depends on application) from VRAM to RAM, in addition to its main purpose.
+If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+
+#### `d3d11.samplerAnisotropy`/`d3d9.samplerAnisotropy`
+
+Overrides anisotropic filtering (AF) for all samplers. Set this to a positive value to enable AF for all samplers in the game, or to 0 in order to disable AF entirely. Negative values will have no effect.
+
+**Default** value: `d3d11.samplerAnisotropy = -1`/`d3d9.samplerAnisotropy = -1`
+
+Supported values: Any number between 0 and 16
+
+**Recommended** value: Do not set, if you have any other ways to configure AF. Forcing anisotropy is known to break passes that rely on bilinear filtering, or in other situations when an application relies on fine grained control over samplers.
+
+Observations from Digger1955's own testing:
+
+Forcing low AF factor or disabling AF can be used to improve performance in titles that have bugged AF implementation and/or do not provide ways for configuring AF.
+Examples of applications with bugged AF implementatiton: [MechWarrior 5: Mercenaries](https://old.reddit.com/r/OutreachHPG/comments/ea4tf7/mechwarrior_5_anisotropy_quality_at_0x_big_fps/), [Tom Clancy's Ghost Recon Wildlands](https://old.reddit.com/r/GhostRecon/comments/ddjfzk/is_the_anisotropic_filtering_bugged/) [etc. Links](https://old.reddit.com/r/pcgaming/comments/b1denx/if_it_is_widely_known_that_anisotropic_filtering/).
+
+Forcing high AF factor can be used to improve image quality in titles that do not provide settings for configuring AF.
+Examples of applications without AF settings: Titan Quest Anniversary Edition, Star Wars: Battlefront II (2005).
+
+Common recommendations are:
+
+ - Set `d3d11.samplerAnisotropy = 4`/`d3d9.samplerAnisotropy = 4`, to get the best performance/quality ratio.
+ - Set `d3d11.samplerAnisotropy = 16`/`d3d9.samplerAnisotropy = 16`, to get the best image quality.
+
 #### `d3d11.invariantPosition`/`d3d9.invariantPosition`
 
 Declares vertex positions as invariant in order to solve potential Z-fighting issues at a small performance cost.
@@ -338,3 +381,18 @@ Supported values:
 
 It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d9.floatEmulation = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
+#### `d3d9.cachedDynamicBuffers`
+
+Allocates dynamic resources in `D3DPOOL_DEFAULT` in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU.
+This may reduce GPU-bound performance.
+
+**Default** value: `d3d9.cachedDynamicBuffers = False`
+
+Supported values: `True`, `False`
+
+**Recommended** value: Depends on end-user setup.
+
+Observations from Digger1955's own testing:
+
+`d3d9.cachedDynamicBuffers = True` when used as a per=game performance tweak may help to get higher application performance in VRAM-heap (`Vidmem heap 1` in DXVK HUD) overuse or VRAM-limited situations by allocating approximately 100-300 MB of memory (exact value depends on application) from VRAM to RAM, in addition to its main purpose.
+If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
