@@ -1,6 +1,6 @@
 # List of Tested Applications (Updateable)
 
-List of Applications that have been tested (i.e. completed) by Digger1955 with all performance tweaks that are mentioned in [Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#performance-tweaks) applied, if not specified otherwise. Application version and/or application engine are specified where possible.
+List of Applications that have been tested (i.e. completed) by Digger1955 with performance tweaks recommended values applied, which are specified in [Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#performance-tweaks), if not specified otherwise. Application version and/or application engine are specified where possible.
 
 ## D3D8
 
@@ -23,11 +23,13 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with a
 | Command & Conquer 3: Kane's Wrath             | 1.03 - SteamDB 13686210      | SAGE                 |                                                                             |
 | Alpha Protocol                                | 1.1                          | Unreal Engine 3      |                                                                             |
 | Titan Quest Anniversary Edition               | 2.10.6 - SteamDB 9739432     |                      |                                                                             |
+| Star Wars: Battlefront II (2005)              | 1.1                          | Zero Engine          |                                                                             |
 
 ## D3D10
 
 |                **Application**                |       **App Ver.**           |    **App Engine**    |                                   **Notes**                                 |
 | --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------|
+| Need for Speed: Most Wanted (2012)            | 1.5.0.0                      | Chameleon Engine     |                                                                             |
 
 ## D3D11
 
