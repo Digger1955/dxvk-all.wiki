@@ -16,7 +16,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `dxvk.enableAsync = True`
 
-#### `dxvk.gplAsyncCache` (DXVK-GPLALL 2.6.x and DXVK-GPLALL 2.7-3 only)
+#### `dxvk.gplAsyncCache` (DXVK-GPLALL 2.6.x and DXVK-GPLALL 2.7-3, 2.7.1-1)
 
 This option enables or disables fixes for DXVK state cache that allow to use both Async and GPL together or separately. It is always useful for Async and it can be useful for GPL depending on game.
 
