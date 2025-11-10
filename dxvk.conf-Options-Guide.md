@@ -312,6 +312,7 @@ Supported values: Any combination of the following:
 Observations from Digger1955's own testing:
 
 `d3d11.cachedDynamicResources = a` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
+ - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
  - https://gpuopen.com/learn/video-memory-profiling-wpa/
 
 If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value, unless External GPU (eGPU) is used. If eGPU is used `d3d11.cachedDynamicResources = a` is the recommended value. Additional Info: 
@@ -399,6 +400,7 @@ Supported values: `True`, `False`
 Observations from Digger1955's own testing:
 
 `d3d9.cachedDynamicBuffers = True` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
+ - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
  - https://gpuopen.com/learn/video-memory-profiling-wpa/
 
 If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value, unless External GPU (eGPU) is used. If eGPU is used `d3d9.cachedDynamicBuffers = True` is the recommended value. Additional Info: 
