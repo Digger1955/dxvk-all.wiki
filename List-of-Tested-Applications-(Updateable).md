@@ -50,3 +50,4 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | Act of Aggression                             | SteamDB 4170236              | IRISZOOM             |                                                                             |
 | Dysmantle                                     | SteamDB 14715959             |                      |                                                                             |
 | Granblue Fantasy: Relink                      | 1.3.1 - SteamDB 14468096     | Platinum Engine      |                                                                             |
+| Need for Speed: Rivals                        | 1.4.0.0                      | Frostbite Engine 3   | Overuse Device-Local Host-Visible VRAM - `d3d11.cachedDynamicResources = a` |
