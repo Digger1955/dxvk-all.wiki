@@ -16,14 +16,14 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | --------------------------------------------- | ---------------------------- | -------------------- | ----------------------------------------------------------------------------|
 | Borderlands 2 - Remastered                    | 1.8.5 - SteamDB 3902911      | Unreal Engine 3      | Missing lava in Vault of the Warrior. *Reason:* `d3d9.floatEmulation = True`|
 | Star Wars: Empire at War - Gold Pack          | SteamDB 15987880             | Alamo Game Engine    |                                                                             |
-| Heroes of Might and Magic V                   | 1.6                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
-| HoMM V: Hammers of Fate                       | 2.1                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug                    |
+| Heroes of Might and Magic V                   | 1.6                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug.                   |
+| HoMM V: Hammers of Fate                       | 2.1                          | Silent Storm Engine  | Use `d3d9.maxAvailableMemory = 2048` to fix textures bug.                   |
 | HoMM V: Tribes of the East                    | 3.1                          | Silent Storm Engine  | For Heroes 5.5 use DXVK x32 and `d3d9.maxAvailableMemory = 2048`            |
 | Command & Conquer 3: Tiberium Wars            | 1.10 - SteamDB 13686146      | SAGE                 |                                                                             |
 | Command & Conquer 3: Kane's Wrath             | 1.03 - SteamDB 13686210      | SAGE                 |                                                                             |
 | Alpha Protocol                                | 1.1                          | Unreal Engine 3      |                                                                             |
-| Titan Quest Anniversary Edition               | 2.10.6 - SteamDB 9739432     |                      |                                                                             |
-| Star Wars: Battlefront II (2005)              | 1.1                          | Zero Engine          |                                                                             |
+| Titan Quest Anniversary Edition               | 2.10.6 - SteamDB 9739432     |                      | Doesn't have AF settings - use `d3d9.samplerAnisotropy` to set AF factor.   |
+| Star Wars: Battlefront II (2005)              | 1.1                          | Zero Engine          | Doesn't have AF settings - use `d3d9.samplerAnisotropy` to set AF factor.   |
 
 ## D3D10
 
