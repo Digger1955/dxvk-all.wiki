@@ -88,6 +88,8 @@ Observations from Digger1955's own testing:
 
   - If you are using any kind of FPS Limiter recommended value is `dxvk.lowLatencyOffset = -10000`
 
+Additional Info about `dxvk.lowLatencyOffset` from "Low-Latency" feature's developer netborg-afps: [GitHub Link](https://github.com/doitsujin/dxvk/pull/4654#issuecomment-3532547124)
+
 #### `dxvk.lowLatencyAllowCpuFramesOverlap`
 
 Determines whether a frame is allowed to begin before finishing processing the cpu-part of the previous one, when low-latency frame pacing is used. Snappiness may be improved when disallowing overlap. On the other hand, this might also decrease fps in certain cases.
@@ -140,7 +142,7 @@ Supported values: Any non-negative number
 
 Observations from Digger1955's own testing:
 
-For the best frame pacing, it is recommended to align values of `dxvk.latencyTolerance` and `dxvk.lowLatencyOffset`. Examples:
+For the best frame pacing when using `dxvk.latencySleep = True`, it is recommended to use similar values to `dxvk.lowLatencyOffset` values. Examples:
 
  - if `dxvk.lowLatencyOffset = -10000`, then `dxvk.latencyTolerance = 10000`
 
