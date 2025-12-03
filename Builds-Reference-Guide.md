@@ -14,7 +14,7 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
   - Compiler: `MSVC`
 
-    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide/_edit#important-note-about-msvc-builds)
+    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide#important-note-about-msvc-builds)
 
       - Recommended build, if you have: 
 
