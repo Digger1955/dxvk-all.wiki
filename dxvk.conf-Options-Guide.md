@@ -388,7 +388,7 @@ Supported values:
 
 It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d9.floatEmulation = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
-#### `d3d9.cachedDynamicBuffers`
+#### `d3d9.cachedDynamicBuffers` (up to DXVK-GPLALL 2.6.4 and up to DXVK-GPLALL 2.7.1-1)
 
 Allocates dynamic resources in `D3DPOOL_DEFAULT` in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU.
 This may reduce GPU-bound performance.
