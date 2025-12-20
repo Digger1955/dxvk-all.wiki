@@ -41,8 +41,10 @@ Frame pacing mode managing CPU-GPU synchronization.
  - `"low-latency"` provides lower latency in the GPU-limit and can be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`. 
 `"low-latency"` is the default mode: It combines high fps throughput with excellent game responsiveness and low input lag. Looking at a scale of a few seconds, pacing is usually more accurate in time than `max-frame-latency` since latency variations are minimized, especially when moving in and out of the GPU limit and when GPU frametimes vary a lot while being GPU bound. Looking at the pacing frame by frame, this mode relies on the game providing stable frame times for smoothness. When the game generates occasional stutters, these are filtered out nicely such that they don't interfere with the presentation of the other frames.
 
-- `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz VRR display, then option must be `"low-latency-vrr-360"`. **Important:** Care has to be taken that the system is configured such that the display is indeed using a variable refresh rate, otherwise this mode won't work properly.
+- `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz VRR display, then option must be `"low-latency-vrr-360"`. Selecting a VRR refresh rate smaller than the monitor's refresh rate will lower the chance and/or lower the duration frames will go into V-Sync buffering.
 `"low-latency-vrr-x"` enhances the `"low-latency"` mode by taking v-blank information into account, which prevents additional v-sync buffering latency. This mode automatically enables v-sync to get informed when v-blanks are happening. It will make the pacer predict future v-blanks based on the given refresh rate of `x` Hz. Replace `x` with the refresh rate of your monitor. This mode works with x11-flip and native Wayland (can be enabled in Wine via `DISPLAY= `), but cannot work on Xwayland because v-blank information is not available there (tested on Nvidia).
+  - **Important:** Care has to be taken that the system is configured such that the display is indeed using a variable refresh rate, otherwise this mode won't work properly.
+  - **DXVK-GPLALL 2.6.5-1:** `"low-latency-vrr-x"` mode does not force v-sync now. Instead, `"low-latency-vrr-x"` mode implicitly derives v-blanks based on render times and given refresh rate of `x` Hz, and due to that now works on Xwayland.
 
 `"low/min-latency"` also supports its own fps-limiting enabled via common variables.
 
@@ -388,7 +390,7 @@ Supported values:
 
 It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d9.floatEmulation = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
-#### `d3d9.cachedDynamicBuffers` (up to DXVK-GPLALL 2.6.4 and up to DXVK-GPLALL 2.7.1-1)
+#### `d3d9.cachedDynamicBuffers` (up to DXVK-GPLALL 2.6.4 and up to DXVK-GPLALL 2.7.1)
 
 Allocates dynamic resources in `D3DPOOL_DEFAULT` in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU.
 This may reduce GPU-bound performance.
@@ -401,10 +403,20 @@ Supported values: `True`, `False`
 
 Observations from Digger1955's own testing:
 
-`d3d9.cachedDynamicBuffers = True` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
+`d3d9.cachedDynamicBuffers = True` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GCN GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
  - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
  - https://gpuopen.com/learn/video-memory-profiling-wpa/
 
 If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value, unless External GPU (eGPU) is used. If eGPU is used `d3d9.cachedDynamicBuffers = True` is the recommended value. Additional Info: 
  - https://github.com/doitsujin/dxvk/issues/3694 
  - https://github.com/ewagner12/all-ways-egpu/wiki/AMD-Performance-Fixes
+
+#### `d3d9.cachedWriteOnlyBuffers` (DXVK-GPLALL 2.6.5 and later - Replaces `d3d9.cachedDynamicBuffers`)
+
+Allocates write-only resources in `D3DPOOL_DEFAULT` in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU. Only useful for buggy applications. This may reduce GPU-bound performance.
+
+**Default** value: `d3d9.cachedWriteOnlyBuffers = False`
+
+Supported values: `True`, `False`
+
+**Recommended** value: `d3d9.cachedWriteOnlyBuffers = False`
