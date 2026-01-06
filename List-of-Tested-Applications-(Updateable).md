@@ -1,6 +1,6 @@
 # List of Tested Applications (Updateable)
 
-List of Applications that have been tested (i.e. completed) by Digger1955 with performance tweaks recommended values applied, which are specified in [Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#performance-tweaks), if not specified otherwise. Application version and/or application engine are specified where possible.
+List of Applications that have been tested (i.e. completed) by Digger1955 with performance tweaks set to recommended values, which are specified in [Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#performance-tweaks), if not specified otherwise. Application version and/or application engine are specified where possible.
 
 ## D3D8
 
@@ -24,6 +24,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | Alpha Protocol                                | 1.1                          | Unreal Engine 3      |                                                                             |
 | Titan Quest Anniversary Edition               | 2.10.6 - SteamDB 9739432     |                      | Doesn't have AF settings - use `d3d9.samplerAnisotropy` to set AF factor.   |
 | Star Wars: Battlefront II (2005)              | 1.1                          | Zero Engine          | Doesn't have AF settings - use `d3d9.samplerAnisotropy` to set AF factor.   |
+| S.T.A.L.K.E.R.: Anomaly                       | 1.5.2-x64-AVX                | Open X-Ray Engine    |                                                                             |
 
 ## D3D10
 
