@@ -17,6 +17,47 @@ Additional Info on the subject:
  - https://wiki.special-k.info/en/Presentation_Model
  - https://wiki.special-k.info/en/SwapChain
 
+## Q: Is there any way to apply Anti-Aliasing to D3D8/D3D9 applications?
+
+### A: Solution:
+
+This question was asked by upstream DXVK users to upstream DXVK developers - [Link to DXVK GitHub Issue](https://github.com/doitsujin/dxvk/issues/5133).
+
+Short answer is - there is no way to make AA solution that will always work proprely from quality, performance and compatibility standpoint and such solution is out of scope for DXVK.
+
+DXVK-GPLALL is a fork of DXVK, so it is bound by what DXVK developers do in many aspects, in order to not break compatibility and provide GPLALL features.
+
+But there is a solution you can try in order to force MSAA in some games - combine [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) with DXVK. Example for D3D9 x32 application:
+
+1. Copy dgVoodoo2 `d3d9.dll` (x32) to the game folder.
+2. Copy dgVoodoo2 `dgVoodoo.conf` to the game folder with the `OutputAPI` parameter set to `d3d11_fl11_0` and `Antialiasing` parameter set to your desired value in `DirectX` section.
+3. Copy DXVK `d3d11.dll` (x32) and `dxgi.dll` (x32) to the game folder.
+4. Copy `dxvk.conf` with the line `dxvk.hud = full` to the game folder.
+5. Run Game. You will see DXVK HUD, which clearly states that DXVK performs translation from D3D11 to Vulkan. But before that translation occurs, dgVoodoo2 performs translation from D3D9 to D3D11. So it looks like:
+
+Game (D3D9) -> dgVoodoo2 (D3D11) -> DXVK (Vulkan)
+
+I checked that such translation is working properly in different games - Need for Speed Carbon (D3D9), WarCraft 3 1.26a (D3D8), C&C Generals (D3D8).
+
+If you have more than 1 GPU in your PC, make sure that Game, dgVoodoo2 and DXVK use the same GPU. Which GPU is used can be configured in `dgVoodoo.conf` (`Adapters` parameter) and `dxvk.conf` (`dxvk.deviceFilter` config option).
+
+You should configure other dgVoodoo2 settings using `dgVoodoo.conf` - [dgVoodoo2 Options Guide](https://dege.fw.hu/dgVoodoo2/ReadmeGeneral/), [dgVoodoo2 FAQ](https://dege.fw.hu/dgVoodoo2/QuickGuide/)
+
+**Important**: Wine/Proton users must use older than latest dgVoodoo2 version - [dgVoodoo2 Forum Issue Link](https://www.vogons.org/viewtopic.php?t=100174) - Lutris developer recommends:
+
+> Latest dgVoodoo2 version that fully works with Wine is 2.79.3
+
+Here are other examples of such solutions:
+
+ - https://github.com/doitsujin/dxvk/issues/4833#issuecomment-2849336604
+ - https://github.com/doitsujin/dxvk/issues/4832#issuecomment-2781354481 - https://github.com/doitsujin/dxvk/issues/4832#issuecomment-2849333833
+
+**Note**: Some of my messages in these solutions were deleted by DXVK developers, don't know why, but I added them to this issue (Instruction example above and answer to the user's question below):
+
+> Passing a wrapper (dgvodoo) through another wrapper (dxvk)? Won't that waste a lot of performance?
+
+It will waste only CPU-performance (additional translation of graphics API calls). For most games where such translation is possible the CPU-performance hit is insignificant. Common rule is: the older the game - the less is the CPU-performance hit, because of older and simpler graphics API calls and lesser amount of them. But, I recommend to use such translation only, if this is the only way to make the game work properly.
+
 ## Q: Why is GPL disabled by default?
 
 ### A: *Reasons:*
