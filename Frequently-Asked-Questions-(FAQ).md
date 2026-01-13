@@ -41,11 +41,14 @@ I checked that such translation is working properly in different games - Need fo
 
 If you have more than 1 GPU in your PC, make sure that Game, dgVoodoo2 and DXVK use the same GPU. Which GPU is used can be configured in `dgVoodoo.conf` (`Adapters` parameter) and `dxvk.conf` (`dxvk.deviceFilter` config option).
 
-You should configure other dgVoodoo2 settings using `dgVoodoo.conf` - [dgVoodoo2 Options Guide](https://dege.fw.hu/dgVoodoo2/ReadmeGeneral/), [dgVoodoo2 FAQ](https://dege.fw.hu/dgVoodoo2/QuickGuide/)
+You should configure other dgVoodoo2 settings using `dgVoodoo.conf` - [dgVoodoo2 Options Guide](https://dege.fw.hu/dgVoodoo2/ReadmeGeneral/), [dgVoodoo2 FAQ](https://dege.fw.hu/dgVoodoo2/QuickGuide/), [dgVoodoo2 PCGamingWiki Guide](https://www.pcgamingwiki.com/wiki/DgVoodoo_2)
 
 **Important**: Wine/Proton users must use older than latest dgVoodoo2 version - [dgVoodoo2 Forum Issue Link](https://www.vogons.org/viewtopic.php?t=100174) - Lutris developer recommends:
 
 > Latest dgVoodoo2 version that fully works with Wine is 2.79.3
+
+ - [dgVoodoo2 PCGamingWiki Guide for Wine/Proton](https://www.pcgamingwiki.com/wiki/DgVoodoo_2#Linux_.28Wine.29_configuration)
+ - [dgVoodoo2 2.79.3 PCGamingWiki Download Link](https://community.pcgamingwiki.com/files/file/3600-dgvoodoo2-793-813-wineproton-compatible/)
 
 Here are other examples of such solutions:
 
