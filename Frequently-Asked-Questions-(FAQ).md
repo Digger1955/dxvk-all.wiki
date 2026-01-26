@@ -61,6 +61,46 @@ Here are other examples of such solutions:
 
 It will waste only CPU-performance (additional translation of graphics API calls). For most games where such translation is possible the CPU-performance hit is insignificant. Common rule is: the older the game - the less is the CPU-performance hit, because of older and simpler graphics API calls and lesser amount of them. But, I recommend to use such translation only, if this is the only way to make the game work properly.
 
+## Q: Is there any way to use DxWrapper alongside DXVK to run D3D1(DDraw)-D3D9 applications?
+
+### A: Solution:
+
+[DxWrapper](https://github.com/elishacloud/dxwrapper) developer **elishacloud** has [answered](https://github.com/elishacloud/dxwrapper/issues/474#issuecomment-3676674733) this question. Quote:
+
+Yes, for most games you can use DXVK alongside dxwrapper.
+
+**DX1-DX7**:
+
+For DX7 and older games you can use the `ddraw.dll` stub and `dxwrapper.dll/ini` files from dxwrapper. Make sure you enable `dd7to9` in `dxwrapper.ini`. Then you can use the `d3d9.dll` (32bit version) from DXVK.
+
+**DX8**:
+
+For DX8 games you can use the `d3d8.dll` stub and `dxwrapper.dll/ini` files from dxwrapper. Make sure you enable `d3d8to9` in `dxwrapper.ini`. Then you can use the `d3d9.dll` (32bit version) from DXVK.
+
+**DX9**:
+
+For DX9 games you can use the `d3d9.dll` stub and ``dxwrapper.dll/ini` files from dxwrapper. Make sure you enable `EnableD3d9Wrapper` in `dxwrapper.ini`.
+
+However, for DX9 games there is an extra step. You still need to use the `d3d9.dll` (32bit version) from DXVK, however if you just copy that over it will overwrite the `d3d9.dll` stub from dxwrapper. So you have to use a `d3d9.ini` stub configuration from dxwrapper to get this to work.
+
+Here is what you can do for DX9 games:
+
+1. Copy `d3d9.dll` stub and `dxwrapper.dll/ini` files from dxwrapper into the game folder.
+2. Enable `EnableD3d9Wrapper` in `dxwrapper.ini`.
+3. Download the `stub.ini` file from [here](https://raw.githubusercontent.com/elishacloud/dxwrapper/refs/heads/master/Settings/Stub.ini) and copy it into the game folder.
+4. Rename `stub.ini` to `d3d9.ini`.
+5. Set the `RealDllPath` in `d3d9.ini` stub config to `d3d9_dxvk.dll`.
+6. Rename the `d3d9.dll` file from DXVK to `d3d9_dxvk`.dll.
+7. Copy `d3d9_dxvk.dll` into the game folder.
+
+Here are the files you should see in the game folder when using DX9 games:
+
+ - `d3d9.dll` - *(stub file from dxwrapper)*
+ - `d3d9.ini` - *(stub config file from dxwrapper)*
+ - `dxwrapper.dll` - *(from dxwrapper)*
+ - `dxwrapper.ini` - *(from dxwrapper)*
+ - `d3d9_dxvk.dll` - *(from DXVK)*
+
 ## Q: Why is GPL disabled by default?
 
 ### A: *Reasons:*
