@@ -1,3 +1,28 @@
+## DXVK-GPLAsync-LowLatency 2.7.1-2 (DXVK-GPLALL 2.7.1-2)
+
+Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-3.
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.7.1-2
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.7.1-2
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.7.1-2
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O2-LTCG 2.7.1-2
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG-AMD64 2.7.1-2
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O2-LTCG-INTEL64 2.7.1-2
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.7.1-2
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.7.1-2
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.7.1-2
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+- Updated DXVK Low Latency to 2.7.1-3.
+  - Improvements in DXVK Low Latency are significant enough to bulid a new DXVK-GPLALL release: 
+    - [DXVK Low Latency 2.7.1-2 Release Notes](https://github.com/netborg-afps/dxvk-low-latency/releases/tag/low-latency-framepacing-2.7.1-2)
+    - [DXVK Low Latency 2.7.1-3 Release Notes](https://github.com/netborg-afps/dxvk-low-latency/releases/tag/low-latency-framepacing-2.7.1-3)
+- [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 15.2.
+
 ## DXVK-GPLAsync-LowLatency 2.6.5-1 (DXVK-GPLALL 2.6.5-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit b7e76e6](https://github.com/netborg-afps/dxvk/pull/8/commits/b7e76e6610bd1304213c81084244248ade757e50).
