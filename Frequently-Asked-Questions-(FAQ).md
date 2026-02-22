@@ -111,7 +111,7 @@ Here are the files you should see in the game folder when using DX9 games:
 
 3. Use of GPL [significantly increases VRAM/RAM usage](https://github.com/doitsujin/dxvk/issues/3813) and since many Vulkan Drivers on Linux [do not have effective memory management mechanisims](https://gitlab.freedesktop.org/mesa/mesa/-/issues/8763#note_2923931) and [do not implement `VK_EXT_pageable_device_local_memory`](https://gitlab.freedesktop.org/mesa/mesa/-/issues/9224#note_1972255), using GPL decreases GPU-bound performance in VRAM-limited and VRAM/PCIe bandwidth-limited situations.
 
-4. Use of GPL requires proper implementation of `VK_EXT_graphics_pipeline_library` extension which is not available on all devices/drivers.
+4. Use of GPL requires proper implementation of `VK_EXT_graphics_pipeline_library` extension which is not available on all devices/drivers. - "*GPL broke on all RDNA GPUs sometimes during 2025, can't remember which drivers, could've been between May to August.*" - [Message Link at Guru3D forums](https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/post-6399825). Additional Info: https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/
 
 **Note**: GPL is disabled by default since 2.6.1-4. GPL still can be enabled by setting `dxvk.enableGraphicsPipelineLibrary = True` in `dxvk.conf`.
 
