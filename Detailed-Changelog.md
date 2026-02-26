@@ -17,6 +17,8 @@ It consists of:
 
 **Release Notes:**
 
+**IMPORTANT:** Please refer to [DXVK-GPLALL Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options) for information about changes to the recommended configuration of [Low Latency Frame Pacing Options](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options).
+
 - Updated DXVK Low Latency to 2.7.1-3.
   - Improvements in DXVK Low Latency are significant enough to bulid a new DXVK-GPLALL release: 
     - [DXVK Low Latency 2.7.1-2 Release Notes](https://github.com/netborg-afps/dxvk-low-latency/releases/tag/low-latency-framepacing-2.7.1-2)
@@ -45,6 +47,8 @@ It consists of:
 **IMPORTANT:** DXVK-GPLALL 2.6.x version will be maintained for GPUs/drivers that do not have `VK_KHR_maintenance5` and/or `maxPushConstantsSize=256`. Commits from DXVK, DXVK GPLAsync, DXVK Low Latency will be ported to DXVK-GPLALL 2.6.x, if possible. Also, DXVK-GPLALL 2.6.x will be recompiled from time to time, when new compiler versions with significant improvements are out.
 
 Third maintenance release of DXVK-GPLALL 2.6.x branch.
+
+**IMPORTANT:** Please refer to [DXVK-GPLALL Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options) for information about changes to the recommended configuration of [Low Latency Frame Pacing Options](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options).
 
  - **Significant changes**:
     - `D3D9`: [[d3d9] Do sequence number tracking for directly mapped buffer](https://github.com/doitsujin/dxvk/pull/5220/) and [Change Buffer mapping strategy](https://github.com/doitsujin/dxvk/pull/5350/). Ported and adapted by [sTc2201](https://github.com/sTc2201/dxvk-gplasync-lowlatency/commits/GPLALL-2.6.5-test-gta4/)
