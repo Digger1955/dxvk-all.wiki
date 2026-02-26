@@ -41,11 +41,11 @@ Frame pacing mode managing CPU-GPU synchronization.
  - `"low-latency"` provides lower latency in the GPU-limit and can be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`. 
 `"low-latency"` is the default mode: It combines high fps throughput with excellent game responsiveness and low input lag. Looking at a scale of a few seconds, pacing is usually more accurate in time than `max-frame-latency` since latency variations are minimized, especially when moving in and out of the GPU limit and when GPU frametimes vary a lot while being GPU bound. Looking at the pacing frame by frame, this mode relies on the game providing stable frame times for smoothness. When the game generates occasional stutters, these are filtered out nicely such that they don't interfere with the presentation of the other frames.
 
-- `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`. Selecting a refresh rate smaller than the monitor's refresh rate will lower the chance and/or lower the duration frames will go into V-Sync buffering.
+- `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`. This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `"low-latency"` on such displays. Selecting a refresh rate smaller than the monitor's refresh rate will lower the chance and/or lower the duration frames will go into V-Sync buffering. 
 `"low-latency-vrr-x"` mode implicitly derives v-blanks based on render times and given refresh rate of `x` Hz. This mode works with x11-flip, Xwayland and native Wayland (can be enabled in Wine via `DISPLAY= `).
 `"low-latency-vrr-x"` mode can also be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`.
 
-`"low/min-latency"` also supports its own fps-limiting enabled via common variables.
+`"low/min-latency"` also supports its own fps-limiting enabled via common variables. The difference of `"low-latency-vrr-x"` mode is that it performs the (predictive) limiting at the end of the frame, instead of the start.
 
 **Default** value: `dxvk.framePace = "low-latency"`
 
@@ -59,7 +59,7 @@ Observations from Digger1955's own testing:
 
 2. Since [DXVK-GPLALL 2.6.5-1](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.6.5-1)/[DXVK-GPLALL 2.7.1-2](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.7.1-2) image smoothness (frame times, frame pacing) is more stable in `"low-latency-vrr-x"` mode, even on non-VRR displays, and therefore it is recommended to use. 
 
-3. `"low-latency-vrr-x"` is properly working on Windows in Windowed, Borderless Windowed and Exclusive Fullscreen modes with and without Multi-Plane Overlays (MPO) and Full-Screen Optimizations (FSO). This mode is espescially improves frame pacing on AMD GPUs on Windows.
+3. `"low-latency-vrr-x"` is properly working on Windows in Windowed, Borderless Windowed and Exclusive Fullscreen modes with and without Multi-Plane Overlays (MPO) and Full-Screen Optimizations (FSO). This mode is especially improves frame pacing on AMD GPUs on Windows.
 
 4. Selecting a refresh rate smaller than the monitor's refresh rate for `"low-latency-vrr-x"` mode is not recommended, due to worse frame pacing.
 
@@ -93,7 +93,7 @@ Observations from Digger1955's own testing:
 
   - If you are using any kind of FPS Limiter recommended value is `dxvk.lowLatencyOffset = -10000`
 
-Additional Info about `dxvk.lowLatencyOffset` from "Low-Latency" feature's developer netborg-afps: [GitHub Link](https://github.com/doitsujin/dxvk/pull/4654#issuecomment-3532547124)
+**Additional Info** about `dxvk.lowLatencyOffset` from "Low-Latency" feature's developer netborg-afps: [GitHub Link](https://github.com/doitsujin/dxvk/pull/4654#issuecomment-3532547124)
 
 #### `dxvk.lowLatencyAllowCpuFramesOverlap`
 
@@ -201,7 +201,7 @@ Supported values:
 
 3. Use of GPL [significantly increases VRAM/RAM usage](https://github.com/doitsujin/dxvk/issues/3813) and since many Vulkan Drivers on Linux [do not have effective memory management mechanisims](https://gitlab.freedesktop.org/mesa/mesa/-/issues/8763#note_2923931) and [do not implement `VK_EXT_pageable_device_local_memory`](https://gitlab.freedesktop.org/mesa/mesa/-/issues/9224#note_1972255), using GPL decreases GPU-bound performance in VRAM-limited and VRAM/PCIe bandwidth-limited situations.
 
-4. Use of GPL requires proper implementation of `VK_EXT_graphics_pipeline_library` extension which is not available on all devices/drivers.
+4. Use of GPL requires proper implementation of `VK_EXT_graphics_pipeline_library` extension which is not available on all devices/drivers. - "*GPL broke on all RDNA GPUs sometimes during 2025, can't remember which drivers, could've been between May to August.*" - [Message Link at Guru3D forums](https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/post-6399825). **Additional Info**: https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/
 
 #### `dxvk.numCompilerThreads`
 
@@ -257,7 +257,7 @@ Supported values:
 
  -  n: Limit to n frames per second.
 
-**IMPORTANT:** Using DXVK frame rate limiter with GPU drivers that do not have `VK_KHR_present_id` and `VK_KHR_present_wait` extensions, and FPS limit lower than your display refresh rate, can lead to **SEVERE** frame pacing issues. You can try to resolve these issues, by setting `dxgi.maxFrameRate = -1` and `d3d9.maxFrameRate = -1`, and use another way to limit FPS, but in some applications (Unreal Engine 4 applications, for example), it affects other methods of FPS limiting too.
+**IMPORTANT:** Using DXVK frame rate limiter with GPU drivers that do not have `VK_KHR_present_id/id2` and `VK_KHR_present_wait/wait2` extensions, and FPS limit lower than your display refresh rate, may lead to **SEVERE** frame pacing issues. **Solution:** Use `dxvk.framePace = "low-latency-vrr-x"` mode, where `x` - display's refresh rate, in conjunction with `dxvk.lowLatencyOffset = -10000` and `dxvk.lowLatencyAllowCpuFramesOverlap = False`.
 
 ### Performance Tweaks
 
