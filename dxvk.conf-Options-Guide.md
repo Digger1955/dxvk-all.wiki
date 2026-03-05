@@ -65,7 +65,7 @@ Observations from Digger1955's own testing:
 
 #### `dxvk.lowLatencyOffset`
 
-Allows fine-tuning the `"low-latency"` frame pacing mode. Positive value will make frames start later by the given amount (in microseconds), which make it less likely to run into buffering and thus may improve latency. Positive value might improve responsiveness, although only very slightly, but may be relevant for edge cases. Negative values will make frames start earlier by the given amount (in microseconds), and thus those frames will more likely run into buffering, which in turns may increase fps.
+Allows fine-tuning `"low-latency"` and `"low-latency-vrr-x"` frame pacing modes. Positive value will make frames start later by the given amount (in microseconds), which make it less likely to run into buffering and thus may improve latency. Positive value might improve responsiveness, although only very slightly, but may be relevant for edge cases. Negative values will make frames start earlier by the given amount (in microseconds), and thus those frames will more likely run into buffering, which in turns may increase fps.
 
 In other words, this option has an effect on the percentage of frames which go into GPU buffering and/or v-sync buffering. A value of zero will make 50% of frames go (mostly slightly) into buffering, since for most games, the prediction is so accurate that it will average out to 0 microseconds.
 
