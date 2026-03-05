@@ -16,7 +16,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `dxvk.enableAsync = True`
 
-#### `dxvk.gplAsyncCache` (DXVK-GPLALL 2.6.x and DXVK-GPLALL 2.7-3, 2.7.1-1)
+#### `dxvk.gplAsyncCache` (DXVK-GPLALL 2.6.x and DXVK-GPLALL 2.7-3 and later)
 
 This option enables or disables fixes for DXVK state cache that allow to use both Async and GPL together or separately. It is always useful for Async and it can be useful for GPL depending on game.
 
@@ -39,7 +39,7 @@ Frame pacing mode managing CPU-GPU synchronization.
 `"min-latency"` is essential like `max-frame-latency-0` (not selectable for the mode above), which means the start of a frame will wait until the previous one is finished. CPU/GPU no longer overlap during the transition from one frame to another and thus a lot of fps are sacrificed for prioritizing low latency. This mode is generally not recommended, but might be useful to get insights.
 
  - `"low-latency"` provides lower latency in the GPU-limit and can be fine-tuned via `dxvk.lowLatencyOffset` and `dxvk.lowLatencyAllowCpuFramesOverlap`. 
-`"low-latency"` is the default mode: It combines high fps throughput with excellent game responsiveness and low input lag. Looking at a scale of a few seconds, pacing is usually more accurate in time than `max-frame-latency` since latency variations are minimized, especially when moving in and out of the GPU limit and when GPU frametimes vary a lot while being GPU bound. Looking at the pacing frame by frame, this mode relies on the game providing stable frame times for smoothness. When the game generates occasional stutters, these are filtered out nicely such that they don't interfere with the presentation of the other frames.
+`"low-latency"` is the default mode: it combines high fps throughput with excellent game responsiveness and low input lag. Looking at a scale of a few seconds, pacing is usually more accurate in time than `max-frame-latency` since latency variations are minimized, especially when moving in and out of the GPU limit and when GPU frametimes vary a lot while being GPU bound. Looking at the pacing frame by frame, this mode relies on the game providing stable frame times for smoothness. When the game generates occasional stutters, these are filtered out nicely such that they don't interfere with the presentation of the other frames.
 
 - `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`. This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `"low-latency"` on such displays. Selecting a refresh rate smaller than the monitor's refresh rate will lower the chance and/or lower the duration frames will go into V-Sync buffering. 
 `"low-latency-vrr-x"` mode implicitly derives v-blanks based on render times and given refresh rate of `x` Hz. This mode works with x11-flip, Xwayland and native Wayland (can be enabled in Wine via `DISPLAY= `).
@@ -416,7 +416,7 @@ If this option is set for specific application in [config.cpp](https://github.co
  - https://github.com/doitsujin/dxvk/issues/3694 
  - https://github.com/ewagner12/all-ways-egpu/wiki/AMD-Performance-Fixes
 
-#### `d3d9.cachedWriteOnlyBuffers` (DXVK-GPLALL 2.6.5 and later - Replaces `d3d9.cachedDynamicBuffers`)
+#### `d3d9.cachedWriteOnlyBuffers` (DXVK-GPLALL 2.6.5 and later - replaces `d3d9.cachedDynamicBuffers`)
 
 Allocates write-only resources in `D3DPOOL_DEFAULT` in cached system memory rather than uncached memory or host-visible VRAM, in order to allow fast readback from the CPU. Only useful for buggy applications. This may reduce GPU-bound performance.
 
