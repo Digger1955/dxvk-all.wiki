@@ -1,5 +1,15 @@
 # Frequently Asked Questions (FAQ)
 
+## Q: I am a Wine/Proton fork developer, how can I properly integrate and provide DXVK-GPLALL as a part of Wine/Proton fork distribution?
+
+### A: Solution:
+
+1. You should not change DXVK-GPLALL default settings. Its default settings are aimed at the widest possible compatibility.
+
+2. For users that want to change DXVK-GPLALL settings, you should recommend to use [`DXVK_CONFIG` environment variable or usage of `dxvk.conf` configuration file](https://github.com/Digger1955/dxvk-gplasync-lowlatency?tab=readme-ov-file#dxvkconf-config-file-location). They both are using the same syntax and provide access to the same settings. DXVK-GPLALL fully implements upstream DXVK, DXVK-GPLAsync and DXVK Low Latency and their respective settings, which can be configured using `DXVK_CONFIG` environment variable or `dxvk.conf` configuration file.
+
+3. You should always provide link to the [dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide), so the user can fine-tune DXVK-GPLALL for specific needs.
+
 ## Q: How to run applications with DXVK on Windows 10/11 with NVIDIA GPUs?
 
 ### A: Solution:
