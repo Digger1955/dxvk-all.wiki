@@ -18,11 +18,11 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
       - Recommended build, if you have: 
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O2-LTCG`
+        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O2-LTCG`/`SSE2-O1_Oi_Ob3-LTCG`
 
-        b) AMD CPU, such as AMD Zen (Zen1) and newer: `AVX2-O2-LTCG-AMD64`
+        b) AMD CPU, such as AMD Zen (Zen1) and newer: `AVX2-O2-LTCG-AMD64`/`AVX2-O1_Oi_Ob3-LTCG-AMD64`
 
-        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O2-LTCG-INTEL64`
+        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O2-LTCG-INTEL64`/`SSE4.2-O1_Oi_Ob3-LTCG-INTEL64`
 
   - Compiler: `GCC`
 
