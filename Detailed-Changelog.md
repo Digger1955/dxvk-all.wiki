@@ -1,3 +1,177 @@
+## DXVK-GPLAsync-LowLatency 2.6.6-1 (DXVK-GPLALL 2.6.6-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.6-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.6-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.6-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O2-LTCG 2.6.6-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O2-LTCG-AMD64 2.6.6-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O2-LTCG-INTEL64 2.6.6-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.6-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.6-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.6-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+**IMPORTANT:** DXVK-GPLALL 2.6.x version will be maintained for GPUs/drivers that do not have `VK_KHR_maintenance5` and/or `maxPushConstantsSize=256`. Commits from DXVK, DXVK GPLAsync, DXVK Low Latency will be ported to DXVK-GPLALL 2.6.x, if possible. Also, DXVK-GPLALL 2.6.x will be recompiled from time to time, when new compiler versions with significant improvements are out.
+
+Fourth maintenance release of DXVK-GPLALL 2.6.x branch.
+
+**IMPORTANT:** Please refer to [DXVK-GPLALL Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options) for information about changes to the recommended configuration of [Low Latency Frame Pacing Options](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options).
+
+ - **Significant changes**:
+    - `DXVK`: [[dxvk] Throttle resource eviction](https://github.com/doitsujin/dxvk/pull/5499)
+      - Improves performance under extreme memory pressure.
+    - `DXVK Low Latency`: [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+      - Significant precision and smoothness improvements for GPU Drivers that support `VK_EXT_calibrated_timestamps`. **Note**: `VK_EXT_calibrated_timestamps` was used instead of `VK_KHR_calibrated_timestamps` due to larger coverage of devices and drivers.
+      - **IMPORTANT**: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. In order to check, whether GPU has `timestampValidBits = 64`, use Vulkan GPUInfo website, section "Queue Families".  Example - [NVIDIA GeForce GT730M](https://vulkan.gpuinfo.org/displayreport.php?id=45485#queuefamilies).
+      - **IMPORTANT**: On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use DXVK-GPLALL 2.6.6-1 on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`.
+    - `DXVK Low Latency`: [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+      - CPU-bound performance improvements.
+    - `DXVK Low Latency`: [Threaded sleep](https://github.com/netborg-afps/dxvk-low-latency/pull/16/)
+      - Significant smoothness improvements, minor performance and latency improvement.
+ - **DXVK-GPLALL changes**:
+    - `GCC`: Added `-ffunction-sections`, `-fdata-sections`, `-Wl,--gc-sections` flags.
+      - Has the same effect as `/Gw`, `/GF`, `/Gy`, `/OPT:REF,ICF` for `MSVC` - reduces DLLs size and potentially improves performance.
+    - `GCC-SSE4.2-O3-LTO-INTEL`: Added `-mbmi`, `-mbmi2`, `-mmovbe` flags.
+      - Allows compiler usage of BMI, BMI2 and MOVBE instructions, which improve CPU-bound performance. These instructions are non-AVX part of `x86-64-v3` set and do not change DXVK-GPLALL requirements specified in [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide). 
+        - **Note**: `MSVC-AVX2-O2-LTCG-AMD64` build uses all of these instructions as a part of `/arch:AVX2`. `MSVC-SSE4.2-O2-LTCG-INTEL64` build does not use these instructions, due to `/arch:SSE4.2`, and there is no way to specify usage of separate instruction in `MSVC` compiler.
+    - `GCC-SSE4.2-O3-LTO-GENERIC`: Added `-mbmi`, `-mmovbe` flags.
+      - Allows compiler usage of BMI and MOVBE instructions, which improve CPU-bound performance. These instructions are non-AVX part of `x86-64-v3` set and do not change DXVK-GPLALL requirements specified in [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide). 
+        - **Note**: `-mbmi2` flag is not used, in order to avoid performance regression on AMD CPUs up to and including Zen2, due to usage of BMI2 `PDEP/PEXT` instructions.
+    - `MSVC`: Changed optimization level from `/O2` to `/O1` with `/Oi`.
+      - CPU-bound performance improvements. For DXVK-type workloads (DirectX-to-Vulkan translation layer) on out-of-order CPUs (all x86-64 CPUs) fitting a code segment into the instruction cache is preffered to fastest code. Older CPUs with slower and smaller cache will see the most significant performance improvements.
+        - **Note**: For `GCC`, change from `-O3` to `-Os` leads to compilation failure, probably due to alignment issues.
+    - `GCC`: Added `-Wno-deprecated` flag to silence not very useful compilation warnings about `-mtune=x86-64` usage.
+    - `MSVC`: Set `/Qpar-report:1` and `/Qvec-report:1` flags to decrease compilation logs size.
+    - `MSVC` and `MSVC-AVX2-O2-LTCG-AMD64`: Additions of default `MSVC` flags, in order to have an explicit way to change `MSVC` defaults - no functional changes.
+    - `Clang`: Added `-fwhole-program-vtables` compiler flag.
+      - Requires FullLTO, enables single-implementation devirtualization and virtual constant propagation, improves CPU-bound performance.
+    - `GCC/MSVC/Clang`: Added explanatory comments to compiler optimization flags.
+
+Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+**List of ported and adapted upstream DXVK commits**:
+
+[584041f](https://github.com/doitsujin/dxvk/commit/584041f1422b49da590c5fe9024e9e9ab0180e76) - [util] Add a frame cap for The Evil Within 2
+
+[c774d93](https://github.com/doitsujin/dxvk/commit/c774d93309ae5108f63c0051505c2eef79b00779) - [include] Fix Windows typedefs in native headers
+
+[5c3437c](https://github.com/doitsujin/dxvk/commit/5c3437c354c16b4c8f09eeb13759183d6b0717d1) - [d3d11] Fix surface map flags check
+
+[a26a504](https://github.com/doitsujin/dxvk/commit/a26a504cf5052fb1f1e52f420b9c14bc910554e6) - [d3d11] Add D3D11Device::RegisterDeviceRemovedEvent() stub
+
+[b776f63](https://github.com/doitsujin/dxvk/commit/b776f636cd3cf8c64b8f8267e2fd517955acaa09) - [dxvk] Fix VVL error about vkGetPhysicalDeviceMultisamplePropertiesEXT
+
+[c10c75e](https://github.com/doitsujin/dxvk/commit/c10c75ef36aa8029631d3172b21850325903958c) - [d3d8] Readjust ZBIAS factor
+
+[aa7f779](https://github.com/doitsujin/dxvk/commit/aa7f7792335f0a98e72a1fa570af4cd0f6d5b6e9) - Support for MW:R HMW-Mod
+
+[08925ba](https://github.com/doitsujin/dxvk/commit/08925bae466cce6b9441ca2a142619b94747d782) - Add comment for AMD AGS crash in HMW-Mod
+
+[77d57f2](https://github.com/doitsujin/dxvk/commit/77d57f2dcf3d4df0c3904b3c47bd4d82a966d3a1) - [util] Add infinite warfare / iw7-mod support
+
+[8710c80](https://github.com/doitsujin/dxvk/commit/8710c8079f5a400e51449756fba697f09fd85395) - [dxgi,dxvk] Add support for P010/P016 textures
+
+[a5d2ded](https://github.com/doitsujin/dxvk/commit/a5d2ded433753102ed93cac62531c10f91eb57dd) - [d3d9] Allow cursor clears on hidden HW cursors
+
+[9d5dd98](https://github.com/doitsujin/dxvk/commit/9d5dd98ac79e28ca975abbba64931e1c2ae3a798) - [d3d9] Add a tiny amount of padding to texture mapping data - [[d3d9] Add a tiny amount of padding to texture mapping data](https://github.com/doitsujin/dxvk/pull/5466)
+
+[252bdd8](https://github.com/doitsujin/dxvk/commit/252bdd86c64e22775c2dd9ff0af432ef2501e5ef) - [util] Remove BlazBlue textureMemory workaround - [[d3d9] Add a tiny amount of padding to texture mapping data](https://github.com/doitsujin/dxvk/pull/5466)
+
+[c27ef1c](https://github.com/doitsujin/dxvk/commit/c27ef1c43a93741ec1e8d1dc55b6bcf2444a471f) - [util] Spoof GPU for Sims 3
+
+[fe277ae](https://github.com/doitsujin/dxvk/commit/fe277ae0f9ce39d1b143ed34e5d2ea7bc614d306) - Correct a few native API data types
+
+[eab5145](https://github.com/doitsujin/dxvk/commit/eab514588a1bcd0039f60cc4d0c5b0aa8d5179b9) - [d3d11] Construct D3D11DXGISurface with only ID3D11Resource. - [[d3d11] Implement subresource surface support.](https://github.com/doitsujin/dxvk/pull/5466)
+
+[0bf876e](https://github.com/doitsujin/dxvk/commit/0bf876eb96767b3548aff3b27985f08d819bcd99) - [d3d11] Implement subresource surface support. - [[d3d11] Implement subresource surface support.](https://github.com/doitsujin/dxvk/pull/5466)
+
+[4bbe487](https://github.com/doitsujin/dxvk/commit/4bbe4879496714763c86c15b7875c3fd9333000c) - [util] Fix crash on resolution change in Pirates
+
+[c8d5d8e](https://github.com/doitsujin/dxvk/commit/c8d5d8ea18cee1333ba9e377107633535cb83ff5) - [dxgi] Do not update target frame rate when PRESENT_TEST is set
+
+[aadc4b4](https://github.com/doitsujin/dxvk/commit/aadc4b49804fce1ca404ed5f82136ece2ea4f16c) - meson: Fix glfw dependency request to use correct pkgconfig name
+
+[9f97d4c](https://github.com/doitsujin/dxvk/commit/9f97d4c2336340bcc57b3bd53ae94f49395d824b) - native: Add define for DECLARE_INTERFACE_IID
+
+[31c5433](https://github.com/doitsujin/dxvk/commit/31c543361ef469cedbd0c4f56dc8dcbc8e60c6be) - [dxvk] Throttle resource eviction
+
+[d222d2c](https://github.com/doitsujin/dxvk/commit/d222d2c3354644f2e1db8ee4515f93f7667e2ccf) - [util] Disable direct image mapping for Total War Pharaoh Dynasties
+
+[b02cac8](https://github.com/doitsujin/dxvk/commit/b02cac89fc12c11b33022524678201250624e2c8) - [meta] FIFA regex adjustment
+
+[4357d63](https://github.com/doitsujin/dxvk/commit/4357d6382a9df453752d958e35dc8715241cc306) - [util] Enable zeroMappedMemory for Dawn of War DE
+
+[fae3c43](https://github.com/doitsujin/dxvk/commit/fae3c43607742d1c118fd561ba5f4e9a7bb1540b) - [meta] Expand the W40K DoW DE regex
+
+[6f3a758](https://github.com/doitsujin/dxvk/commit/6f3a758f7982fc51a5ddd41f316aef13c6dd1285) - [util] Enable zeroMappedMemory for Nioh 2
+
+[1ebe643](https://github.com/doitsujin/dxvk/commit/1ebe643cc2a3144e172d2b7762412b0982a48f6c) - [CI] Run steamrt container with --user 1001
+
+[1676dca](https://github.com/doitsujin/dxvk/commit/1676dcaf342a9b13af86c0464ad46235687727a6) - [dxvk] Fix build failure with Clang 22
+
+**List of ported and adapted DXVK Low Latency commits**: 
+
+[9b15fdc](https://github.com/netborg-afps/dxvk/commit/9b15fdc69defa7346c5eca3adfb5d3070046eaeb) - [dxvk] Switch to implicit VRR frame pacing - [Switch to implicit VRR pacing](https://github.com/netborg-afps/dxvk/pull/8/)
+  - **Note**: No functional changes compared to [691cab5](https://github.com/netborg-afps/dxvk/pull/8/commits/691cab5a611dfd0949a4ee3a2808f4b38ec44df3)
+
+[075d652](https://github.com/netborg-afps/dxvk/commit/075d6522e654d5653b2bd3818a6452647486c8d9) - [dxvk] Drop the V-Sync requirement for VRR pacing - [Switch to implicit VRR pacing](https://github.com/netborg-afps/dxvk/pull/8/)
+  - **Note**: No functional changes compared to [b7e76e6](https://github.com/netborg-afps/dxvk/pull/8/commits/b7e76e6610bd1304213c81084244248ade757e50)
+
+[1a928cd](https://github.com/netborg-afps/dxvk/commit/1a928cd30ffb021edf71b6ba6166cffb432cd3b3) - [dxvk] Disable V-Sync buffer tracking
+
+[cf650d7](https://github.com/netborg-afps/dxvk/commit/cf650d72adcd51e959dfd8fc5b45690b52429003) - [dxvk] Add VK_KHR_calibrated_timestamps - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+  - **Note**: `VK_EXT_calibrated_timestamps` was used instead of `VK_KHR_calibrated_timestamps` due to larger coverage of devices and drivers.
+
+[ae4db00](https://github.com/netborg-afps/dxvk/commit/ae4db001b2d44fb7ed8c35147f8ae7feffbe9ef2) - [dxvk] Improve GPU runtime estimation - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+
+[177919e](https://github.com/netborg-afps/dxvk/commit/177919e705152102d61aa5e2fef0667c76e4cb31) - [util] Add ringbuffer allocator - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+
+[b10ff87](https://github.com/netborg-afps/dxvk/commit/b10ff874cb534a8ab7236b3a7226991c883be9f4) - [dxvk] Add query pools to the frame pacer - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+
+[28a142e](https://github.com/netborg-afps/dxvk/commit/28a142e10ff0a1e7d0885fe25d17d5fb8ea43f88) - [dxvk] Write device timestamp at the end of each submit - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+
+[76592cf](https://github.com/netborg-afps/dxvk/commit/76592cf6e7fb19f1286e231374fe68d39fef4f2c) - [dxvk] Use device timestamps for frame pacing - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+
+[96f0acf](https://github.com/netborg-afps/dxvk/commit/96f0acf4969ba95390c6a292a67db523ea39b4da) - [dxvk] Check VK_KHR_calibrated_timestamps support for frame pacing - [Use calibrated device timestamps for each submit](https://github.com/netborg-afps/dxvk/pull/9)
+  - **Note**: `VK_EXT_calibrated_timestamps` was used instead of `VK_KHR_calibrated_timestamps` due to larger coverage of devices and drivers.
+  - **IMPORTANT**: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. In order to check, whether GPU has `timestampValidBits = 64`, use Vulkan GPUInfo website, section "Queue Families".  Example - [NVIDIA GeForce GT730M](https://vulkan.gpuinfo.org/displayreport.php?id=45485#queuefamilies)
+  - **IMPORTANT**: On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use DXVK-GPLALL 2.6.6-1 on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`.
+
+[55558cb](https://github.com/netborg-afps/dxvk-low-latency/commit/55558cbb321cbea40acc76b242492e6b8cdd12ed) - [dxvk] Fix GPU runtime in GpuProgress
+
+[330afbd](https://github.com/netborg-afps/dxvk-low-latency/commit/330afbdc89f55afbd46e7af4916b0153b82465d2) - [dxvk] Improve robustness to stutters
+
+[40e778a](https://github.com/netborg-afps/dxvk-low-latency/commit/40e778a42b914b204586ac275260f70b0798e92a) - [dxvk] Enable calibrated timestamps only for low-latency modes - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+  - **IMPORTANT**: This commit makes possible for DXVK-GPLALL to work on devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) in `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"` modes.
+
+[159ff57](https://github.com/netborg-afps/dxvk-low-latency/commit/159ff57d54272e71def0a4203f3cf8a13ed41bb3) - [dxvk] Fix ringbuffer allocator bug - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[eeb9e83](https://github.com/netborg-afps/dxvk-low-latency/commit/eeb9e832c0f4c328ce65a071785fd1a81332ca27) - [dxvk] Reduce memory footprint of latency markers - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[e554b1b](https://github.com/netborg-afps/dxvk-low-latency/commit/e554b1b9b09ab524f31ce02fe99aae9f99fc7cca) - [dxvk] Optimize DxvkSharedAllocationCache::freeAllocation - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[c42092a](https://github.com/netborg-afps/dxvk-low-latency/commit/c42092abe4925a27188c9fe61a9a21b4a038bad1) - [dxvk] Optimize DxvkCsChunkPool - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[b81475c](https://github.com/netborg-afps/dxvk-low-latency/commit/b81475c3e3cc68dd4d50a2493ad6047a6d25e09e) - [dxvk] Optimize sync::Fence - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[96daf3c](https://github.com/netborg-afps/dxvk-low-latency/commit/96daf3cada90940460dcdc68d8aa5bdb29cfedfa) - [util] Add sync::AtomicSignal based on WaitOnAddress / futex - [Threaded sleep](https://github.com/netborg-afps/dxvk-low-latency/pull/16/)
+
+[5311d42](https://github.com/netborg-afps/dxvk-low-latency/commit/5311d4261a1c8188b5b66faa065ba43d77535174) - [dxvk] Add ThreadedSleep - [Threaded sleep](https://github.com/netborg-afps/dxvk-low-latency/pull/16/)
+
+[6ccd7b4](https://github.com/netborg-afps/dxvk-low-latency/commit/6ccd7b4958364c00137bf57c962fde2679c013af) - [dxvk] Add frame duration measurement for app-thread - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[9b85b1e](https://github.com/netborg-afps/dxvk-low-latency/commit/9b85b1e6f41664ad51fcaed31ff75605881367f5) - [dxvk] Add jitter tracking - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[07d5b3e](https://github.com/netborg-afps/dxvk-low-latency/commit/07d5b3e45f83c12e3fce27414ddc6fbfcfebb886) - [hud] Change initialization location of latency hud items - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) - [hud] Add jitter hud item - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
 ## DXVK-GPLAsync-LowLatency 2.7.1-2 (DXVK-GPLALL 2.7.1-2)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-3.
