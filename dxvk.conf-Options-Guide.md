@@ -2,6 +2,38 @@
 
 This guide aims to highlight the most frequently needed and most useful options available for configuration in `dxvk.conf` to customize DXVK for the needs of a specific end user and to provide the recommendations to achieve the best possible performance without significantly reducing image quality. Both upstream DXVK and DXVK-GPALL options are presented here. If the option is not mentioned in this guide, then usually there is no need to change it, but still all options and their respective descriptions are specified in `dxvk.conf`. DXVK HUD options are specified in [README.md](https://github.com/Digger1955/dxvk-gplasync-lowlatency/blob/GPLALL/README.md).
 
+## Quick Start Guide
+
+DXVK-GPLALL by default, i.e. no user actions needed, configured as:
+
+```
+ dxvk.enableGraphicsPipelineLibrary = False
+ dxvk.enableAsync = True
+ dxvk.gplAsyncCache = True
+ dxvk.framePace = "low-latency"
+ dxvk.latencySleep = False
+```
+
+Default `dxvk.framePace = "low-latency"` configuration aims to provide stable frametimes, input latency and image smoothness similar to NVIDIA Reflex/AMD Anti-Lag/Intel XeLL solutions, at the expense of higher CPU load than upstream DXVK, and, therefore, lower Max FPS. Default configuration works better than upstream DXVK, if user needs any FPS Limiter. As a side result of `dxvk.enableGraphicsPipelineLibrary = False` user may observe lower VRAM usage and lower GPU/CPU load than upstream DXVK.
+
+If user requires to achieve highest possible FPS with lowest CPU load, without any regards for actual frametimes, input latency and image smoothness (e.g. for benchmarking purposes), then upstream DXVK default `max-frame-latency` mode should be manually activated by user:
+
+```
+dxvk.framePace = "max-frame-latency"
+```
+
+This mode should not be used with any FPS Limiters, because actual frametimes, input latency and image smoothness will be worse than `dxvk.framePace = "low-latency"`, although, CPU load will be lower.
+
+If user requires to achieve even better frametimes, input latency and image smoothness than `low-latency` mode, then `low-latency-vrr-x` mode should be manually activated by user. `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`:
+
+```
+dxvk.framePace = "low-latency-vrr-360"
+```
+
+This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `low-latency` on such displays. This is the recommended mode for everyday usage. It works better than `low-latency` mode, if user needs any FPS Limiter. **Note**: This mode is not default, only because there is no way (for now) to automatically determine user's display refresh rate.
+
+More information on how to properly configure DXVK-GPLALL and tune it for user's system and use-case provided below.
+
 ## DXVK-GPLALL Options
 
 ### GPLAsync Options
