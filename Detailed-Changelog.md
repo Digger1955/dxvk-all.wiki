@@ -21,7 +21,7 @@ It consists of:
 
 Fourth maintenance release of DXVK-GPLALL 2.6.x branch.
 
-**IMPORTANT:** Please refer to [DXVK-GPLALL Wiki](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options) for information about changes to the recommended configuration of [Low Latency Frame Pacing Options](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#low-latency-frame-pacing-options).
+**IMPORTANT:** Please refer to [Quick Start Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#quick-start-guide) to achieve the best results on the end-user system.
 
  - **Significant changes**:
     - `DXVK`: [[dxvk] Throttle resource eviction](https://github.com/doitsujin/dxvk/pull/5499)
