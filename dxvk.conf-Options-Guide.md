@@ -34,7 +34,7 @@ This mode does not strictly require VRR display, but it is designed for VRR disp
 
 More information on how to properly configure DXVK-GPLALL and tune it for user's system and use-case provided below.
 
-### `DXVK-GPLALL 2.6.6-1` requirements
+### `DXVK-GPLALL 2.6.6-1` Requirements
 
   - On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.6-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. 
     - *Reason*: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. 
