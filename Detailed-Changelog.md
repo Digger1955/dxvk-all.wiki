@@ -1,3 +1,72 @@
+## DXVK-GPLAsync-LowLatency 2.7.1-3 (DXVK-GPLALL 2.7.1-3)
+
+Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.7.1-3
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.7.1-3
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.7.1-3
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.7.1-3
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.7.1-3
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.7.1-3
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.7.1-3
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.7.1-3
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.7.1-3
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+**IMPORTANT:** Please refer to [Quick Start Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#quick-start-guide) to achieve the best results on the end-user system.
+
+ - **DXVK-GPLALL changes**:
+    - `GCC`: Added `-ffunction-sections`, `-fdata-sections`, `-Wl,--gc-sections` flags.
+      - Has the same effect as `/Gw`, `/GF`, `/Gy`, `/OPT:REF,ICF` for `MSVC` - reduces DLLs size and potentially improves performance.
+    - `GCC-SSE4.2-O3-LTO-INTEL`: Added `-mbmi`, `-mbmi2`, `-mmovbe` flags.
+      - Allows compiler usage of BMI, BMI2 and MOVBE instructions, which improve CPU-bound performance. These instructions are non-AVX part of `x86-64-v3` set and do not change DXVK-GPLALL requirements specified in [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide). 
+        - **Note**: `MSVC-AVX2-O1_Oi_Ob3-LTCG-AMD64` build uses all of these instructions as a part of `/arch:AVX2`. `MSVC-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64` build does not use these instructions, due to `/arch:SSE4.2`, and there is no way to specify usage of separate instruction in `MSVC` compiler.
+    - `GCC-SSE4.2-O3-LTO-GENERIC`: Added `-mbmi`, `-mmovbe` flags.
+      - Allows compiler usage of BMI and MOVBE instructions, which improve CPU-bound performance. These instructions are non-AVX part of `x86-64-v3` set and do not change DXVK-GPLALL requirements specified in [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide). 
+        - **Note**: `-mbmi2` flag is not used, in order to avoid performance regression on AMD CPUs up to and including Zen2, due to usage of BMI2 `PDEP/PEXT` instructions.
+    - `MSVC`: Changed optimization level from `/O2` to `/O1` with `/Oi`.
+      - CPU-bound performance improvements. For DXVK-type workloads (DirectX-to-Vulkan translation layer) on out-of-order CPUs (all x86-64 CPUs) fitting a code segment into the instruction cache is preffered to fastest code. Older CPUs with slower and smaller cache will see the most significant performance improvements.
+        - **Note**: For `GCC`, change from `-O3` to `-Os` leads to compilation failure, probably due to alignment issues.
+    - `GCC`: Added `-Wno-deprecated` flag to silence not very useful compilation warnings about `-mtune=x86-64` usage.
+    - `MSVC`: Set `/Qpar-report:1` and `/Qvec-report:1` flags to decrease compilation logs size.
+    - `MSVC` and `MSVC-AVX2-O1_Oi_Ob3-LTCG-AMD64`: Additions of default `MSVC` flags, in order to have an explicit way to change `MSVC` defaults - no functional changes.
+    - `Clang`: Added `-fwhole-program-vtables` compiler flag.
+      - Requires FullLTO, enables single-implementation devirtualization and virtual constant propagation, improves CPU-bound performance.
+    - `GCC/MSVC/Clang`: Added explanatory comments to compiler optimization flags.
+ - Updated DXVK Low Latency-part of the source code to the latest state.
+    - Improvements in DXVK Low Latency are significant enough to bulid a new DXVK-GPLALL release.
+        - **Note**: Upstream DXVK commits, that are part of DXVK Low Latency 2.7.1-3-521, are not part of this release, due to upstream DXVK WIP-state.
+
+**List of ported and adapted DXVK Low Latency commits**: 
+
+[40e778a](https://github.com/netborg-afps/dxvk-low-latency/commit/40e778a42b914b204586ac275260f70b0798e92a) - [dxvk] Enable calibrated timestamps only for low-latency modes - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[159ff57](https://github.com/netborg-afps/dxvk-low-latency/commit/159ff57d54272e71def0a4203f3cf8a13ed41bb3) - [dxvk] Fix ringbuffer allocator bug - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[eeb9e83](https://github.com/netborg-afps/dxvk-low-latency/commit/eeb9e832c0f4c328ce65a071785fd1a81332ca27) - [dxvk] Reduce memory footprint of latency markers - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[e554b1b](https://github.com/netborg-afps/dxvk-low-latency/commit/e554b1b9b09ab524f31ce02fe99aae9f99fc7cca) - [dxvk] Optimize DxvkSharedAllocationCache::freeAllocation - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[c42092a](https://github.com/netborg-afps/dxvk-low-latency/commit/c42092abe4925a27188c9fe61a9a21b4a038bad1) - [dxvk] Optimize DxvkCsChunkPool - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[b81475c](https://github.com/netborg-afps/dxvk-low-latency/commit/b81475c3e3cc68dd4d50a2493ad6047a6d25e09e) - [dxvk] Optimize sync::Fence - [Minor optimizations](https://github.com/netborg-afps/dxvk-low-latency/pull/15)
+
+[96daf3c](https://github.com/netborg-afps/dxvk-low-latency/commit/96daf3cada90940460dcdc68d8aa5bdb29cfedfa) - [util] Add sync::AtomicSignal based on WaitOnAddress / futex - [Threaded sleep](https://github.com/netborg-afps/dxvk-low-latency/pull/16/)
+
+[5311d42](https://github.com/netborg-afps/dxvk-low-latency/commit/5311d4261a1c8188b5b66faa065ba43d77535174) - [dxvk] Add ThreadedSleep - [Threaded sleep](https://github.com/netborg-afps/dxvk-low-latency/pull/16/)
+
+[6ccd7b4](https://github.com/netborg-afps/dxvk-low-latency/commit/6ccd7b4958364c00137bf57c962fde2679c013af) - [dxvk] Add frame duration measurement for app-thread - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[9b85b1e](https://github.com/netborg-afps/dxvk-low-latency/commit/9b85b1e6f41664ad51fcaed31ff75605881367f5) - [dxvk] Add jitter tracking - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[07d5b3e](https://github.com/netborg-afps/dxvk-low-latency/commit/07d5b3e45f83c12e3fce27414ddc6fbfcfebb886) - [hud] Change initialization location of latency hud items - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
+[9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) - [hud] Add jitter hud item - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
+
 ## DXVK-GPLAsync-LowLatency 2.6.6-1 (DXVK-GPLALL 2.6.6-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
