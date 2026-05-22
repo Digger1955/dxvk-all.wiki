@@ -1,3 +1,27 @@
+## DXVK-GPLAsync-LowLatency 2.7.1-4 (DXVK-GPLALL 2.7.1-4)
+
+Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.7.1-4
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.7.1-4
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.7.1-4
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.7.1-4
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.7.1-4
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.7.1-4
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.7.1-4
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.7.1-4
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.7.1-4
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+- Improved state cache functionality by removing duplicated depth-stencil states and using depth-stencil states synthesised at write time. Author - [Laitinlok](https://github.com/Digger1955/dxvk-gplasync-lowlatency/pull/81).
+  - Improves CPU-bound performance, fixes minor stuttering.
+- `GCC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 16.1.
+- `MSVC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, was forced to MSVC 2022, due to MSVC 2026 WIP-state.
+
 ## DXVK-GPLAsync-LowLatency 2.7.1-3 (DXVK-GPLALL 2.7.1-3)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
