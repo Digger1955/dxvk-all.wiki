@@ -17,7 +17,7 @@ It consists of:
 
 **Release Notes:**
 
-- Improved state cache functionality by removing duplicated depth-stencil states and using depth-stencil states synthesised at write time. Author - [Laitinlok](https://github.com/Digger1955/dxvk-gplasync-lowlatency/pull/81).
+- `GPLALL`: Improved state cache functionality by removing duplicated depth-stencil states and using depth-stencil states synthesised at write time. Author - [Laitinlok](https://github.com/Digger1955/dxvk-gplasync-lowlatency/pull/81).
   - Improves CPU-bound performance, fixes minor stuttering.
 - `GCC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 16.1.
 - `MSVC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, was forced to MSVC 2022, due to MSVC 2026 WIP-state.
