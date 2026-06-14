@@ -1,3 +1,157 @@
+## DXVK-GPLAsync-LowLatency 2.6.7-1 (DXVK-GPLALL 2.6.7-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/6d61f53b8f17880cd28c49200ae28632c05abe6b/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.7-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.7-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.7-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.6.7-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.7-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.7-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.7-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.7-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.7-1
+ - Source Code
+ - dxvk.conf
+
+**DXVK-GPLALL Roadmap:**
+
+ - After the release of DXVK 3.x, two separate DXVK-GPLALL branches will be maintained.
+   - DXVK-GPLALL 3.x branch, which will consist of `upstream DXVK 3.x + GPLAsync-patch + Low Latency commits + GPLALL-specific commits`. It will be updated on every upstream DXVK 3.x release, but only after every aforementioned component is considered ready.
+     - DXVK-GPLALL 3.x branch will be the most performant version of DXVK-GPLALL, due to DXVK 3.x improvements, such as new shader compiler, usage of `VK_EXT_descriptor_heap`, huge number of various improvements etc.
+   - DXVK-GPLALL 2.x branch, specifically DXVK-GPLALL 2.6.x branch, which will consist of `upstream DXVK 2.6.2 + later commits + GPLAsync-patch + Low Latency commits + GPLALL-specific commits`. It will be maintained for GPUs/drivers that do not meet requirements for DXVK 2.7.x and later. It will be updated if/when there will be reasonable amount of changes to justify new release.
+     - DXVK-GPLALL 2.6.x branch is chosen due to its broader compatibility, the fact that `DXVK-GPLALL 2.6.7-1` is the most performant variant of DXVK-GPLALL 2.x branch and because it incorporates huge number of fixes from upstream DXVK that are not present in DXVK-GPLALL 2.7.x branch.
+
+ - DXVK-GPLALL 2.7.x branch will no longer be updated. This decision was made, because DXVK-GPLALL 2.6.x branch have accumulated huge number of fixes and improvements from upstream DXVK that are not present in DXVK-GPLALL 2.7.x branch. Due to this fact, it makes no sense to update DXVK-GPLALL 2.7.x branch.
+   - `DXVK-GPLALL 2.7.1-4` users should update to `DXVK-GPLALL 2.6.7-1`. The only missing functionality from DXVK-GPLALL 2.6.x branch is `VK_EXT_descriptor_buffer`, which is already deperecated by upstream DXVK in favor of `VK_EXT_descriptor_heap` in DXVK 3.x.
+     - **Note:** On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.7-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. Performance of these modes is improved in `DXVK-GPLALL 2.6.7-1` in comparison to both `DXVK-GPLALL 2.7.1-4` and `DXVK-GPLALL 2.6.6-1`.
+       - *Reason*: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. 
+         - In order to check, whether GPU has `timestampValidBits = 64`, use Vulkan GPUInfo website, section "Queue Families".  Example - [NVIDIA GeForce GT730M](https://vulkan.gpuinfo.org/displayreport.php?id=45485#queuefamilies).
+
+**Release Notes:**
+
+Fifth maintenance release of DXVK-GPLALL 2.6.x branch.
+
+ - **Significant changes**:
+    - `DXVK`: [[d3d11] Fix deadlock when recursively destroying state objects](https://github.com/doitsujin/dxvk/pull/5586)
+      - Allows correct functioning of [Luma Framework](https://github.com/Filoppi/Luma-Framework).
+    - `DXVK`: [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+      - Improves CPU-bound performance, allows to backport state cache improvements from `DXVK-GPLALL 2.7.1-4`.
+    - `DXVK`: [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+      - Improves CPU-bound performance and shaders compilation time.
+    - `DXVK`: [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+      - Implements `D3DRS_MULTISAMPLEANTIALIAS` in D3D9 and fixes rendering issues in some games with MSAA.
+    - `DXVK`: [Fix parallel pipeline variant compiles](https://github.com/doitsujin/dxvk/pull/5673)
+      - Improves CPU-bound performance and shaders compilation time, allows to use more performant version of `GPLAsync` patch.
+    - `DXVK`: [eae7563](https://github.com/doitsujin/dxvk/commit/eae756358b52bed8399904010f676883e5b4af27) - [dxvk] Dirty-check input layouts in the backend
+      - Improves CPU-bound performance.
+ - **DXVK-GPLALL changes**:
+    - `GPLALL`: Improved state cache functionality by removing duplicated depth-stencil states and using depth-stencil states synthesised at write time. Author - [Laitinlok](https://github.com/Digger1955/dxvk-gplasync-lowlatency/pull/81), backport - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/commit/7d75fc049783e42cf42dcd80fbb0eefb69506715)
+      - Improves CPU-bound performance, fixes minor stuttering.
+    - `GPLALL`: Switched to more performant version of `GPLAsync` patch. Author - [Britt Yazel](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/6d61f53b8f17880cd28c49200ae28632c05abe6b/patches/dxvk-gplasync-master.patch), backport - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/commit/6d430e7a3d9d32ae5e75ac24b50f3cdd8afc489f)
+      - Improves CPU-bound performance and shaders compilation time.
+    - `GPLALL`: Implemented Dynamic State-Aware Bind-Skip. Based on - [isygold](https://github.com/isygold/Star-Engine-DXVK-Releases), idea and initial implementation - [Laitinlok](https://github.com/Digger1955/dxvk-gplasync-lowlatency/pull/81), actual implementation and backport - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/commit/7d75fc049783e42cf42dcd80fbb0eefb69506715)
+      - Improves CPU-bound performance and applications startup time.
+    - `GCC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 16.1.
+    - `MSVC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, was forced to MSVC 2022, due to MSVC 2026 WIP-state.
+
+Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+**List of ported and adapted upstream DXVK commits**:
+
+[a1abc9c](https://github.com/doitsujin/dxvk/commit/a1abc9c4a913aedc2a575a2ee8cc98011b4e5fa3) - [wsi] Don't treat SDL_SetWindowPosition failure as fatal
+
+[b1b1d97](https://github.com/doitsujin/dxvk/commit/b1b1d97b03b05c1e5c7b76b17a530bc61fe4c2b8) - [d3d9] Fix weird 16-bit swapchain format mapping - [Port built-in shaders to dxbc-spv IR](https://github.com/doitsujin/dxvk/pull/5531)
+
+[011706c](https://github.com/doitsujin/dxvk/commit/011706c611dbc34c31e0acd2eca249bc20542e48) - [d3d11] Fix deadlock when recursively destroying state objects
+
+[89087e6](https://github.com/doitsujin/dxvk/commit/89087e6797284841efaaa795cd24cb7121ea1d26) - [dxgi] Update UMD version
+
+[e3d3f69](https://github.com/doitsujin/dxvk/commit/e3d3f69fe3707a6c0b6886262d404f5af92b4b33) - [dxvk] Always re-route mapped allocations to cached memory on tilers
+
+[817081a](https://github.com/doitsujin/dxvk/commit/817081a9d9610c544414e4bcb40e9073d11c2d69) - [d3d9] Add option to force draw time buffer uploads - [Add option to force draw time upload to work around game bug](https://github.com/doitsujin/dxvk/pull/5602)
+
+[3174b66](https://github.com/doitsujin/dxvk/commit/3174b66ed9fae84c1c4f2c038b3121be4eb5526c) - [util] Enable draw time buffer uploads for CSGO and Insurgency - [Add option to force draw time upload to work around game bug](https://github.com/doitsujin/dxvk/pull/5602)
+
+[1986a9c](https://github.com/doitsujin/dxvk/commit/1986a9c666f9dc928c791de0598d3e653c2829cf) - [dxvk] Correctly track "move" usage
+
+[35eb7a2](https://github.com/doitsujin/dxvk/commit/35eb7a24abf0640a0c463b70289d17a6b48d5816) - [dxvk] Fix feature check when adding image usage flags
+
+[c2308b6](https://github.com/doitsujin/dxvk/commit/c2308b6bf136231fee5b02c525653a754ca296b8) - [d3d9] Disable sRGB support for D3DFMT_L8
+
+[bdda2cc](https://github.com/doitsujin/dxvk/commit/bdda2ccc0f8c0fd8646aea7b9c348fee51782a72) - [dxvk] Bump maximum number of dynamic states to 20 - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[6f0e2f1](https://github.com/doitsujin/dxvk/commit/6f0e2f159ae37fbf2fc20d4e44c0c3dafdb3091b) - [dxvk] Make depth bias enable fully dynamic - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[92d2145](https://github.com/doitsujin/dxvk/commit/92d2145172a08f8d38db92c1931992bcbd99f5d6) - [dxvk] Remove depth bias enable from rasterizer state - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[ab32c6c](https://github.com/doitsujin/dxvk/commit/ab32c6c37ff70539f1ebacbe002a0d37fb4024ba) - [dxvk] Make depth bounds state fully dynamic - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[e9708d1](https://github.com/doitsujin/dxvk/commit/e9708d135dc024ceb2b91b89ed5a424bb3a212f7) - [dxvk] Make depth-stencil state fully dynamic - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[da33bdf](https://github.com/doitsujin/dxvk/commit/da33bdfa0b6918571732e0e091711d2436655597) - [dxvk] Only enable dynamic stencil test when using a stencil format - [Make depth-stencil and depth bias state fully dynamic](https://github.com/doitsujin/dxvk/pull/4977)
+
+[94252d6](https://github.com/doitsujin/dxvk/commit/94252d6b632c0462335affc537062c089cbb024d) - [util] Add shared_mutex wrapper - [Add shader cache and enable dxbc-spirv by default](https://github.com/doitsujin/dxvk/pull/5207)
+
+[01cfc8e](https://github.com/doitsujin/dxvk/commit/01cfc8e40d99af2044a93892547de8e96446dff0) - [util] Add FNV-1a implementation - [Add shader cache and enable dxbc-spirv by default](https://github.com/doitsujin/dxvk/pull/5207)
+
+[48d25e6](https://github.com/doitsujin/dxvk/commit/48d25e69585e4dc2f3fe179ea43433bd8f31cc2b) - [util] Make fnv1a hash operate efficiently on byte arrays - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[9b1bb7b](https://github.com/doitsujin/dxvk/commit/9b1bb7be83dbbd7c8322069f206c2280b3e357a4) - [dxvk] Add hash functions to graphics and compute pipeline state - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[ceeb1d8](https://github.com/doitsujin/dxvk/commit/ceeb1d8b35817d42b147acc9893e79d4c3eced99) - [dxvk] Add efficient look-up table for pipeline variants - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[46ce92e](https://github.com/doitsujin/dxvk/commit/46ce92ec2f39c1d6ea07cf0da66aece66fd4c411) - [dxvk] Use new pipeline variant table for graphics pipelines - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[4412884](https://github.com/doitsujin/dxvk/commit/441288496c9fe998659f67fc69de2eced71bcfd0) - [dxvk] Use new pipeline variant table for compute pipelines - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[4057d3e](https://github.com/doitsujin/dxvk/commit/4057d3e313366ed5782a009c99baa43a0f8419c1) - [util] Remove thread-safe list - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[9380aaa](https://github.com/doitsujin/dxvk/commit/9380aaa532750f678f7bf4ca2cb32dfdb11f6686) - [dxvk] Bump spec constant count to 20 - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[f64cac5](https://github.com/doitsujin/dxvk/commit/f64cac5e2d9ebe7b903c656c4884acc77438b963) - [dxvk] Use fnv1a for DxvkHashState - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[1d4120a](https://github.com/doitsujin/dxvk/commit/1d4120aba2f3e7ddff07392973be5c5b899d631d) - [dxvk] Remove DxvkFramebufferKey - [Optimize pipeline look-up if there are many pipeline variants](https://github.com/doitsujin/dxvk/pull/5321)
+
+[dcfb183](https://github.com/doitsujin/dxvk/commit/dcfb183e687c89b8434abf82d02a62bff71da88a) - [dxvk] Silence annoying gcc warnings
+
+[85b10cc](https://github.com/doitsujin/dxvk/commit/85b10cc5a24dbbd94cacca3da15198b4fffd32fd) - [dxvk] Enable VK_EXT_sample_locations if supported - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[e8d6c2a](https://github.com/doitsujin/dxvk/commit/e8d6c2ac3a0c197e4085ae8de28672c5c01b2afe) - [dxvk] Use small_vector for dynamic states - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[deb71c8](https://github.com/doitsujin/dxvk/commit/deb71c829c691c0960bf839b09abd14364905211) - [dxvk] Set up dynamic sample locations as necessary - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[dbdcda9](https://github.com/doitsujin/dxvk/commit/dbdcda962958887c88ce51efc809fa713dabb891) - [dxvk] Recreate depth-stencil image with SAMPLE_COMPATIBLE_DEPTH_BIT - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[d7fb1a3](https://github.com/doitsujin/dxvk/commit/d7fb1a3b65576fd3a51a949aa5f17969307af224) - [d3d9] Implement D3DRS_MULTISAMPLEANTIALIAS - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[f082ec7](https://github.com/doitsujin/dxvk/commit/f082ec753fbabdfda79530c7d2d3c831aaf8fcbd) - [meta] Add VK_EXT_sample_locations to profile - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[1e4b86a](https://github.com/doitsujin/dxvk/commit/1e4b86a423421e5977c368d8d51a547c4ff5916d) - [meta] Add VK_EXT_extended_dynamic_state3 to profile - [Implement centered sample locations](https://github.com/doitsujin/dxvk/pull/5364)
+
+[be4ac08](https://github.com/doitsujin/dxvk/commit/be4ac08faa1ba7546193995ac6e45ca8c07763d4) - [d3d9] Adjust fixed function shaders HUD element
+
+[cc41851](https://github.com/doitsujin/dxvk/commit/cc418519e5392223c425c5b8fb9bbb39f9ec5cff) - [dxvk] Fix thread synchronization on pipeline compiles - [Fix parallel pipeline variant compiles](https://github.com/doitsujin/dxvk/pull/5673)
+
+[602d7a8](https://github.com/doitsujin/dxvk/commit/602d7a89747234447450218edf6cc3e80ac0b194) - [dxvk] Adjust logic that assigns compile worker priorities - [Fix parallel pipeline variant compiles](https://github.com/doitsujin/dxvk/pull/5673)
+
+[48d852b](https://github.com/doitsujin/dxvk/commit/48d852b081d8511bcd8c8f1a0f933dcdc0941db9) - [d3d9] Add a config option for cube texture depth format support
+
+[d7b1a29](https://github.com/doitsujin/dxvk/commit/d7b1a29dcf931c2ddeeb4e26c9e6d32464e66306) - [util] Extend Fallout NV regex to include the GOG release
+
+[4277b7e](https://github.com/doitsujin/dxvk/commit/4277b7e501692e698d9c20a9755b440f10ef9fa3) - [d3d11] Fail device creation for some cases unsupported on Windows
+
+[80c80bf](https://github.com/doitsujin/dxvk/commit/80c80bf16022db039ef99582e7026e4cad73e2fd) - [d3d11] Include all planes in subresource layout DepthPitch calculation.
+
+[2cae043](https://github.com/doitsujin/dxvk/commit/2cae043bdf767c8a7a2e0ee8d41537acfe773e8e) - [d3d9] Consolidate SWVP HUD
+
+[3db36db](https://github.com/doitsujin/dxvk/commit/3db36db2e09523ddf04b21fd3205f00aa327c62e) - [d3d9,dxgi] Add unified dxvk.maxFrameRate option
+
+[ab0940f](https://github.com/doitsujin/dxvk/commit/ab0940f92bcc29d4a78e73d0cd2d3cc6f0be5401) - [meta] Fix sample config derp
+
+[eae7563](https://github.com/doitsujin/dxvk/commit/eae756358b52bed8399904010f676883e5b4af27) - [dxvk] Dirty-check input layouts in the backend - [Optimize D3D9 input layout binding](https://github.com/doitsujin/dxvk/pull/5696)
+
 ## DXVK-GPLAsync-LowLatency 2.7.1-4 (DXVK-GPLALL 2.7.1-4)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
