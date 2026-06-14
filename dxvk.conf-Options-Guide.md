@@ -32,11 +32,16 @@ dxvk.framePace = "low-latency-vrr-360"
 
 This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `low-latency` on such displays. This is the recommended mode for everyday usage. It works better than `low-latency` mode, if user needs any FPS Limiter. **Note**: This mode is not default, only because there is no way (for now) to automatically determine user's display refresh rate.
 
+In summary:
+
+ - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best image smoothness and input delay at a given FPS Limit.
+ - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Avg/Max FPS.
+
 More information on how to properly configure DXVK-GPLALL and tune it for user's system and use-case provided below.
 
-### `DXVK-GPLALL 2.6.6-1` Requirements
+### `DXVK-GPLALL 2.6.6-1/2.6.7-1` Requirements
 
-  - On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.6-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. 
+  - On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.6-1/2.6.7-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. 
     - *Reason*: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. 
     - In order to check, whether GPU has `timestampValidBits = 64`, use Vulkan GPUInfo website, section "Queue Families".  Example - [NVIDIA GeForce GT730M](https://vulkan.gpuinfo.org/displayreport.php?id=45485#queuefamilies).
 
@@ -100,6 +105,11 @@ Observations from Digger1955's own testing:
 3. `"low-latency-vrr-x"` is properly working on Windows in Windowed, Borderless Windowed and Exclusive Fullscreen modes with and without Multi-Plane Overlays (MPO) and Full-Screen Optimizations (FSO). This mode is especially improves frame pacing on AMD GPUs on Windows.
 
 4. Selecting a refresh rate smaller than the monitor's refresh rate for `"low-latency-vrr-x"` mode is not recommended, due to worse frame pacing.
+
+Common recommendations are:
+
+ - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best image smoothness and input delay at a given FPS Limit.
+ - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Avg/Max FPS.
 
 #### `dxvk.lowLatencyOffset`
 
