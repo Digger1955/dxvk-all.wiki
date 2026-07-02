@@ -1132,11 +1132,7 @@ It consists of:
 
 - Added fork tag to HUD - `version` now shows DXVK-GPLALL 2.6.1 on non-AVX2 builds and DXVK-GPLALL-AVX2-Optimized 2.6.1 on AVX2 builds. Author - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases)
 
-
-
 ## DXVK-GPLALL 2.6.1-2 (DXVK-GPLAsync-LowLatency 2.6.1-2)
-
-Inital release. 
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
