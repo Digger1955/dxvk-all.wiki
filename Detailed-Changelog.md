@@ -1,4 +1,4 @@
-## DXVK-GPLAsync-LowLatency 2.6.7-1 (DXVK-GPLALL 2.6.7-1)
+## DXVK-GPLALL 2.6.7-1 (DXVK-GPLAsync-LowLatency 2.6.7-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/6d61f53b8f17880cd28c49200ae28632c05abe6b/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
 
@@ -152,7 +152,7 @@ Next maintenance releases will have less changes, due to more significant incomp
 
 [eae7563](https://github.com/doitsujin/dxvk/commit/eae756358b52bed8399904010f676883e5b4af27) - [dxvk] Dirty-check input layouts in the backend - [Optimize D3D9 input layout binding](https://github.com/doitsujin/dxvk/pull/5696)
 
-## DXVK-GPLAsync-LowLatency 2.7.1-4 (DXVK-GPLALL 2.7.1-4)
+## DXVK-GPLALL 2.7.1-4 (DXVK-GPLAsync-LowLatency 2.7.1-4)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
 
@@ -176,7 +176,7 @@ It consists of:
 - `GCC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 16.1.
 - `MSVC`: [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, was forced to MSVC 2022, due to MSVC 2026 WIP-state.
 
-## DXVK-GPLAsync-LowLatency 2.7.1-3 (DXVK-GPLALL 2.7.1-3)
+## DXVK-GPLALL 2.7.1-3 (DXVK-GPLAsync-LowLatency 2.7.1-3)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) without [upstream DXVK merge commit b687611](https://github.com/netborg-afps/dxvk-low-latency/commit/b687611f8e3f713c93c3df4953a80b0e69c7c85a).
 
@@ -245,7 +245,7 @@ It consists of:
 
 [9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) - [hud] Add jitter hud item - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
 
-## DXVK-GPLAsync-LowLatency 2.6.6-1 (DXVK-GPLALL 2.6.6-1)
+## DXVK-GPLALL 2.6.6-1 (DXVK-GPLAsync-LowLatency 2.6.6-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
 
@@ -419,7 +419,7 @@ Next maintenance releases will have less changes, due to more significant incomp
 
 [9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532) - [hud] Add jitter hud item - [Jitter display](https://github.com/netborg-afps/dxvk-low-latency/pull/17)
 
-## DXVK-GPLAsync-LowLatency 2.7.1-2 (DXVK-GPLALL 2.7.1-2)
+## DXVK-GPLALL 2.7.1-2 (DXVK-GPLAsync-LowLatency 2.7.1-2)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-3.
 
@@ -446,7 +446,7 @@ It consists of:
     - [DXVK Low Latency 2.7.1-3 Release Notes](https://github.com/netborg-afps/dxvk-low-latency/releases/tag/low-latency-framepacing-2.7.1-3)
 - [GitHub Actions](https://github.com/Digger1955/dxvk-gplasync-lowlatency/actions) infrastructure, which is used to provide releases, updated to GCC 15.2.
 
-## DXVK-GPLAsync-LowLatency 2.6.5-1 (DXVK-GPLALL 2.6.5-1)
+## DXVK-GPLALL 2.6.5-1 (DXVK-GPLAsync-LowLatency 2.6.5-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit b7e76e6](https://github.com/netborg-afps/dxvk/pull/8/commits/b7e76e6610bd1304213c81084244248ade757e50).
 
@@ -618,7 +618,7 @@ Next maintenance releases will have less changes, due to more significant incomp
 
 [b7e76e6](https://github.com/netborg-afps/dxvk/pull/8/commits/b7e76e6610bd1304213c81084244248ade757e50) - [dxvk] Drop the V-Sync requirement for VRR pacing - [Switch to implicit VRR pacing](https://github.com/netborg-afps/dxvk/pull/8/)
 
-## DXVK-GPLAsync-LowLatency 2.7.1-1 (DXVK-GPLALL 2.7.1-1)
+## DXVK-GPLALL 2.7.1-1 (DXVK-GPLAsync-LowLatency 2.7.1-1)
 
 Based on DXVK 2.7.1, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1.
 
@@ -641,7 +641,7 @@ It consists of:
   - Upstream DXVK state cache and DXVK GPLAsync state cache fixes for Async and GPL were ported in full, including options controls in `dxvk.conf` and environment variables. 
     - State cache would be useful when used with Async without GPL to reduce stuttering in cases where shaders aren't compiling fast enough without GPL. Having state cache enabled should improve frame pacing which might benefit the latency of the application.
 
-## DXVK-GPLAsync-LowLatency 2.6.4-1 (DXVK-GPLALL 2.6.4-1)
+## DXVK-GPLALL 2.6.4-1 (DXVK-GPLAsync-LowLatency 2.6.4-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.1-[commit d9d9c8f](https://github.com/netborg-afps/dxvk/commit/d9d9c8fea3750648a7810d0904c4b47bf5445a8e)
 
@@ -770,7 +770,7 @@ Second maintenance release of DXVK-GPLALL 2.6.x branch. Next maintenance release
 
 [d9d9c8f](https://github.com/netborg-afps/dxvk/commit/d9d9c8fea3750648a7810d0904c4b47bf5445a8e) - [hud] Remove presentlatency
 
-## DXVK-GPLAsync-LowLatency 2.7-3 (DXVK-GPLALL 2.7-3)
+## DXVK-GPLALL 2.7-3 (DXVK-GPLAsync-LowLatency 2.7-3)
 
 Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247).
 
@@ -796,7 +796,7 @@ It consists of:
 - Enabled additional optimization (`/Qpar`) for MSVC SSE2-optimized (`/arch:SSE2`) builds of DXVK-GPLALL to futher increase performance in CPU-bound situations, speed ​​up shader compilation. Author - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases)
   - Note: `/Qpar-report:2` and `/Qvec-report:2` for MSVC builds are enabled for logging purposes and do not affect runtime performance in any way.
 
-## DXVK-GPLAsync-LowLatency 2.6.3-1 (DXVK-GPLALL 2.6.3-1)
+## DXVK-GPLALL 2.6.3-1 (DXVK-GPLAsync-LowLatency 2.6.3-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247).
 
@@ -924,7 +924,7 @@ First maintenance release of DXVK-GPLALL 2.6.x branch. Next maintenance releases
 [cd329aa](https://github.com/netborg-afps/dxvk/commit/cd329aab98d9f109d7d5c5be7dbc9029e9eb2247) - [dxvk] Track frame pacing buffer stats only on demand - [[hud] Latency Details: Show GPU buffer, V-Sync buffer, etc.](https://github.com/netborg-afps/dxvk/pull/4)
 
 
-## DXVK-GPLAsync-LowLatency 2.7-2 (DXVK-GPLALL 2.7-2)
+## DXVK-GPLALL 2.7-2 (DXVK-GPLAsync-LowLatency 2.7-2)
 
 Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit 1b5f3ac](https://github.com/netborg-afps/dxvk/commit/1b5f3ac6b451ec405722ea6e52988cd22bb74b19).
 
@@ -947,7 +947,7 @@ It consists of:
   - Based on tests results `m_rtBindingFrameCount` was changed from `m_rtBindingFrameCount >= 5` to `m_rtBindingFrameCount >= 2`.
     - Note: Async graphical side effects are lessened, because of more shaders getting to use higher priority asynchronous pipeline compilation. 
 
-## DXVK-GPLAsync-LowLatency 2.6.2-1 (DXVK-GPLALL 2.6.2-1)
+## DXVK-GPLALL 2.6.2-1 (DXVK-GPLAsync-LowLatency 2.6.2-1)
 
 Based on DXVK 2.6.2, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7-[commit 1b5f3ac](https://github.com/netborg-afps/dxvk/commit/1b5f3ac6b451ec405722ea6e52988cd22bb74b19).
 
@@ -972,7 +972,7 @@ It consists of:
   - Based on tests results `m_rtBindingFrameCount` was changed from `m_rtBindingFrameCount >= 5` to `m_rtBindingFrameCount >= 2`.
     - Note: Async graphical side effects are lessened, because of more shaders getting to use higher priority asynchronous pipeline compilation. 
 
-## DXVK-GPLAsync-LowLatency 2.7-1 (DXVK-GPLALL 2.7-1)
+## DXVK-GPLALL 2.7-1 (DXVK-GPLAsync-LowLatency 2.7-1)
 
 Based on DXVK 2.7, DXVK GPLAsync 2.7-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/55d883c7f75ccd3368cad160fc4b3c6ed8e39af6/patches/dxvk-gplasync-master.patch), DXVK Low Latency 2.7.
 
@@ -994,7 +994,7 @@ It consists of:
 - Adjusted and implemented upstream DXVK change to HUD `devinfo` format. Author - [Digger1955](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases)
   - _Reason:_ Backporting old `devinfo` format is problematic. New `devinfo` format is better for Linux/MacOS and tolerable on Windows with adjustments that have been made.
 
-## DXVK-GPLAsync-LowLatency 2.6.1-6 (DXVK-GPLALL 2.6.1-6)
+## DXVK-GPLALL 2.6.1-6 (DXVK-GPLAsync-LowLatency 2.6.1-6)
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
@@ -1029,7 +1029,7 @@ GCC builds fixes only, MSVC builds users can ignore this release.
   - Explicitly set `-mtune=generic`to enable optimizations for any up-to-date CPUs. Up-to-date CPUs in GCC 15.1 are: AMD Zen and Intel Haswell or newer.
     - Note: It was already active, due to GCC behaviour, which does set `-mtune=generic`, if you specify `-mtune=x86-64-v2`.
 
-## DXVK-GPLAsync-LowLatency 2.6.1-5 (DXVK-GPLALL 2.6.1-5)
+## DXVK-GPLALL 2.6.1-5 (DXVK-GPLAsync-LowLatency 2.6.1-5)
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
@@ -1063,7 +1063,7 @@ It consists of:
      - Note: MSVC AVX2-optimized builds for Intel CPUs will not be provided. GCC/MSVC AVX2-optimized builds used with Intel CPUs exhibit degraded performance in power/temperature-limited cases due to downclocking/throttling. GCC/MSVC SSE4.2-optimized builds are providing the best possible performance for Intel CPUs.
   - **Important**: Update your Visual C++ 2015-2022 Runtime to the latest version before using DXVK for Windows. Link for Visual C++ Redistributable Runtimes - https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/
 
-## DXVK-GPLAsync-LowLatency 2.6.1-4 (DXVK-GPLALL 2.6.1-4)
+## DXVK-GPLALL 2.6.1-4 (DXVK-GPLAsync-LowLatency 2.6.1-4)
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
@@ -1094,7 +1094,7 @@ It consists of:
      - **Important**: AVX2-optimized (`/arch:AVX2`) builds minimum requirements is support for AVX2 instructions. Best results will be observed on AMD CPUs starting from AMD Zen 3 generation. For Intel CPUs performance may degrade in some power/temperature-limited cases due to downclocking/throttling, but it depends on end-user configuration.
   - **Important**: Update your Visual C++ 2015-2022 Runtime to the latest version before using DXVK for Windows. Link for Visual C++ Redistributable Runtimes - https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/
 
-## DXVK-GPLAsync-LowLatency 2.6.1-3 (DXVK-GPLALL 2.6.1-3)
+## DXVK-GPLALL 2.6.1-3 (DXVK-GPLAsync-LowLatency 2.6.1-3)
 
 Based on DXVK 2.6.1, DXVK GPLAsync 2.6.1, DXVK Low Latency 2.6.1.
 
@@ -1134,7 +1134,7 @@ It consists of:
 
 
 
-## DXVK-GPLAsync-LowLatency 2.6.1-2
+## DXVK-GPLALL 2.6.1-2 (DXVK-GPLAsync-LowLatency 2.6.1-2)
 
 Inital release. 
 
