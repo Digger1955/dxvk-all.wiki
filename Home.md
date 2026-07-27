@@ -12,6 +12,8 @@ Vulkan 1.3-based implementation of D3D8, D3D9, D3D10, D3D11 with "Async" and "Lo
 
 [Detailed Changelog](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Detailed-Changelog)
 
+[Benchmarks](https://github.com/Digger1955/dxvk-gplall/wiki/Benchmarks)
+
 [Contributing Guidelines](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Contributing-Guidelines)
 
 [dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide)
