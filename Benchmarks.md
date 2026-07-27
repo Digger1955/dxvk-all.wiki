@@ -61,9 +61,13 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 | VRAM Used by App (MB) - Current - Task Manager                   | -                       |
 | VRAM Used Dedicated Total (MB) - Current - GPU-Z                 | 142 MB                  |
 
-| **GPU-Z 2.68.0, Sensors**                | **Windows Task Manager. CPU Load per Core Graph** |
-| ---------------------------------------- | ------------------------------------------------- |
-| <img width="389" height="563" alt="GPU-Z_Idle" src="https://github.com/user-attachments/assets/69aaf880-9074-4466-9361-d0fc7385974b" /> | <img width="1020" height="470" alt="Task Manager_Idle" src="https://github.com/user-attachments/assets/bcfb513e-6678-4151-a8be-3ae826596290" /> |
+| **GPU-Z 2.68.0, Sensors**                |
+| ---------------------------------------- |
+| <img width="389" height="563" alt="GPU-Z_Idle" src="https://github.com/user-attachments/assets/69aaf880-9074-4466-9361-d0fc7385974b" /> |
+
+| **Windows Task Manager. CPU Load per Core Graph** |
+| ------------------------------------------------- |
+| <img width="1020" height="470" alt="Task Manager_Idle" src="https://github.com/user-attachments/assets/bcfb513e-6678-4151-a8be-3ae826596290" /> |
 
  - **Borderlands 2 - Remastered**, `"low-latency"`:
    - *Note*: Best results highlighted in bold.
