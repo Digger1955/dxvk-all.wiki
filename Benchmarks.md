@@ -90,13 +90,13 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 | VRAM Used Dedicated Total (MB) - Current - GPU-Z            | **1094 MB**                       | 1178 MB                               |
 
 **GPU-Z v 2.68.0, Sensors**:
-    - **Note**: GPU-Z shows current values by default.
+   - **Note**: GPU-Z shows current values by default.
 
 | **DXVK-GPLALL 2.7.1-4** | **DXVK-GPLALL 2.6.8-1** |
 | ----------------------- | ------------------------|
 | <img width="389" height="563" alt="GPU-Z_B2_2 7 1-4_LL" src="https://github.com/user-attachments/assets/2010e4a3-c96b-4eac-88c5-849114bf7831" /> | <img width="389" height="563" alt="GPU-Z_B2_2 6 8-1_LL" src="https://github.com/user-attachments/assets/39aefc41-38b8-474c-b478-882858774c77" /> |
 
-**Windows Task Mangager, CPU Load per Core Graph**:
+**Windows Task Manager, CPU Load per Core Graph**:
 
 | **DXVK-GPLALL 2.7.1-4**        |
 | ------------------------------ |
@@ -127,13 +127,13 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 | VRAM Used Dedicated Total (MB) - Current - GPU-Z            | **1092 MB**                      | 1182 MB                                       |
 
 **GPU-Z v 2.68.0, Sensors**:
-    - **Note**: GPU-Z shows current values by default.
+   - **Note**: GPU-Z shows current values by default.
 
 | **DXVK-GPLALL 2.7.1-4** | **DXVK-GPLALL 2.6.8-1** |
 | ----------------------- | ----------------------- |
 | <img width="389" height="563" alt="GPU-Z_B2_2 7 1-4" src="https://github.com/user-attachments/assets/91029a1d-311e-46bb-809b-233e5654392d" /> | <img width="389" height="563" alt="GPU-Z_B2_2 6 8-1" src="https://github.com/user-attachments/assets/f45f030d-88a5-4db9-a64f-bb966979e661" /> |
 
-**Windows Task Mangager, CPU Load per Core Graph**:
+**Windows Task Manager, CPU Load per Core Graph**:
 
 | **DXVK-GPLALL 2.7.1-4**     |
 | --------------------------- |
