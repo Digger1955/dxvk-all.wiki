@@ -98,9 +98,13 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 
 **Windows Task Mangager, CPU Load per Core Graph**:
 
-| **DXVK-GPLALL 2.7.1-4**        | **DXVK-GPLALL 2.6.8-1**        |
-| ------------------------------ | ------------------------       |
-| <img width="1020" height="470" alt="B2_2 7 1-4_Task Manager_LL" src="https://github.com/user-attachments/assets/0144c84e-9fb8-48aa-b087-8ed3a543f2b2" /> | <img width="1020" height="470" alt="B2_2 6 8-1_Task Manager_LL" src="https://github.com/user-attachments/assets/15fbf48f-7ee5-4360-a218-c48627241d72" /> |
+| **DXVK-GPLALL 2.7.1-4**        |
+| ------------------------------ |
+| <img width="1020" height="470" alt="B2_2 7 1-4_Task Manager_LL" src="https://github.com/user-attachments/assets/0144c84e-9fb8-48aa-b087-8ed3a543f2b2" /> |
+
+| **DXVK-GPLALL 2.6.8-1**        |
+| ------------------------------ |
+| <img width="1020" height="470" alt="B2_2 6 8-1_Task Manager_LL" src="https://github.com/user-attachments/assets/15fbf48f-7ee5-4360-a218-c48627241d72" /> |
 
  - **Borderlands 2 - Remastered**, `"max-frame-latency"`:
    - *Note*: Best results highlighted in bold.
@@ -131,9 +135,13 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 
 **Windows Task Mangager, CPU Load per Core Graph**:
 
-| **DXVK-GPLALL 2.7.1-4**     | **DXVK-GPLALL 2.6.8-1**     |
-| --------------------------- | --------------------------- |
-| <img width="1020" height="470" alt="B2_2 7 1-4_Task Manager" src="https://github.com/user-attachments/assets/f48e3a4e-5083-4289-892a-5d582e00fd0f" /> | <img width="1020" height="470" alt="B2_2 6 8-1_Task Manager" src="https://github.com/user-attachments/assets/a9dc1a40-2a0b-4d62-b9ff-de89729d74c9" /> |
+| **DXVK-GPLALL 2.7.1-4**     |
+| --------------------------- |
+| <img width="1020" height="470" alt="B2_2 7 1-4_Task Manager" src="https://github.com/user-attachments/assets/f48e3a4e-5083-4289-892a-5d582e00fd0f" /> |
+
+| **DXVK-GPLALL 2.6.8-1**     |
+| --------------------------- |
+| <img width="1020" height="470" alt="B2_2 6 8-1_Task Manager" src="https://github.com/user-attachments/assets/a9dc1a40-2a0b-4d62-b9ff-de89729d74c9" /> |
 
 #### FPS Limiter Metrics Comparison - MIN/MAX/AVG Frametime (ms), Frametime Variance (ms)
 
