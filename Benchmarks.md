@@ -17,7 +17,7 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 - **DXVK-GPLALL versions**: 
     - `DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO.2.7.1-4` - DXVK 2.7.1 with some of the GPLALL improvements;
     - `DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO.2.6.8-1` - DXVK-GPLALL 2.6.x branch's latest release, with all available GPLALL improvements at the moment of the release.
-    - **Note:** GCC builds are used, because they are the GCC builds are the default builds that are provided by upstream DXVK and DXVK Low Latency.
+    - **Note:** GCC builds are used, because GCC builds are the default builds that are provided by upstream DXVK and DXVK Low Latency.
 
 #### Test Conditions
 
