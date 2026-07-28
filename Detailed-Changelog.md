@@ -183,12 +183,15 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 [fcb55fc](https://github.com/doitsujin/dxvk/commit/fcb55fcfd72d2979f0cfc4ac71cb0442cec2feba) - [dxvk] Don't create shader modules for internal blit pipelines - [Require maintenance4 and maintenance5](https://github.com/doitsujin/dxvk/pull/4795)
 
 [b6de022](https://github.com/doitsujin/dxvk/commit/b6de022131118dc3c4d62e73611359a2f65ef047) - [dxvk] Use new built-in pipeline creation for copy pipelines - [Refactor pipeline layouts](https://github.com/doitsujin/dxvk/pull/4905)
+
 [a2738e0](https://github.com/doitsujin/dxvk/commit/a2738e01f3308e1c24f8824337c1815498ffb9ec) - [dxvk] Don't create shader modules for internal copy pipelines - [Require maintenance4 and maintenance5](https://github.com/doitsujin/dxvk/pull/4795)
 
 [daddabc](https://github.com/doitsujin/dxvk/commit/daddabc7c4648c3c7441865820942342af49e97f) - [dxvk] Use new built-in pipeline creation for resolve pipelines - [Refactor pipeline layouts](https://github.com/doitsujin/dxvk/pull/4905)
+
 [8080bb7](https://github.com/doitsujin/dxvk/commit/8080bb7c3464ffbb13c47b76efaa06577224dd63) - [dxvk] Don't create shader modules for internal resolve pipelines - [Require maintenance4 and maintenance5](https://github.com/doitsujin/dxvk/pull/4795)
 
 [431f37f](https://github.com/doitsujin/dxvk/commit/431f37ffc4f3f2f9be4c67a2a5689bdcd83ab913) - [d3d9] Use new built-in pipeline creation for format conversion - [Refactor pipeline layouts](https://github.com/doitsujin/dxvk/pull/4905)
+
 [03e7123](https://github.com/doitsujin/dxvk/commit/03e71232a570fa01467d8008d52f1e79da7315df) - [d3d9] Don't create shader module for format helper pipelines - [Require maintenance4 and maintenance5](https://github.com/doitsujin/dxvk/pull/4795)
 
 [1a0cb45](https://github.com/doitsujin/dxvk/commit/1a0cb456395844aa988d625503769a426cabb801) - [dxvk] Reduce push constant size to 64 Bytes - [Refactor pipeline layouts](https://github.com/doitsujin/dxvk/pull/4905)
