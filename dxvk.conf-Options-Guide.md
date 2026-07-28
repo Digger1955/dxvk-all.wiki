@@ -10,38 +10,30 @@ DXVK-GPLALL by default, i.e. no user actions needed, configured as:
  dxvk.enableGraphicsPipelineLibrary = False
  dxvk.enableAsync = True
  dxvk.gplAsyncCache = True
- dxvk.framePace = "low-latency"
+ dxvk.framePace = "max-frame-latency"
  dxvk.latencySleep = False
 ```
 
-Default `dxvk.framePace = "low-latency"` configuration aims to provide stable frametimes, input latency and image smoothness similar to NVIDIA Reflex/AMD Anti-Lag/Intel XeLL solutions, at the expense of higher CPU load than upstream DXVK, and, therefore, lower Max FPS. Default configuration works better than upstream DXVK, if user needs any FPS Limiter. As a side result of `dxvk.enableGraphicsPipelineLibrary = False` user may observe lower VRAM usage and lower GPU/CPU load than upstream DXVK.
+Default `dxvk.framePace = "max-frame-latency"` configuration aims to provide stable frametimes, input latency and image smoothness combined with highest possible FPS with lowest CPU load. It is the configuration that is recommended for benchmarking purposes. Default configuration works better than upstream DXVK, if user needs any FPS Limiter. As a side result of `dxvk.enableGraphicsPipelineLibrary = False` user may observe lower VRAM usage and lower GPU/CPU load than upstream DXVK.
 
-If user requires to achieve highest possible FPS with lowest CPU load, without any regards for actual frametimes, input latency and image smoothness (e.g. for benchmarking purposes), then upstream DXVK default `max-frame-latency` mode should be manually activated by user:
-
-```
-dxvk.framePace = "max-frame-latency"
-```
-
-This mode should not be used with any FPS Limiters, because actual frametimes, input latency and image smoothness will be worse than `dxvk.framePace = "low-latency"`, although, CPU load will be lower.
-
-If user requires to achieve even better frametimes, input latency and image smoothness than `low-latency` mode, then `low-latency-vrr-x` mode should be manually activated by user. `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`:
+If user requires to achieve even better input latency similar to NVIDIA Reflex/AMD Anti-Lag/Intel XeLL solutions, at the expense of higher CPU load than upstream DXVK, and, therefore, lower Max FPS., then `low-latency-vrr-x` mode should be manually activated by user. `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`:
 
 ```
 dxvk.framePace = "low-latency-vrr-360"
 ```
 
-This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `low-latency` on such displays. This is the recommended mode for everyday usage. It works better than `low-latency` mode, if user needs any FPS Limiter. **Note**: This mode is not default, only because there is no way (for now) to automatically determine user's display refresh rate.
+This mode does not strictly require VRR display, but it is designed for VRR displays and works better than `low-latency` on such displays. This is the recommended mode for everyday usage. It works better than `low-latency` mode, if user needs any FPS Limiter.
 
 In summary:
 
- - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best image smoothness and input delay at a given FPS Limit.
- - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Avg/Max FPS.
+ - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Min/Avg/Max FPS with stable frametimes, input latency, image smoothness and lowest CPU load.
+ - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best input delay.
 
 More information on how to properly configure DXVK-GPLALL and tune it for user's system and use-case provided below.
 
 ### `DXVK-GPLALL 2.6.6-1/2.6.7-1` Requirements
 
-  - On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.6-1/2.6.7-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. 
+  - On devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL will crash applications randomly, if `dxvk.framePace` is set to `dxvk.framePace = "low-latency"` (default value in `DXVK-GPLALL 2.6.6-1/2.6.7-1`) or `dxvk.framePace = "low-latency-vrr-x"`. In order to use `DXVK-GPLALL 2.6.6-1/2.6.7-1` on such devices set `dxvk.framePace = "max-frame-latency"` or `dxvk.framePace = "min-latency"`. 
     - *Reason*: `timestampValidBits` check can't be implemented, due to DXVK 2.6.x codebase. 
     - In order to check, whether GPU has `timestampValidBits = 64`, use Vulkan GPUInfo website, section "Queue Families".  Example - [NVIDIA GeForce GT730M](https://vulkan.gpuinfo.org/displayreport.php?id=45485#queuefamilies).
 
@@ -90,26 +82,28 @@ Frame pacing mode managing CPU-GPU synchronization.
 
 `"low/min-latency"` also supports its own fps-limiting enabled via common variables. The difference of `"low-latency-vrr-x"` mode is that it performs the (predictive) limiting at the end of the frame, instead of the start.
 
-**Default** value: `dxvk.framePace = "low-latency"`
+**Default** value: `dxvk.framePace = "max-frame-latency"`
 
 Supported values: `"max-frame-latency"`, `"min-latency"`, `"low-latency"` and `"low-latency-vrr-x"`, where `x` - display's refresh rate.
 
-**Recommended** value: `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate. **Note**: This mode is not default, only because there is no way (for now) to automatically determine user's display refresh rate.
+**Recommended** value: `dxvk.framePace = "max-frame-latency"`
 
 Observations from Digger1955's own testing:
 
-1. Maximum performance difference between `"max-frame-latency"` and `"low-latency"`/`"low-latency-vrr-x"` modes is negligible (less than 1% of Max FPS and Avg FPS), but `"low-latency"`/`"low-latency-vrr-x"` modes **GREATLY** improve input delay.
+1. [Benchmarks](https://github.com/Digger1955/dxvk-gplall/wiki/Benchmarks).
 
-2. Since [DXVK-GPLALL 2.6.5-1](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.6.5-1)/[DXVK-GPLALL 2.7.1-2](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.7.1-2) image smoothness (frame times, frame pacing) is more stable in `"low-latency-vrr-x"` mode, even on non-VRR displays, and therefore it is recommended to use. 
+2. `"low-latency"`/`"low-latency-vrr-x"` modes **GREATLY** improve input delay.
 
-3. `"low-latency-vrr-x"` is properly working on Windows in Windowed, Borderless Windowed and Exclusive Fullscreen modes with and without Multi-Plane Overlays (MPO) and Full-Screen Optimizations (FSO). This mode is especially improves frame pacing on AMD GPUs on Windows.
+3. Since [DXVK-GPLALL 2.6.5-1](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.6.5-1)/[DXVK-GPLALL 2.7.1-2](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases/tag/DXVK-GPLALL-2.7.1-2) image smoothness (frame times, frame pacing) is more stable in `"low-latency-vrr-x"` mode in comparison to `low-latency` mode, even on non-VRR displays, and therefore it is the low-latency mode that is recommended to use. 
 
-4. Selecting a refresh rate smaller than the monitor's refresh rate for `"low-latency-vrr-x"` mode is not recommended, due to worse frame pacing.
+4. `"low-latency-vrr-x"` is properly working on Windows in Windowed, Borderless Windowed and Exclusive Fullscreen modes with and without Multi-Plane Overlays (MPO) and Full-Screen Optimizations (FSO).
+
+5. Selecting a refresh rate smaller than the monitor's refresh rate for `"low-latency-vrr-x"` mode is not recommended, due to worse frame pacing.
 
 Common recommendations are:
 
- - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best image smoothness and input delay at a given FPS Limit.
- - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Avg/Max FPS.
+ - Set `dxvk.framePace = "max-frame-latency"`, to get the highest possible Min/Avg/Max FPS with stable frametimes, input latency, image smoothness and lowest CPU load.
+ - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best input delay.
 
 #### `dxvk.lowLatencyOffset`
 
@@ -295,17 +289,13 @@ Fps limiting is also useful in other modes to improve consistency and/or to save
 
 If setting an fps limit so low that it will bore your GPU, this may result in your driver's heuristic clocking down the GPU, which can cause the latency to quadruple if you are unlucky. So you may want to watch out for that and take appropriate measures if desired.
 
-**Default** value: `dxgi.maxFrameRate = 0` (for D3D11/D3D10 applications) and `d3d9.maxFrameRate = 0` (for D3D9/D3D8 applications)
+**Default** value: `dxgi.maxFrameRate = -1` (for D3D11/D3D10 applications) and `d3d9.maxFrameRate = -1` (for D3D9/D3D8 applications)
 
 Supported values:
 
  - -1: Always disables the limiter.
 
- -  0: Default behaviour. Limits the frame rate to the selected display refresh rate when vertical synchronization is enabled if the actual display mode does not match the game's one.
-
  -  n: Limit to n frames per second.
-
-**IMPORTANT:** Using DXVK frame rate limiter with GPU drivers that do not have `VK_KHR_present_id/id2` and `VK_KHR_present_wait/wait2` extensions, and FPS limit lower than your display refresh rate, may lead to **SEVERE** frame pacing issues. **Solution:** Use `dxvk.framePace = "low-latency-vrr-x"` mode, where `x` - display's refresh rate, in conjunction with `dxvk.lowLatencyOffset = -10000` and `dxvk.lowLatencyAllowCpuFramesOverlap = False`.
 
 ### Performance Tweaks
 
