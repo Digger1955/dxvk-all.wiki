@@ -299,6 +299,25 @@ Supported values:
 
 ### Performance Tweaks
 
+#### `dxvk.enableDescriptorUpdateTemplates`
+
+Controls descriptor update templates. On 32-bit Wine, `vkUpdateDescriptorSets` has significant overhead due to struct conversion, so it is recommended to use descriptor update templates. For 64-bit applications, using templates may be slower on some drivers in some cases.
+
+**Important**: It is not enabled by default in upstream DXVK, due to environments, where it can't be used. Such environments probably are:
+ - VirGL / Mesa Venus (Vulkan Virtualization);
+ - Layered API Translation (e.g., MoltenVK on macOS);
+ - x86-to-ARM emulators - FEX-Emu/Box64 and the underlying Winlator or other similar software.
+
+If you are using DXVK-GPLALL in such environments, be sure to check performance/stability effect of disabling this option.
+
+**Default** value: `dxvk.enableDescriptorUpdateTemplates = True`
+
+Supported values: `True`, `False`
+
+**Recommended** value: `dxvk.enableDescriptorUpdateTemplates = True`
+
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `dxvk.enableDescriptorUpdateTemplates = True` has improved CPU-bound performance without introducing any performance/stability issues on test system. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+
 #### `d3d11.maxTessFactor`
 
 Overrides the maximum allowed tessellation factor. This can be used to improve performance in titles which overuse tessellation.
