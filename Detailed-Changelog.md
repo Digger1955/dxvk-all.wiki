@@ -1,19 +1,25 @@
-## DXVK-GPLALL 2.6.8-1 (DXVK-GPLAsync-LowLatency 2.6.8-1)
+## DXVK-GPLALL 2.6.8-2 (DXVK-GPLAsync-LowLatency 2.6.8-2)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7.1-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/main/patches/dxvk-gplasync-2.7.1-1.patch?ref_type=heads), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
 
 It consists of:
- - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.8-1
- - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.8-1
- - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.8-1
- - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.6.8-1
- - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.8-1
- - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.8-1
- - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.8-1
- - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.8-1
- - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.8-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.8-2
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.8-2
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-INTEL 2.6.8-2
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.6.8-2
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.8-2
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.8-2
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.8-2
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-GENERIC 2.6.8-2
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-INTEL 2.6.8-2
  - Source Code
  - dxvk.conf
+
+**DXVK-GPLALL 2.6.8-2 Hotfix Release Notes:**
+
+ - `GPLALL`: Fixed a [regression](https://github.com/Digger1955/dxvk-gplall/issues/105) in DXVK-GPLALL 2.6.8-1, that was causing rendering issues in different applications.
+    - Unfortunately, issue wasn't reproductible on developer's test system in wide variety of [tested applications](https://github.com/Digger1955/dxvk-gplall/wiki/List-of-Tested-Applications-(Updateable)).
+    - Thanks to [JaegerFox](https://github.com/JaegerFox) and [EPOCHvoyager](https://github.com/EPOCHvoyager) for reporting the issue and helping to identify the cause quickly.
 
 **DXVK-GPLALL Roadmap Update:**
 
@@ -33,7 +39,7 @@ It consists of:
  - DXVK-GPLALL 2.x branch development, specifically DXVK-GPLALL 2.6.x, will procceed as planned. 
     - **Note**: Actually, amount of changes in this release more than justfies naming `DXVK-GPLALL 2.8.0-1`. But, in order not to break existing naming scheme and show that this release does have same requirements as DXVK 2.6, it has been decided to keep 2.6.x naming for current and future releases.
 
-**Release Notes:**
+**DXVK-GPLALL 2.6.8-1 Release Notes:**
 
 Sixth maintenance release of DXVK-GPLALL 2.6.x branch.
 
@@ -77,7 +83,8 @@ Sixth maintenance release of DXVK-GPLALL 2.6.x branch.
     - `DXVK`: [Rewrite unmaped memory allocator](https://github.com/doitsujin/dxvk/pull/5773)
       - Improves CPU-bound performance and lowers RAM usage in D3D9 applications.
     - `DXVK`: [a137f78](https://github.com/doitsujin/dxvk/commit/a137f78453239ae1e71c421770d7a4fe4f6c28aa) - [dxvk] Add option to enable descriptor update templates on legacy
-      - Enabled by default in DXVK-GPLALL. Improves CPU-bound performance.
+      - Enabled by default for x32 and x64-applications in DXVK-GPLALL. Improves CPU-bound performance in traditional x86-64-native and ARM32-aarch64-native environment.
+        - **Important:** It is not enabled by default in upstream DXVK, due to [environments, where it can't be used](https://github.com/doitsujin/dxvk/commit/c96835baa0cca4f425113a3f5715edc8d58e3984). Such environments probably are: 1) VirGL / Mesa Venus (Vulkan Virtualization); 2) Layered API Translation (e.g., MoltenVK on macOS); 3) x86-to-ARM emulators - FEX-Emu/Box64 and the underlying Winlator or other similar software. If you are using DXVK-GPLALL in such environments, be sure to check performance/stability effect of disabling this option.
     - `GPLALL`: Reverted [51f2e24](https://github.com/doitsujin/dxvk/commit/51f2e246fac2ecdfd05960a336c4b73b3f7a0621) - [util,dxvk] Limit frame rate based on deadline + [d819ec2](https://github.com/doitsujin/dxvk/commit/d819ec2691b321e16f15d3b0aec8d56705ee9821) - [util] Implement refresh rate heuristic for frame rate limiter. Author - [Digger1955](https://github.com/Digger1955/dxvk-gplall/releases).
       - Resolves frame pacing issues in `dxvk.framePace = max-frame-latency` with and without enabled DXVK FPS Limiter. 
         - Heuristic logic was the main culprit of the observed frame pacing issues in `dxvk.framePace = max-frame-latency` mode. Due to upstream DXVK's defaults, heuristic logic was always enabled, to check whether FPS Limiter needs to be enabled.  More info at the respective upstream DXVK issue: https://github.com/doitsujin/dxvk/issues/5802
@@ -93,7 +100,7 @@ Sixth maintenance release of DXVK-GPLALL 2.6.x branch.
       - *Reasons*:
          - Benchmarks. [Link to Benchmarks in DXVK-GPLALL Wiki](https://github.com/Digger1955/dxvk-gplall/wiki/Benchmarks).
          - Broader compatibility, due to workarounding `DXVK-GPLALL 2.6.7-1` known issue - now on devices that do not have `timestampValidBits = 64` (Adreno/Mail/PowerVR etc. mobile GPUs, Intel iGPUs, Intel ARC A GPU Series, possibly more) DXVK-GPLALL by default works properly out of the box, no user intervention is needed.
-         **Note**: The cause of the issue is not yet fixed. So do not set `dxvk.framePace = "low-latency"` or `dxvk.framePace = "low-latency-vrr-x"` modes on aforementioned devices. 
+           - **Note**: The cause of the issue is not yet fixed. So do not set `dxvk.framePace = "low-latency"` or `dxvk.framePace = "low-latency-vrr-x"` modes on aforementioned devices. 
          - Unfortunately, there is still no way to automatically set refresh rate for `dxvk.framePace = "low-latency-vrr-x"` mode, which is the best low latency mode. And since user in any case will have to tweak DXVK-GPLALL config to get the best result for his specific needs, if user wants to use `Low Latency` feature, there is no reason to set worse low latency mode (`dxvk.framePace = "low-latency"`) by default.
 
 Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
