@@ -1,19 +1,21 @@
 # Benchmarks
 
+## Digger1955 Benchmarks
+
 In order to showcase the progress between different DXVK-GPLALL versions, improvements that were made to upstream DXVK's default FPS Limiter and the reason why DXVK-GPLALL 2.6.8-1 default mode was changed from `dxvk.framePace = "low-latency"` to `dxvk.framePace = "max-frame-latency"`, it has been decided to provide some benchmarks. Also, benchmarks show the direction of improvements in both upstream DXVK and DXVK-GPLALL.
 
 #### System information
 
-- **OS**: Windows 10 21H1
-- **CPU**: AMD Ryzen 9 5950X (Fixed Clock - 3.85 GHz, SMT Off, 16C/16T)
+- **OS**: Windows 10 21H1;
+- **CPU**: AMD Ryzen 9 5950X (Fixed Clock - 3.85 GHz, SMT Off, 16C/16T);
     - **Note:** Fixed Clock makes CPU Load metric more useful, because in Fixed Clock mode CPU Load metric shows the exact amount of used CPU Time at specific CPU Clock, which allows to showcase the efficiency improvements in software. Also, it negates the effect of ambient parameters on CPU performance - CPU Clock does not fluctuate.
-- **GPU**: AMD Radeon RX 9060 XT 16 GB (Power Limit: -30%, Voltage Offset: -100 mV, Fans Mode - Fixed RPM @ 54% = approx. 1850 RPM)
+- **GPU**: AMD Radeon RX 9060 XT 16 GB (Max Frequency Offset: -500 MHz, Voltage Offset: -100 mV, Power Limit: -30%, Fan Mode - Fixed, Fan Speed: 54% = approx. 1850 RPM);
 - **Driver**: 
     - AMD Software: Adrenalin Edition 25.9.1 WHQL;
     - Vulkan Headers 1.4.315; 
     - Vulkan Driver 2.0.353;
-    - VulkanCapsViewer_4.02 Report - [AMD Radeon RX 9060 XT.json](https://github.com/user-attachments/files/30193046/AMD.Radeon.RX.9060.XT.json)
-- **Display**: 1920x1080, 60 Hz, No VRR/FreeSync
+    - VulkanCapsViewer_4.02 Report - [AMD Radeon RX 9060 XT.json](https://github.com/user-attachments/files/30193046/AMD.Radeon.RX.9060.XT.json);
+- **Display**: 1920x1080, 60 Hz, No VRR/FreeSync;
 - **DXVK-GPLALL versions**: 
     - `DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO.2.7.1-4` - DXVK 2.7.1 with some of the GPLALL improvements;
     - `DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO.2.6.8-1` - DXVK-GPLALL 2.6.x branch's latest release, with all available GPLALL improvements at the moment of the release.
@@ -34,7 +36,7 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
     - V-Sync: On, set in applicaiton.
     - Every DXVK-GPLALL version was checked in two modes:
        - `dxvk.framePace = "low-latency"` - DXVK Low Latency and DXVK-GPLALL up to 2.6.7-1 default setting; uses DXVK Low Latency FPS Limiter and tuned to get lowest render and input latency at the cost of the performance.
-       - `dxvk.framePace = "max-frame-latency"` - upstream DXVK default setting; uses upstream DXVK FPS Limiter and tuned to get maximum performance - default setting in DXVK-GPLALL 2.6.8-1 and later
+       - `dxvk.framePace = "max-frame-latency"` - upstream DXVK default setting; uses upstream DXVK FPS Limiter and tuned to get maximum performance - default setting in DXVK-GPLALL 2.6.8-1 and later.
     - Every other setting for every respective DXVK-GPLALL version was in its respective default state for each test.
     - Every run is a 1st run: state cache and shader cache deleted between runs.
  - **Ambient Conditions**: Same between tests. 
@@ -194,3 +196,54 @@ In order to showcase the progress between different DXVK-GPLALL versions, improv
 5. Most of the improvements in both upstream DXVK and DXVK-GPLALL affect CPU-bound performance and RAM/VRAM usage.
 
 Based on these benchmarks and conclusions, in DXVK-GPLALL 2.6.8-1 default `dxvk.framePace` mode was changed from `dxvk.framePace = "low-latency"` to `dxvk.framePace = "max-frame-latency"`.
+
+## Users Benchmarks
+
+### **DXVK-GPLALL 2.6.7-1** vs **DXVK-GPLALL 2.6.8-2**
+
+#### System information
+
+- **OS**: Windows 11 24H2;
+- **CPU**: Not mentioned;
+- **GPU**: AMD Radeon RX 550 4GB;
+- **Driver**: 
+    - Not Mentioned;
+    - Vulkan Headers 1.3.260; 
+    - Vulkan Driver 2.0.279; 
+    - **Important Compatibility Note:** No `VK_KHR_maintenance5` support and `maxPushConstantsSize` = 128;
+    - Vulkan GPUInfo Report - https://vulkan.gpuinfo.org/displayreport.php?id=38106#device
+    - **Note:** Report was found in GPUInfo database for similar GPU with the same Vulkan Headers and Driver versions, it was not provided by user.
+- **Display**: Not mentioned;
+- **DXVK-GPLALL versions**: 
+    - `DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.7-1`;
+    - `DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.8-2`.
+
+#### Test Conditions
+
+ - **Test Application**: Resident Evil 5 (D3D9 x32);
+ - **Test Scene**: Same between tests;
+ - **Test Settings:** Same between tests;
+    - **Resolution:** 1920x1080
+    - **FPS Limiter:** On, 30 FPS
+    - **MSAA:** Off
+ - **DXVK-GPLALL Settings:**
+    - Default state for each test for every respective DXVK-GPLALL version.
+
+#### Performance Metrics Comparison
+
+| **DXVK-GPLALL 2.6.7-1** |
+| ----------------------- |
+| <img width="960" height="540" alt="RE5_2 6 7-1_JF_R" src="https://github.com/user-attachments/assets/cf4eaba4-2802-4320-9e29-559c5edd5cea" />    |
+
+| **DXVK-GPLALL 2.6.8-2** |
+| ----------------------- |
+| <img width="960" height="540" alt="RE5_2 6 8-2_JF_R" src="https://github.com/user-attachments/assets/2631a9ba-c346-473f-ad47-b07cbdf59c64" />    |
+
+#### Conclusions:
+
+1. DXVK-GPLALL 2.6.8-2 shows best results in almost all Performance Metrics, except `VRAM` (~50 MB diff.) and GPU Load (tie).
+2. DXVK-GPLALL 2.6.8-2 in `"max-frame-latency"` mode shows better results, than DXVK-GPLALL 2.6.7-1 in `"low-latency"` mode. That means that: 
+    - `max-frame-latency` mode is more performant than `low-latency` mode;
+    - `max-frame-latency` mode is more efficient at the same FPS than `low-latency` mode.
+
+Overall, the benchmark confirms the results of previous tests.
