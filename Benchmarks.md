@@ -239,7 +239,7 @@ Based on these benchmarks and conclusions, in DXVK-GPLALL 2.6.8-1 default `dxvk.
 | ----------------------- |
 | <img width="960" height="540" alt="RE5_2 6 8-2_JF_R" src="https://github.com/user-attachments/assets/2631a9ba-c346-473f-ad47-b07cbdf59c64" />    |
 
-#### Conclusions:
+#### Conclusions
 
 1. DXVK-GPLALL 2.6.8-2 shows best results in almost all Performance Metrics, except `VRAM` (~50 MB diff.) and GPU Load (tie).
 2. DXVK-GPLALL 2.6.8-2 in `"max-frame-latency"` mode shows better results, than DXVK-GPLALL 2.6.7-1 in `"low-latency"` mode. That means that: 
@@ -247,3 +247,50 @@ Based on these benchmarks and conclusions, in DXVK-GPLALL 2.6.8-1 default `dxvk.
     - `max-frame-latency` mode is more efficient at the same FPS than `low-latency` mode.
 
 Overall, the benchmark confirms the results of previous tests.
+
+### **DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.8-2** vs **DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.8-2**
+
+#### System information
+
+- **OS**: Win 11 Pro 25H2;
+- **CPU**: AMD Ryzen 9 3900X;
+- **GPU**: AMD Radeon RX 9070 XT 16 GB;
+- **Driver**: 
+    - AMD Software: Adrenalin Edition 26.6.1 WHQL;
+    - Vulkan Headers 1.4.349; 
+    - Vulkan Driver 2.0.395; 
+    - Vulkan GPUInfo Report - https://vulkan.gpuinfo.org/displayreport.php?id=49215
+    - **Note:** Report was found in GPUInfo database for similar GPU with the same Vulkan Headers and Driver versions, it was not provided by user.
+- **Display**: Not mentioned;
+- **DXVK-GPLALL versions**: 
+    - `DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.8-2`;
+    - `DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.8-2`.
+
+#### Test Conditions
+
+ - **Test Application**: Assassin's Creed Origins (D3D1 x64, AnvilNext 2.0, v1.62);
+ - **Test Scene**: In-Game Benchmark;
+ - **Test Settings:** Same between tests;
+    - **Resolution:** 2560x1440
+    - **FPS Limiter:** Off
+ - **DXVK-GPLALL Settings:**
+    - Default state for each test for every respective DXVK-GPLALL version.
+
+#### In-Game Benchmark Results
+
+   - *Note*: Best results highlighted in bold.
+
+| **Assassin's Creed Origins** | **MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.8-2** | **GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC 2.6.8-2** |
+| ---------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| Frames Score                 | **18176**                                          | 16786                                             |
+| FPS MIN/AVG/MAX              | **84/147/191**                                     | 84/134/179                                        |
+| CPU MIN/AVG/MAX (ms)         | **5/7/12**                                         | 6/8/12                                            |
+| GPU MIN/AVG/MAX (ms)         | **5/7/18**                                         | 5/7/19                                            |
+
+#### Conclusions
+
+1. On Windows `MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64` build shows better results in all Benchmarks Metrics, than `GCC-WinMacLinux-SSE4.2-O3-LTO-GENERIC`. *Reasons*:
+    - `MSVC` build was selected for Windows;
+    - `AMD64` build was selected for AMD CPU;
+    - `AVX2` build was selected for CPU that properly supports `AVX2` - AMD Ryzen 9 3900X.
+2. Type of build can significantly affect DXVK-GPLALL performance, depending on user's configuration.
