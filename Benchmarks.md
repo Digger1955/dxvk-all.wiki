@@ -233,11 +233,11 @@ Based on these benchmarks and conclusions, in DXVK-GPLALL 2.6.8-1 default `dxvk.
 
 | **DXVK-GPLALL 2.6.7-1** |
 | ----------------------- |
-| <img width="960" height="540" alt="RE5_2 6 7-1_JF_R" src="https://github.com/user-attachments/assets/cf4eaba4-2802-4320-9e29-559c5edd5cea" />    |
+| <img width="960" height="540" alt="RE5_2 6 7-1_JF_R" src="https://github.com/user-attachments/assets/cf4eaba4-2802-4320-9e29-559c5edd5cea" /> |
 
 | **DXVK-GPLALL 2.6.8-2** |
 | ----------------------- |
-| <img width="960" height="540" alt="RE5_2 6 8-2_JF_R" src="https://github.com/user-attachments/assets/2631a9ba-c346-473f-ad47-b07cbdf59c64" />    |
+| <img width="960" height="540" alt="RE5_2 6 8-2_JF_R" src="https://github.com/user-attachments/assets/2631a9ba-c346-473f-ad47-b07cbdf59c64" /> |
 
 #### Conclusions
 
@@ -268,7 +268,7 @@ Overall, the benchmark confirms the results of previous tests.
 
 #### Test Conditions
 
- - **Test Application**: Assassin's Creed Origins (D3D1 x64, AnvilNext 2.0, v1.62);
+ - **Test Application**: Assassin's Creed Origins (D3D11 x64, AnvilNext 2.0, v1.62);
  - **Test Scene**: In-Game Benchmark;
  - **Test Settings:** Same between tests;
     - **Resolution:** 2560x1440
