@@ -26,6 +26,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | Star Wars: Battlefront II (2005)              | 1.1                          | Zero Engine          | Doesn't have AF settings - use `d3d9.samplerAnisotropy` to set AF factor.   |
 | S.T.A.L.K.E.R.: Anomaly                       | 1.5.2-x64-AVX                | Open X-Ray Engine    |                                                                             |
 | Star Wars: The Old Republic                   | 7.9a                         | HeroEngine           |                                                                             |
+| Resident Evil 5                               | SteamDB 10544787             | MT Framework         |                                                                             |
 
 ## D3D10
 
