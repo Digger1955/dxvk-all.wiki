@@ -381,6 +381,11 @@ Observations from Digger1955's own testing:
  - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
  - https://gpuopen.com/learn/video-memory-profiling-wpa/
 
+`d3d11.cachedDynamicResources = a` usually improves CPU-bound performance and may (or may not) reduce GPU-bound performance. Additional Info:
+
+ - https://github.com/doitsujin/dxvk/issues/5885#issuecomment-5567115755
+ - https://github.com/doitsujin/dxvk/issues/5885#issuecomment-5568441813
+
 `d3d11.cachedDynamicResources = a` is universally beneficial for performance on ARM System-on-Chips (SoCs) (Qualcomm/MediaTek/Rockchip etc.) and theirs GPUs (Adreno/Mali/PowerVR etc.), due to their underlying architecture. If ARM SoC is used - `d3d11.cachedDynamicResources = a` is the recommended value. Additional Info:
  - [e3d3f69](https://github.com/doitsujin/dxvk/commit/e3d3f69fe3707a6c0b6886262d404f5af92b4b33) - [dxvk] Always re-route mapped allocations to cached memory on tilers
  - https://docs.vulkan.org/samples/latest/samples/performance/constant_data/README.html
@@ -474,6 +479,8 @@ Observations from Digger1955's own testing:
 `d3d9.cachedDynamicBuffers = True` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GCN GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
  - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
  - https://gpuopen.com/learn/video-memory-profiling-wpa/
+
+`d3d9.cachedDynamicResources = True` usually improves CPU-bound performance and may (or may not) reduce GPU-bound performance.
 
 `d3d9.cachedDynamicBuffers = True` is universally beneficial for performance on ARM System-on-Chips (SoCs) (Qualcomm/MediaTek/Rockchip etc.) and theirs GPUs (Adreno/Mali/PowerVR etc.), due to their underlying architecture. If ARM SoC is used - `d3d9.cachedDynamicBuffers = True` is the recommended value. Additional Info:
  - [e3d3f69](https://github.com/doitsujin/dxvk/commit/e3d3f69fe3707a6c0b6886262d404f5af92b4b33) - [dxvk] Always re-route mapped allocations to cached memory on tilers
