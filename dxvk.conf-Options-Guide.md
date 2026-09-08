@@ -385,6 +385,7 @@ Observations from Digger1955's own testing:
 
  - https://github.com/doitsujin/dxvk/issues/5885#issuecomment-5567115755
  - https://github.com/doitsujin/dxvk/issues/5885#issuecomment-5568441813
+ - https://github.com/doitsujin/dxvk/issues/5885#issuecomment-5574456193
 
 `d3d11.cachedDynamicResources = a` is universally beneficial for performance on ARM System-on-Chips (SoCs) (Qualcomm/MediaTek/Rockchip etc.) and theirs GPUs (Adreno/Mali/PowerVR etc.), due to their underlying architecture. If ARM SoC is used - `d3d11.cachedDynamicResources = a` is the recommended value. Additional Info:
  - [e3d3f69](https://github.com/doitsujin/dxvk/commit/e3d3f69fe3707a6c0b6886262d404f5af92b4b33) - [dxvk] Always re-route mapped allocations to cached memory on tilers
