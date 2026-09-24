@@ -261,7 +261,7 @@ Supported values:
 
 Default value provides the fastest shader compilation time and minimizes possible stutters. It already takes into account single, dual and triple core CPUs.
 
-### Screen Mode and FPS Limiter Options
+### Screen Mode, FPS Limiter, Frame Latency Options
 
 #### `dxvk.allowFse`
 
@@ -296,6 +296,20 @@ Supported values:
  - -1: Always disables the limiter.
 
  -  n: Limit to n frames per second.
+
+#### `dxgi.maxFrameLatency`/`d3d9.maxFrameLatency`
+
+Enforce a stricter maximum frame latency. Overrides the application setting specified by calling IDXGIDevice::SetMaximumFrameLatency. Setting this to 0 will have no effect.
+
+**Default** value: `dxgi.maxFrameLatency = 0` (for D3D11/D3D10 applications) and `d3d9.maxFrameLatency = 0` (for D3D9/D3D8 applications)
+
+Supported values : 0 - 16
+
+**Recommended** value: `dxgi.maxFrameLatency = 1` (for D3D11/D3D10 applications) and `d3d9.maxFrameLatency = 1` (for D3D9/D3D8 applications)
+
+Recommended value allows to combine high performance `dxvk.framePace = "max-frame-latency"` mode and lower input latency similar to `dxvk.framePace = "low-latency"`. It may also improve frame time stability and, as a result, image smoothness in certain scenarios. 
+
+For example, tests showed that `dxgi.maxFrameLatency=1`/`d3d9.maxFrameLatency=1` improves input latency, frame time stability and image smoothness on Windows on AMD GPUs in Borderless/Windowed modes without MPO. Although, in **WarCraft 3 1.26a (D3D8 x32)** setting `d3d9.maxFrameLatency=1` leads to intermittent stuttering, when user interacts with certain menus, so do not consider this option universally beneficial.
 
 ### Performance Tweaks
 
