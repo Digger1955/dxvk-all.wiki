@@ -53,5 +53,10 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | Act of Aggression                             | SteamDB 4170236              | IRISZOOM             |                                                                             |
 | Dysmantle                                     | SteamDB 14715959             |                      |                                                                             |
 | Granblue Fantasy: Relink                      | 1.3.1 - SteamDB 14468096     | Platinum Engine      |                                                                             |
-| Need for Speed: Rivals                        | 1.4.0.0                      | Frostbite Engine 3   | Overuse Device-Local Host-Visible VRAM - `d3d11.cachedDynamicResources = a` |
+| Need for Speed: Rivals                        | 1.4.0.0                      | Frostbite 3          | Overuse Device-Local Host-Visible VRAM - `d3d11.cachedDynamicResources = a` |
 | Puzzle Quest: Immortal Edition                | SteamDB 19378553             | Unity Engine         |                                                                             |
+| Far Cry 5                                     | SteamDB 18766066             | Dunia Engine 2       |                                                                             |
+| SpellForce: Conquest of Eo                    | SteamDB 19427202             | Unity Engine 2021.3  |                                                                             |
+| Mass Effect Legendary Edition                 | SteamDB 10352613             | Unreal Engine 3      |                                                                             |
+| Arma 3                                        | 2.20.152939-SteamDB 18897792 | Real Virtuality 4    |                                                                             |
+| Star Wars Battlefront II (2017)               | SteamDB 10351139             | Frostbite 3 2019-PR5 |                                                                             |
