@@ -11,10 +11,14 @@ DXVK-GPLALL by default, i.e. no user actions needed, configured as:
  dxvk.enableAsync = True
  dxvk.gplAsyncCache = True
  dxvk.framePace = "max-frame-latency"
- dxvk.latencySleep = False
+ dxvk.latencySleep = True
+ dxvk.latencyTolerance = 1000
+ dxvk.allowFse = True
+ d3d9.maxFrameLatency = 1
+ dxgi.maxFrameLatency = 1
 ```
 
-Default `dxvk.framePace = "max-frame-latency"` configuration aims to provide stable frametimes, input latency and image smoothness combined with highest possible FPS with lowest CPU load. It is the configuration that is recommended for benchmarking purposes. Default configuration works better than upstream DXVK, if user needs any FPS Limiter. As a side result of `dxvk.enableGraphicsPipelineLibrary = False` user may observe lower VRAM usage and lower GPU/CPU load than upstream DXVK.
+Default `dxvk.framePace = "max-frame-latency"` option and related settings aim to provide stable frametimes, input latency and image smoothness combined with highest possible FPS with lowest CPU load. It is the configuration that is recommended for real-world usage. Default configuration works better than upstream DXVK, if user needs any FPS Limiter. As a side result of `dxvk.enableGraphicsPipelineLibrary = False` user may observe lower VRAM usage and lower GPU/CPU load than upstream DXVK.
 
 If user requires to achieve even better input latency similar to NVIDIA Reflex/AMD Anti-Lag/Intel XeLL solutions, at the expense of higher CPU load than upstream DXVK, and, therefore, lower Max FPS., then `low-latency-vrr-x` mode should be manually activated by user. `"low-latency-vrr-x"` is a special option, which requires to specify display refresh rate, instead of `x`. For example, if user has 360 Hz display, then option must be `"low-latency-vrr-360"`:
 
@@ -30,6 +34,55 @@ In summary:
  - Set `dxvk.framePace = "low-latency-vrr-x"`, where `x` - display's refresh rate, to get the best input delay.
 
 More information on how to properly configure DXVK-GPLALL and tune it for user's system and use-case provided below.
+
+### **Digger1955** `dxvk.conf` config addition
+
+```
+# Addition to the default set of DXVK-GPLALL config options,
+# that is used by **Digger1955**, with options,
+# which are safe to apply for the vast majority of applications,
+# in order to improve application's performance/pacing/latency (Copy and UnComment to apply):
+
+# dxvk.minSwapchainLatency = True
+# d3d11.maxTessFactor = 8
+# d3d11.relaxedGraphicsBarriers = True
+# d3d11.relaxedBarriers = True
+# d3d11.invariantPosition = False
+# d3d11.cachedDynamicResources = "a"
+# d3d9.invariantPosition = False
+# d3d9.lenientClear = True
+# d3d9.floatEmulation = True
+
+# If you are using DXVK FPS Limiter:
+
+# dxgi.maxFrameRate = Your FPS Limit Value
+# d3d9.maxFrameRate = Your FPS Limit Value
+
+# It is **STRONGLY RECOMMENDED** to disable any other in-game/third-party FPS Limiter
+# and VSync for DXVK FPS Limiter to work properly. 
+# Usually, FPS Limit values that are equal to display refresh rate, 
+# 1/2 display refresh rate, 1/4 display refresh rate
+# will provide the best experience, depending on end-user configuration and application.
+
+# Example (Copy and UnComment to apply):
+
+# dxgi.maxFrameRate = 60
+# d3d9.maxFrameRate = 60
+
+# In applications that do not provide Anisotropic Filtering options,
+# you may set (Copy and UnComment to apply):
+
+# d3d11.samplerAnisotropy = 4
+# d3d9.samplerAnisotropy = 4 
+
+# to get the best performance/quality ratio, 
+# OR (Copy and UnComment to apply):
+
+# d3d11.samplerAnisotropy = 16
+# d3d9.samplerAnisotropy = 16
+
+# to get the best image quality.
+```
 
 ### `DXVK-GPLALL 2.6.6-1/2.6.7-1` Requirements
 
@@ -88,7 +141,7 @@ Supported values: `"max-frame-latency"`, `"min-latency"`, `"low-latency"` and `"
 
 **Recommended** value: `dxvk.framePace = "max-frame-latency"`
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 1. [Benchmarks](https://github.com/Digger1955/dxvk-gplall/wiki/Benchmarks).
 
@@ -121,7 +174,7 @@ Supported values: `-10000 to 10000`
 
 **Recommended** value: `dxvk.lowLatencyOffset = -10000`
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 1. It is **NOT RECOMMENDED** to set positive values for `dxvk.lowLatencyOffset` option, because setting such values significantly degrades performance and image smoothness for small (if any) improvement to input delay.
 
@@ -153,7 +206,7 @@ Supported values: `True`, `False`
 
 **Note:** Since DXVK-GPLALL has `dxvk.enableAsync = True` by default, it is recommended to try `dxvk.lowLatencyAllowCpuFramesOverlap = False`
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 1. If you have high-performance CPU or application is not CPU-bound - recommended value is `dxvk.lowLatencyAllowCpuFramesOverlap = False`. It leads to lower input delay with no decrease in performance.
 
@@ -167,9 +220,9 @@ Observations from Digger1955's own testing:
 
 Controls latency sleep and Nvidia Reflex support.
 
-**Default** value: `dxvk.latencySleep = False` 
+**Default** value: `dxvk.latencySleep = True` 
 
-This build defaults to `False` to enable `dxvk.framePace` modes.
+This build defaults to `True` to enable upstream DXVK latency reduction based on internal timings for `max-frame-latency` mode.
 
 Supported values:
 
@@ -177,9 +230,9 @@ Supported values:
 
  - True: Enables built-in latency reduction based on internal timings. This assumes that input sampling for any given frame happens after the D3D9 or DXGI Present call returns; games that render and present asynchronously will not behave as intended. Similarly, this will not have any effect in games with built-in frame rate limiters, or if an external limiter (such as MangoHud) is used. In some games, enabling this may reduce performance or lead to less consistent frame pacing. The implementation will either use `VK_NV_low_latency2` if supported by the driver, or a custom algorithm.
 
- - False: Disable Reflex support as well as built-in latency reduction. You need to enable Reflex manually (Auto) until we support switching back and forth between Reflex and the low-latency frame pacing - for example via the ingame options - and more critically we want to enable low-latency frame pacing if the game doesn't support Reflex.
+ - False: Disable Reflex support as well as built-in latency reduction. Set `dxvk.latencySleep = False` to enable `low-latency` `dxvk.framePace` modes.
 
-**Recommended** value: `dxvk.latencySleep = False`
+**Recommended** value: `dxvk.latencySleep = True`
 
 #### `dxvk.latencyTolerance`
 
@@ -189,19 +242,7 @@ Tolerance for the latency sleep heuristic, in microseconds. Higher values increa
 
 Supported values: Any non-negative number
 
-Observations from Digger1955's own testing:
-
-For the best frame pacing when using `dxvk.latencySleep = True`, it is recommended to use similar values to `dxvk.lowLatencyOffset` values. Examples:
-
- - if `dxvk.lowLatencyOffset = -10000`, then `dxvk.latencyTolerance = 10000`
-
- - if `dxvk.lowLatencyOffset = -1000`, then `dxvk.latencyTolerance = 1000`
-
- - if `dxvk.lowLatencyOffset = 0`, then `dxvk.latencyTolerance = 0`
-
- - if `dxvk.lowLatencyOffset = 1000`, then `dxvk.latencyTolerance = 0`
-
- - if `dxvk.lowLatencyOffset = 10000`, then `dxvk.latencyTolerance = 0`
+**Recommended** value: `dxvk.latencyTolerance = 1000`
 
 #### `dxvk.disableNvLowLatency2`
 
@@ -265,19 +306,15 @@ Default value provides the fastest shader compilation time and minimizes possibl
 
 #### `dxvk.allowFse`
 
-Allows the Vulkan driver to opt-in to exclusive full-screen mode on Windows. Certain features, such as variable refresh rate or HDR, will not work without this setting, however enabling it will break certain games that use additional GDI windows, and it will also break `Alt+Tab`. This setting has no effect on non-Windows platforms.
+Allows the Vulkan driver to opt-in to exclusive full-screen mode on Windows. Certain features, such as variable refresh rate or HDR, will not work without this setting, however enabling may break certain games that use additional GDI windows, and may also break `Alt+Tab`. This setting has no effect on non-Windows platforms.
 
-**Default** value: `dxvk.allowFse = False`
+**Default** value: `dxvk.allowFse = True`
 
 Supported values: `True`, `False`
 
-**Recommended** value: `dxvk.allowFse = False`
+**Recommended** value: `dxvk.allowFse = True`
 
-On Windows 10/11, if you are not using HDR or Variable Refresh Rate (VRR) or application specifically does not require Fullscreen mode - it is recommended to leave it at default value, because in new Windows versions WDDM and DWM are optimised for Fullscreen Borderless and Windowed modes, but not for Exclusive Fullscreen mode.
-
-Also, the Exclusive Fullscreen mode can be dangerous on application's first launch, because, if application on its first launch fails to properly autodetect your display parameters (happens all the time to old D3D8/D3D9 games and even some newer D3D11 games) - this can lead to GPU driver crash in some cases.
-
-It is recommended to check the effect of `dxvk.allowFse = True` after configuring the application's display settings.
+Starting from DXVK-GPLALL 2.6.9 Fullscreen Exclusive (FSE) is converted to an emulated Fullscreen Exclusive (eFSE) that uses Independent Flip (iFlip). As a result, enabling Fullscreen Exclusive should not break any functionality of application and provide the best latency and performance.
 
 #### `dxgi.maxFrameRate`/`d3d9.maxFrameRate`
 
@@ -285,9 +322,11 @@ Enables frame rate limiter. The main purpose of this is to work around bugs in g
 
 Fps limiting is very helpful when used together with VRR to give the pacing enough space to not hit the v-sync buffering. For 240 Hz VRR, a limit of about 225 fps is recommended, and similarly for other refresh rates. Finding the best fps-limit for VRR will require some testing and also depends on the game and how much frametime variation it generates on the user's system. 
 
-Fps limiting is also useful in other modes to improve consistency and/or to save power. Limiting in the low-latency modes is tightly integrated into the frame pacing and is strongly recommended to be used in place of most ingame limiters. 
+Fps limiting is also useful in other modes to improve consistency and/or to save power. FPS Limiting is tightly integrated into the frame pacing and is strongly recommended to be used in place of most ingame limiters. 
 
 If setting an fps limit so low that it will bore your GPU, this may result in your driver's heuristic clocking down the GPU, which can cause the latency to quadruple if you are unlucky. So you may want to watch out for that and take appropriate measures if desired.
+
+It is **STRONGLY RECOMMENDED** to disable any other in-game/third-party FPS Limiter and VSync for DXVK FPS Limiter to work properly.
 
 **Default** value: `dxgi.maxFrameRate = -1` (for D3D11/D3D10 applications) and `d3d9.maxFrameRate = -1` (for D3D9/D3D8 applications)
 
@@ -307,9 +346,27 @@ Supported values : 0 - 16
 
 **Recommended** value: `dxgi.maxFrameLatency = 1` (for D3D11/D3D10 applications) and `d3d9.maxFrameLatency = 1` (for D3D9/D3D8 applications)
 
+Observations from **Digger1955**'s own testing:
+
 Recommended value allows to combine high performance `dxvk.framePace = "max-frame-latency"` mode and lower input latency similar to `dxvk.framePace = "low-latency"`. It may also improve frame time stability and, as a result, image smoothness in certain scenarios. 
 
-For example, tests showed that `dxgi.maxFrameLatency=1`/`d3d9.maxFrameLatency=1` improves input latency, frame time stability and image smoothness on Windows on AMD GPUs in Borderless/Windowed modes without MPO. Although, in **WarCraft 3 1.26a (D3D8 x32)** setting `d3d9.maxFrameLatency=1` leads to intermittent stuttering, when user interacts with certain menus, so do not consider this option universally beneficial.
+For example, tests showed that `dxgi.maxFrameLatency=1`/`d3d9.maxFrameLatency=1` improves input latency, frame time stability and image smoothness on Windows on AMD GPUs in Exclusive Fullscreen/Borderless/Windowed modes without MPO.
+
+#### `dxvk.minSwapchainLatency`
+
+Minimizes swapchain latency by allocating only `minImageCount` (double-buffering) instead of the `minImageCount + 1` (triple-buffering). Reduces input-to-display latency by up to ~1 frame (16.67ms at 60fps).
+
+**Default** value: `dxvk.minSwapchainLatency = False`
+
+Supported values: 
+
+ - `True`: `minImageCount` (double-buffering) for lowest latency;
+
+ - `False`:`minImageCount + 1` (triple-buffering).
+
+**Recommended** value: Depends on end-user configuration. 
+
+`dxvk.minSwapchainLatency = True` may have positive effect on GPU-bound performance with VSync disabled. Default value is `dxvk.minSwapchainLatency = False`, due to possibly unstable frame pacing with VSync enabled in GPU-bound applications. **Additional Info:** https://www.4rknova.com/blog/2025/09/12/triple-buffering - https://docs.vulkan.org/samples/latest/samples/performance/hpp_swapchain_images/README.html
 
 ### Performance Tweaks
 
@@ -330,7 +387,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `dxvk.enableDescriptorUpdateTemplates = True`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `dxvk.enableDescriptorUpdateTemplates = True` has improved CPU-bound performance without introducing any performance/stability issues on test system. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `dxvk.enableDescriptorUpdateTemplates = True` has improved CPU-bound performance without introducing any performance/stability issues on test system. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d11.maxTessFactor`
 
@@ -342,7 +399,7 @@ Supported values: Any number between 8 and 64
 
 **Recommended** value: `d3d11.maxTessFactor = 8`
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 It is recommended to set `d3d11.maxTessFactor = 8`, to get the best performance/quality ratio, because there are many D3D11 applications that overuse tessellation. Most of them are NVIDIA-sponsored and using NVIDIA GameWorks. For example: Watch Dogs 2, Far Cry 4, Final Fantasy XV, etc.
 
@@ -358,7 +415,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `d3d11.relaxedBarriers = True`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d11.relaxedBarriers = True` has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `d3d11.relaxedBarriers = True` has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d11.relaxedGraphicsBarriers`
 
@@ -372,7 +429,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `d3d11.relaxedGraphicsBarriers = True`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d11.relaxedGraphicsBarriers = True` has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `d3d11.relaxedGraphicsBarriers = True` has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d11.cachedDynamicResources`
 
@@ -389,7 +446,7 @@ Supported values: Any combination of the following:
 
 **Recommended** value: Depends on end-user setup.
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 `d3d11.cachedDynamicResources = "a"` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
  - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
@@ -421,7 +478,7 @@ Supported values: Any number between 0 and 16
 
 **Recommended** value: Do not set, if you have any other ways to configure AF. Forcing anisotropy is known to break passes that rely on bilinear filtering, or in other situations when an application relies on fine grained control over samplers.
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 Forcing low AF factor or disabling AF can be used to improve performance in titles that have bugged AF implementation and/or do not provide ways for configuring AF.
 Examples of applications with bugged AF implementatiton: [MechWarrior 5: Mercenaries](https://old.reddit.com/r/OutreachHPG/comments/ea4tf7/mechwarrior_5_anisotropy_quality_at_0x_big_fps/), [Tom Clancy's Ghost Recon Wildlands](https://old.reddit.com/r/GhostRecon/comments/ddjfzk/is_the_anisotropic_filtering_bugged/) [etc. Links](https://old.reddit.com/r/pcgaming/comments/b1denx/if_it_is_widely_known_that_anisotropic_filtering/).
@@ -444,7 +501,7 @@ Supported values: `True`, `False`
 
 **Recommended** values: `d3d11.invariantPosition = False`/`d3d9.invariantPosition = False`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d11.invariantPosition = False` (for D3D11/D3D10 applications) or `d3d9.invariantPosition = False` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `d3d11.invariantPosition = False` (for D3D11/D3D10 applications) or `d3d9.invariantPosition = False` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d9.lenientClear`
 
@@ -456,7 +513,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: `d3d9.lenientClear = True`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d9.lenientClear = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `d3d9.lenientClear = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d9.floatEmulation`
 
@@ -476,7 +533,7 @@ Supported values:
 
 **Recommended** value: `d3d9.floatEmulation = True`
 
-It is a per-game performance tweak, that is recommended to try. For applications that have been tested by Digger1955 setting option `d3d9.floatEmulation = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
+It is a per-game performance tweak, that is recommended to try. For applications that have been tested by **Digger1955** setting option `d3d9.floatEmulation = True` (for D3D9/D3D8 applications) has improved GPU-bound performance without introducing any rendering issues. If this option is set for specific application in [config.cpp](https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp), **DO NOT** change its value.
 
 #### `d3d9.cachedDynamicBuffers` (up to DXVK-GPLALL 2.6.4 and up to DXVK-GPLALL 2.7.1)
 
@@ -489,7 +546,7 @@ Supported values: `True`, `False`
 
 **Recommended** value: Depends on end-user setup.
 
-Observations from Digger1955's own testing:
+Observations from **Digger1955**'s own testing:
 
 `d3d9.cachedDynamicBuffers = True` when used as a per-game performance tweak may help to get higher application performance in overuse (oversubscription) situations of Device-Local, Host-Visible VRAM-heap (`Vidmem heap 2` in DXVK HUD on AMD GCN GPUs when ReBAR/SAM disabled) or VRAM-limited situations by allocating approximately 100-300 MB of memory (the exact value may be larger and depends on application) from VRAM to RAM, in addition to its main purpose. Additional Info:
  - https://asawicki.info/news_1740_vulkan_memory_types_on_pc_and_how_to_use_them
