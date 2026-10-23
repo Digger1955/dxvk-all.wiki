@@ -1,3 +1,404 @@
+## DXVK-GPLALL 2.6.9-1 (DXVK-GPLAsync-LowLatency 2.6.9-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7.1-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/main/patches/dxvk-gplasync-2.7.1-1.patch?ref_type=heads), DXVK Low Latency 2.7.1-[commit cfc119b](https://github.com/netborg-afps/dxvk-low-latency/commit/cfc119b67d07b9691ea7ee24f4f83808a6a05529).
+
+It consists of:
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.9-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-ZEN3 2.6.9-1
+ - DXVK-GPLALL-GCC-WinMacLinux-SSE4.2-O3-LTO-SKYLAKE 2.6.9-1
+ - DXVK-GPLALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.6.9-1
+ - DXVK-GPLALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.9-1
+ - DXVK-GPLALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.9-1
+ - DXVK Native-GPLALL-GCC-SSE2-O3-LTO 2.6.9-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-ZEN3 2.6.9-1
+ - DXVK Native-GPLALL-GCC-SSE4.2-O3-LTO-SKYLAKE 2.6.9-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+Seventh maintenance release of DXVK-GPLALL 2.6.x branch.
+
+**IMPORTANT:** Please refer to [Quick Start Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide#quick-start-guide) and [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplall/wiki/Builds-Reference-Guide) to achieve the best results on the end-user system.
+
+ - **Significant changes**:
+    - `DXVK`: [8b751b0](https://github.com/doitsujin/dxvk/commit/8b751b0b6204196656dd843f4a4d9642dd6d6e33) - [dxvk] Disable secondary command buffers on desktop
+      - Improves stability and performance on drivers that do not have proper support for usage of secondary command buffers.
+         - Specifically fixes bugs on AMD Windows Vulkan Driver on RDNA GPUs in Assassin's Creed Origins - https://github.com/Digger1955/dxvk-gplall/issues/109 - https://github.com/doitsujin/dxvk/issues/5813 - https://github.com/doitsujin/dxvk/issues/5356
+           - Thanks to [chaosophy](https://github.com/chaosophy) for reporting the issue and helping to identify the cause quickly.
+    - `GPLALL`: Reduced amount of `Logger` calls, by commenting them out.
+      - Lowers logging overhead, slightly reduces DLLs size.
+    - `MSVC`: Added a group of optimization compiler flags.
+      - Slightly improves CPU-bound performances in some applications.
+    - `GCC`: Adjusted tuning settings for each type of GCC build.
+      - Set `-mtune=amdfam10` for `SSE2` build, `-mtune=znver3` for `SSE4.2-O3-LTO-ZEN3` build, `-mtune=skylake` for `SSE4.2-O3-LTO-SKYLAKE` build, which results in better CPU-bound perfomance for all CPUs that may actually run DXVK. Please refer to [Builds Reference Guide](https://github.com/Digger1955/dxvk-gplall/wiki/Builds-Reference-Guide) for details.
+    - `GCC`: Added a group of safeguard compiler flags, which were already default for MSVC.
+      - Ensures consistent behavior across different build types.
+    - `GCC`: Added a group of optimization compiler flags, with a focus on getting all benefits of `-O3` and more, with reduced size from `-Os` - similar to what was done for MSVC previously.
+      - As a result, `GCC` builds are now at least as fast as `MSVC` builds, and at most are faster than `MSVC`, even on Windows. Since `GCC` builds are the most performant, they are the recommended ones to use.
+    - `Native`: Changed GitHub Action build container for `DXVK Native` builds from `SteamRT3-Sniper` to `SteamRT4`.
+      - Changes `GCC` version used to build DXVK-GPLALL from GCC 10 to GCC 14.2.0.
+        - Improves CPU-bound performance of `DXVK Native` builds, due to the compiler improvements and support of new CPUs and compiler flags.
+    - `GPLALL`: Implemented `SSE2` SIMD intrinsics in appropriate functions, where applicable and possible. 
+      - Scalar fallbacks for non-x86 are present. Unaligned operations are used due to inherent problems with alignment in DXVK. `AVX` is not used because of inherent problems with `AVX` in DXVK and questionable efficiency.
+        - Improves CPU-bound performance and energy efficiency in D3D8/D3D9 applications.
+    - `DXVK`: [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969) and [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+      - Allows to backport further improvements from upstream DXVK.
+        - Thanks to [EPOCHvoyager](https://github.com/EPOCHvoyager) for testing these significant changes.
+    - `DXVK`: [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+      - Allows Windows applications on Linux to use the new Shared Resources implementation in Proton 11/Wine 11 and later.
+        - Thanks to [Laitinlok](https://github.com/Laitinlok) for testing these significant changes.
+    - `GPLALL`: Optimized existing sleep logic, increased amount of time between wake-up checks in busy-wait phase, set timer resolution (`sleepGranularity`) to 500 us (0.5 ms, 2000 Hz).
+      - Significantly improves power efficiency and precision, when using DXVK FPS Limiter.
+    - `GPLALL`: Changed FPS Limiter algorithm to deadline-based, which is based on upstream [DXVK Deadline FPS Limiter](https://github.com/doitsujin/dxvk/commit/51f2e246fac2ecdfd05960a336c4b73b3f7a0621) with some improvements.
+      - *Reason:* Deadline-based FPS Limiter is the only one, that does work properly under heavy stress, and specific situations, such as usage of `d3d9.maxFrameLatency=1`. It is not as smooth as the alternatives, but it is compensated by improvements to the sleep logic as much as possible.
+    - `GPLALL`: Implemented various improvements to the DXVK-GPLALL's implementation of MSAA shader.
+      - Significantly improves GPU-bound performance in applications that use MSAA.
+        - Fully hand-written paths for every mask and 1x/2x/4x/8x sample count, optimized and simplified logic in every possible place. As a result, shader's size increased, but it actually compiles faster than the previous, and shows significant performance improvements, which are higher for higher sample counts. Basically: MSAA 2x - as fast as possible in performance; MSAA 4x - similar to previous MSAA 2x in performance; MSAA 8x - similar to previous MSAA 4x in performance. And all of that without quality loss.
+          - **Note:** Non-standard sample counts, i.e. not MSAA 1x/2x/4x/8x, are using generic paths, so they will be slower, and are not recommended to use.
+    - `GPLALL`: Implemented changes that improve Fullscreen Exclusive (FSE) behaviour on Windows. Author - [KaitouJoker](https://github.com/KaitouJoker/dxvk-gplall), backport - [Digger1955](https://github.com/Digger1955).
+      - Fullscreen Exclusive (FSE) is converted to an emulated Fullscreen Exclusive (eFSE) that uses Independent Flip (iFlip). As a result, enabling Fullscreen Exclusive should not break any functionality of application and provide the best latency and performance.
+        - **Important:** Unity Engine have broken FSE implementation. Do not enable FSE in Unity Engine applications.
+    - `DXVK`: [Deduplicate D3D8/D3D9 device lock](https://github.com/doitsujin/dxvk/pull/5903)
+      - Improves CPU-bound performance in D3D8/D3D9 applications.
+    - `DXVK`: [Rework staging buffer logic for D3D11 resource initialization](https://github.com/doitsujin/dxvk/pull/5936) + Part of [Rework D3D9 shader constant management](https://github.com/doitsujin/dxvk/pull/5686)
+      - Improves CPU-bound performance.
+    - `DXVK Low Latency`: [cfc119b](https://github.com/netborg-afps/dxvk-low-latency/commit/cfc119b67d07b9691ea7ee24f4f83808a6a05529) - [dxvk] Drop 64-bit requirement for GPU timestamps
+      - Any GPU may now use `dxvk.framePace = "low-latency"` or `dxvk.framePace = "low-latency-vrr-x"` modes.
+    - `GPLALL`: Implemented various improvements from [DXVK-Salkim](https://github.com/nanomatters/dxvk-salkim/). Author - [nanomatters](https://github.com/nanomatters), backport - [Digger1955](https://github.com/Digger1955).
+      - Signifcant improvements to HDR and Nvidia Reflex behaviour and changes that improve CPU-bound performance.
+    - `GPLALL`: Implemented various improvements from [DXVK-Skyrim Community Shaders](https://github.com/community-shaders/dxvk/). Author - [doodlum](https://github.com/doodlum), backport - [Digger1955](https://github.com/Digger1955).
+      - Improves CPU-bound performance across various applications, with the most signficant improvements in D3D11 applications. 
+        - **Note:** Slightly increases VRAM usage.
+    - `GPLALL`: Changed default DXVK-GPLALL settings in order to provide low latency in `dxvk.framePace = "max-frame-latency"` mode.
+      - `dxvk.latencySleep = True` - enables upstream DXVK latency reduction algorithm, which works well enough without performance regressions; `dxvk.allowFse = True` - after porting [KaitouJoker](https://github.com/KaitouJoker/dxvk-gplall) improvements, it is safe to enable by default; `d3d9.maxFrameLatency = 1`/`dxgi.maxFrameLatency = 1` - improves input latency without performance regressions.
+    - `GPLALL`: Added `dxvk.minSwapchainLatency` option to prevent forced triple-buffering. Author - [KaitouJoker](https://github.com/KaitouJoker/dxvk-gplall), backport - [Digger1955](https://github.com/Digger1955).
+      - Minimizes swapchain latency by allocating only `minImageCount` (double-buffering) instead of the `minImageCount + 1` (triple-buffering). Reduces input-to-display latency by up to ~1 frame (16.67ms at 60fps).
+        - May have positive effect on GPU-bound performance with VSync disabled. Default is `dxvk.minSwapchainLatency = False`, due to possibly unstable frame pacing with VSync enabled in GPU-bound applications. Please refer to [dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-gplall/wiki/dxvk.conf-Options-Guide) for details. **Additional Info:** https://www.4rknova.com/blog/2025/09/12/triple-buffering - https://docs.vulkan.org/samples/latest/samples/performance/hpp_swapchain_images/README.html
+    - `GPLALL`: Added set of non-default config options to `dxvk.conf`, which are safe to apply for the vast majority of applications, in order to improve application's performance/pacing/latency . Author - [Digger1955](https://github.com/Digger1955).
+
+Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+**List of ported and adapted upstream DXVK commits**:
+
+[8b751b0](https://github.com/doitsujin/dxvk/commit/8b751b0b6204196656dd843f4a4d9642dd6d6e33) - [dxvk] Disable secondary command buffers on desktop
+
+[7fedbb7](https://github.com/doitsujin/dxvk/commit/7fedbb7f837d77d0aa032558c8a43c0e5b43a64f) - [d3d8] Properly handle W11V11U10 support
+
+[6c7162f](https://github.com/doitsujin/dxvk/commit/6c7162fb10e1efb6e31e8cc3eb09a4afd6954e88) - [d3d8] Rework legacy D3D compatibility mode handling
+
+[eab8045](https://github.com/doitsujin/dxvk/commit/eab80451253174e2ee16c9ceeaaffd933253b7b2) - [d3d8] Clean up CopyRects logging - [[d3d8] Assorted debug loggers cleanup](https://github.com/doitsujin/dxvk/pull/5817)
+
+[6227b63](https://github.com/doitsujin/dxvk/commit/6227b633e8d528952873c4c146773663964fcb31) - [d3d8] Warn on unhandled tokens in TranslateVertexShader8 - [[d3d8] Assorted debug loggers cleanup](https://github.com/doitsujin/dxvk/pull/5817)
+
+[bee7816](https://github.com/doitsujin/dxvk/commit/bee7816e5cbd07e843799c9a684af2a5fd0c4b76) - [d3d9] Handle D3D9Ex checks with the D3D compatibility flags
+
+[87803a3](https://github.com/doitsujin/dxvk/commit/87803a3b321297c4388d72a9a84f3034af1ba7b4) - [meta] Switch CI Arch builder image
+
+[adeda66](https://github.com/doitsujin/dxvk/commit/adeda6639a09ad1b6a1b7c4158a781ffaf68947d) - [meta] Use Arch container directly in CI
+
+[c68b929](https://github.com/doitsujin/dxvk/commit/c68b929010984f91691a04bfab5403cc863eafa4) - [dxvk] Add new device capability class for device creation - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[10f14b5](https://github.com/doitsujin/dxvk/commit/10f14b52bee8b39104c1e62ba5e6fb44bfc75452) - [dxvk] Add device capability info to adapter - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[b01a7ae](https://github.com/doitsujin/dxvk/commit/b01a7aeffea3fd8151bb5b3bae9e7be0c8e17490) - [dxvk] Read adatper info from new device capability class - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[ad8f984](https://github.com/doitsujin/dxvk/commit/ad8f9848293a9ff23bd9ff21a45e5b3ee0b57fee) - [dxvk] Use new capability class for device creation - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[e4eb72d](https://github.com/doitsujin/dxvk/commit/e4eb72dda630048bb068a8acab7fcd64bbd6b4f5) - [d3d11] Remove now unused GetDeviceFeatures method - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[21832ae](https://github.com/doitsujin/dxvk/commit/21832aeaabd72f5df577b68c73db3ed8ef99c32b) - [d3d9] Remove GetDeviceFeatures method - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[00a361c](https://github.com/doitsujin/dxvk/commit/00a361c03f8c01bc719b9f9f58361a35234cc363) - [dxvk] Use proper extension list for extension providers - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[65b3292](https://github.com/doitsujin/dxvk/commit/65b329244f388ce243e7fa1e6e1ecc40e6919dba) - [dxvk] Rework instance creation and device filtering - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[f530591](https://github.com/doitsujin/dxvk/commit/f530591f3ef83efb643ca3101e1c0101b737056e) - [dxvk] Remove old extension enablement code - [Clean up device and instance creation](https://github.com/doitsujin/dxvk/pull/4969)
+
+[ca1aa20](https://github.com/doitsujin/dxvk/commit/ca1aa2061f6bfce83d777e6124028df0511e3749) - [dxvk] Fix device creation issues on devices without sparse queue
+
+[10c9ef0](https://github.com/doitsujin/dxvk/commit/10c9ef05e08ca28af18366c7f163bf838828300c) - [dxvk] Call providers' initDeviceExtensions with initialized adapters
+
+[b9b5ca5](https://github.com/doitsujin/dxvk/commit/b9b5ca5c12ae9cdbbb3d3d67cda76da3fb43ee59) - Fix usage of copyFeature
+
+[9cba329](https://github.com/doitsujin/dxvk/commit/9cba32973d9eae7c35d0a042e42f11c6a6e32ca0) - [dxvk] Fix device typo
+
+[60978eb](https://github.com/doitsujin/dxvk/commit/60978eb94c9ae51609b155f4f7e4c7f6f2fb6105) - [dxvk] Re-add workaround for failed device creation with NVX extensions
+
+[e664345](https://github.com/doitsujin/dxvk/commit/e664345c51c793bde05875f4eae1149ce9588e70) - [dxvk] Query queue ownership transfer properties - [Misc opts](https://github.com/doitsujin/dxvk/pull/5508)
+
+[9157dcc](https://github.com/doitsujin/dxvk/commit/9157dcc0910073ee5097b6295359784318954092) - [dxvk] Expose queue ownership transfer properties in device - [Misc opts](https://github.com/doitsujin/dxvk/pull/5508)
+
+[c42bd32](https://github.com/doitsujin/dxvk/commit/c42bd323e164862fccfc84ac8ea436dc9a957379) - [dxvk] Fix OOB indexing by queue.family when queue type is absent
+
+[b6dd5d1](https://github.com/doitsujin/dxvk/commit/b6dd5d1960be102f9e905b6c659f55dfb53da8e1) - [dxvk] Re-query device properties on device creation - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[c5ae0c3](https://github.com/doitsujin/dxvk/commit/c5ae0c3ca1e404b9f91cc8fcbb08294157340b89) - [d3d9,d3d11] Always query properties from device when possible - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[a607990](https://github.com/doitsujin/dxvk/commit/a607990ed1599a25901355c846e24283b0cc7e9c) - [d3d9] Take format into account when checking MSAA compatibility - [[d3d9] Take format into account when checking MSAA compatibility](https://github.com/doitsujin/dxvk/pull/5434)
+
+[53c8df7](https://github.com/doitsujin/dxvk/commit/53c8df7a47fb8e699bcc83303259b01aed693401) - [d3d9] Overhaul sample count validation when creating textures - [[d3d9] Take format into account when checking MSAA compatibility](https://github.com/doitsujin/dxvk/pull/5434)
+
+[bf8f0cf](https://github.com/doitsujin/dxvk/commit/bf8f0cf113bbc1eafe808382431de69b44db65ff) - [d3d9] Only check hardware sample support if we create vulkan image - [Fix black squares in Medieval: Total War 2.](https://github.com/doitsujin/dxvk/pull/5464)
+
+[cad8bad](https://github.com/doitsujin/dxvk/commit/cad8bad681f30f04c36fdeacceb1d9512c009501) - [d3d9] Query adapter capabilities separately - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[1945226](https://github.com/doitsujin/dxvk/commit/1945226e4897af6dacb2efacd93a4619537ba858) - [d3d11] Query device features and properties from actual Vulkan device - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[26a8268](https://github.com/doitsujin/dxvk/commit/26a8268914b0ee9ec1bf7f290cc2ee7aecdda029) - [dxvk] Introduce limite adapter properties - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[9e2de40](https://github.com/doitsujin/dxvk/commit/9e2de40fa64558b0b5ed0c7f832a4950f098afab) - [dxvk] Use limited adapter info in OpenVR interop - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[caadb5c](https://github.com/doitsujin/dxvk/commit/caadb5c19852b7392747d35e25ef87136c7eab3a) - [dxvk] Use limited adapter info for device enumeration - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[9d521a4](https://github.com/doitsujin/dxvk/commit/9d521a4d80481a2f6b0bf1d0d81630bad9894efe) - [dxgi] Use limited adapter info for device enumeration - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[90a6daf](https://github.com/doitsujin/dxvk/commit/90a6dafdc361a722687cea91bbbffa30a5e807d5) - [dxgi] Use limited adapter info for monitor enumeration - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[27bf88b](https://github.com/doitsujin/dxvk/commit/27bf88b606da242af49b53b7d19e62f116ceeac6) - [d3d9] Use limited adapter info for 9on12 device selection - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[0978983](https://github.com/doitsujin/dxvk/commit/097898336acefa2d4143f9d0bb334808576f9939) - [d3d9] Use limited adapter info to get texture memory - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[f591b89](https://github.com/doitsujin/dxvk/commit/f591b89b6acb3059d3499db8dcbe6fc3d4dc3115) - [dxvk] Do not expose features and properties in DxvkAdapter - [Rework the way device properties are accessed](https://github.com/doitsujin/dxvk/pull/5563)
+
+[7ffd67a](https://github.com/doitsujin/dxvk/commit/7ffd67af7495cf0b86e4d45dfad772cd6348561e) - [dxvk] Add config option to disable unified layout support - [Implement unified image layouts](https://github.com/doitsujin/dxvk/pull/5453)
+
+[9e89133](https://github.com/doitsujin/dxvk/commit/9e89133745463bfb5339902d747b60f51aed743d) - [dxvk] Add option to disable NV_raw_access_chains - [Disable raw access chains for Granblue Relink](https://github.com/doitsujin/dxvk/pull/5788)
+
+[3408045](https://github.com/doitsujin/dxvk/commit/3408045bd49935e80ba0a9091c5f0a804ce554c6) - [dxvk] Allow querying enabled instance extensions - [Update to VK_KHR_present_id2/wait2](https://github.com/doitsujin/dxvk/pull/5352)
+
+[df15de2](https://github.com/doitsujin/dxvk/commit/df15de2a47089d823415b923828c4d9fd85e48d9) - [dxvk] Enable KHR_surface_maintenance1 instance extension - [Update to VK_KHR_present_id2/wait2](https://github.com/doitsujin/dxvk/pull/5352)
+
+[1e599e9](https://github.com/doitsujin/dxvk/commit/1e599e911963b7b5461465892a5373ab35082c15) - [dxvk] Enable KHR_swapchain_maintenance1 if supported - [Update to VK_KHR_present_id2/wait2](https://github.com/doitsujin/dxvk/pull/5352)
+
+[3fac2fa](https://github.com/doitsujin/dxvk/commit/3fac2fae19d6b83fcf2d91f353afc3d2d0db8b14) - [dxvk] Open adapter D3DKMT handle from the device LUID - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[c2ca319](https://github.com/doitsujin/dxvk/commit/c2ca3190f9f0ac1935ec4cd60869528325c7c525) - [dxvk] Try creating D3DKMT device handles from their adapter - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[e3a85e5](https://github.com/doitsujin/dxvk/commit/e3a85e57af67bf42e27f43791d8107c24251b5de) - [dxvk] Open the D3DKMT semaphore local handle on creation - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[482f2ce](https://github.com/doitsujin/dxvk/commit/482f2ce788cbe0a773bf568c759b0c3aeb1a503b) - [dxvk] Open the D3DKMT resource local handle on allocation - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[5e425a2](https://github.com/doitsujin/dxvk/commit/5e425a2a447ed5f958b5a88c3dba0135c8aba055) - [d3d11] Use the D3DKMT local handles to allocate shared handles - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[2c2d1bf](https://github.com/doitsujin/dxvk/commit/2c2d1bf944d3b21c69b8cf6747b21c9d23a1313d) - [d3d9] Use D3DKMTEscape to set shared resource metadata - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[a26bf9e](https://github.com/doitsujin/dxvk/commit/a26bf9efd036ff03ff57c1e05c4cc48dc8dc6e1b) - [d3d9] Validate shared handle D3DKMT descriptor on import - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[38d61a0](https://github.com/doitsujin/dxvk/commit/38d61a015349b74154719d17eeac3cc316844f15) - [d3d11] Use D3DKMTEscape to set shared resource metadata - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[df2cc56](https://github.com/doitsujin/dxvk/commit/df2cc56647411ec102b2311009a999bf8f04a468) - [d3d11] Use the D3DKMT API to open shared resources - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[e3f0efd](https://github.com/doitsujin/dxvk/commit/e3f0efd9ff8a0fea82f05a54c5567e47b3f71630) - [d3d11] Move mutex support checks into AcquireSync / ReleaseSync - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[38c5d6a](https://github.com/doitsujin/dxvk/commit/38c5d6a59c800d3e35300a0878f35184ebc72751) - [d3d11] Implement keyed mutexes with the D3DKMT API - [Implement shared resources using the D3DKMT API](https://github.com/doitsujin/dxvk/pull/5257)
+
+[796208b](https://github.com/doitsujin/dxvk/commit/796208b9c48ee5356d94ff3192f0882890065d0a) - [d3d11] Avoid accessing keyed mutex pointer if not available
+
+[326aff0](https://github.com/doitsujin/dxvk/commit/326aff08c79261b5dab3a983b89210243a19fd99) - [include] Add E_ABORT, DXGI_ERROR_ALREADY_EXISTS and use last one - [Add E_ABORT, DXGI_ERROR_ALREADY_EXISTS and use last one](https://github.com/doitsujin/dxvk/pull/5403)
+
+[8833f14](https://github.com/doitsujin/dxvk/commit/8833f14ef5e0ce1a949ab026a5978f85c3ac16d3) - [include] remove redefinition of 3 typedefs: UINT64, LPWSTR, LPCSTR - [Add E_ABORT, DXGI_ERROR_ALREADY_EXISTS and use last one](https://github.com/doitsujin/dxvk/pull/5403)
+
+[83f167d](https://github.com/doitsujin/dxvk/commit/83f167d2739a7e34d364a00e176731d2d75a2c59) - [d3d11] Load Intel vendor hack DLL
+
+[0f939f3](https://github.com/doitsujin/dxvk/commit/0f939f31dda934b5d30f16a54198e9ff4abab5d4) - [d3d9] Rename FormatColor to Format - [D3D9: Small cleanup to format code + mini fix](https://github.com/doitsujin/dxvk/pull/5822)
+
+[19dd2bb](https://github.com/doitsujin/dxvk/commit/19dd2bb4510757739bf35e73d7154fae4be85e1b) - [d3d9] Use fixed-up format for fine-grained MSAA support check - [D3D9: Small cleanup to format code + mini fix](https://github.com/doitsujin/dxvk/pull/5822)
+
+[d276233](https://github.com/doitsujin/dxvk/commit/d2762330fbc0d7921ed30a7f5069eca60f79456b) - [d3d9] Ignore zero extent stretch rect
+
+[1aecb5d](https://github.com/doitsujin/dxvk/commit/1aecb5d9f5ea1fad4aabcd598b8a84db45ac243b) - [dxvk] Add Kosmickrisp to tilers
+
+[b07a478](https://github.com/doitsujin/dxvk/commit/b07a4783e94c1adfb9d1a761027622e3945a4e6c) - [d3d9] Set non-empty sampler LOD range for single-mip textures - [[d3d9] Set non-empty sampler LOD range for single-mip textures](https://github.com/doitsujin/dxvk/pull/5840)
+
+[9370ef1](https://github.com/doitsujin/dxvk/commit/9370ef157ebfcc1515a9fd0e006b3beb1c672f4e) - [dxgi] Reserve a hot-patchable entry on the DXGI entry points overlays hook - [[dxgi] Reserve a hot-patchable entry on the DXGI entry points overlays hook](https://github.com/doitsujin/dxvk/pull/5832)
+
+[fd666da](https://github.com/doitsujin/dxvk/commit/fd666dae991eee8e3af17edb3fe1594f437e8825) - [dxgi] Fix DXVK_HOTPATCHABLE definition - [[dxgi] Fix DXVK_HOTPATCHABLE definition](https://github.com/doitsujin/dxvk/pull/5846)
+
+[0e117c3](https://github.com/doitsujin/dxvk/commit/0e117c34e8331e75529ddb3bd1d875930651ce50) - [util] Add missing includes - [[util] Use hybrid_patchable attribute for DXVK_HOTPATCHABLE on ARM64EC](https://github.com/doitsujin/dxvk/pull/5847)
+
+[b749c26](https://github.com/doitsujin/dxvk/commit/b749c2685f21d686832529b81f18e73fc4721b16) - [dxvk] Explicitly cast this to void * to silence -Wnontrivial-memcall warnings - [[util] Use hybrid_patchable attribute for DXVK_HOTPATCHABLE on ARM64EC](https://github.com/doitsujin/dxvk/pull/5847)
+
+[5bbce04](https://github.com/doitsujin/dxvk/commit/5bbce04912204bde9110ea4cd4621913bee46864) - [util] Use hybrid_patchable attribute for DXVK_HOTPATCHABLE on ARM64EC - [[util] Use hybrid_patchable attribute for DXVK_HOTPATCHABLE on ARM64EC](https://github.com/doitsujin/dxvk/pull/5847)
+
+[6c70fd8](https://github.com/doitsujin/dxvk/commit/6c70fd8f34379b92eb18fe73fb8029a620f3a5c2) - Annotate ResizeTarget(), ResizeBuffers1() as hybrid_patchable - [Annotate ResizeTarget() as __declspec(hybrid_patchable)](https://github.com/doitsujin/dxvk/pull/5851)
+
+[1ac57a0](https://github.com/doitsujin/dxvk/commit/1ac57a06acfd3845d776a7865f60ecbc52744bdb) - Fix whitespace - [Annotate ResizeTarget() as __declspec(hybrid_patchable)](https://github.com/doitsujin/dxvk/pull/5851)
+
+[375c522](https://github.com/doitsujin/dxvk/commit/375c522159bfef26d42203775eeb6d1c02f50287) - [dxvk] Fix dynamic multisample state not getting applied in some cases
+
+[fe8a4b5](https://github.com/doitsujin/dxvk/commit/fe8a4b5799032a4568776c8b56c452e574b51f65) - [d3d11] Guard against failed video image relocation
+
+[28a3211](https://github.com/doitsujin/dxvk/commit/28a321141951003782c60d1846122df35aaf5b8a) - [d3d11] Guard against failed image relocation in ClearUAV
+
+[5502fe6](https://github.com/doitsujin/dxvk/commit/5502fe6a83e0dcffdf7d747ba7d97b41c318d211) - [dxvk] Guard against failed image relocation in copyImageToBufferCs
+
+[708fd7d](https://github.com/doitsujin/dxvk/commit/708fd7dc071d46ad24b1a028626a0279ec928c1e) - [dxvk] Do not always print error messages if image relocation fails
+
+[75ecd6e](https://github.com/doitsujin/dxvk/commit/75ecd6e39e0f5a9f43bbdad5e38a7046822981ca) - [dxvk] Properly check device support for sample locations
+
+[9cd6755](https://github.com/doitsujin/dxvk/commit/9cd6755b1d8416ac7d4b13542a72465d64c6b967) - [dxvk] Add config option to disable CUDA interop extensions - [More CUDA interop workarounds](https://github.com/doitsujin/dxvk/pull/5860)
+
+[d647fdf](https://github.com/doitsujin/dxvk/commit/d647fdf3c554ba917f88e01374602e06f664491d) - [d3d9] Pass validation for imported D3D11 textures.
+
+[d7ac258](https://github.com/doitsujin/dxvk/commit/d7ac2580aa274a14a500e74edbe4ec6aae250e4a) - [d3d9] Ensure to always submit if ThrottleAllocation hits threshold
+
+[c833ea7](https://github.com/doitsujin/dxvk/commit/c833ea7e9af2a22ea6c88a202f95517f100ed945) - [d3d8] Extend legacy discard handling to handle legacy buffer mapping
+
+[6bc6d9e](https://github.com/doitsujin/dxvk/commit/6bc6d9ecd007391657ddc907d2efb37df1ce26ce) - [d3d9] Update window handle during swapchain reset
+
+[6bbca91](https://github.com/doitsujin/dxvk/commit/6bbca91973ac81caf94be28aaf1fbdf5d275bb25) - [util] Add common code implementation of D3D9 device lock - [Deduplicate D3D8/D3D9 device lock](https://github.com/doitsujin/dxvk/pull/5903)
+
+[e5bf902](https://github.com/doitsujin/dxvk/commit/e5bf902d628d46f8a1284e56fb91325443eb3f03) - [d3d9] Use new ScopedDeviceLock for device lock - [Deduplicate D3D8/D3D9 device lock](https://github.com/doitsujin/dxvk/pull/5903)
+
+[624635c](https://github.com/doitsujin/dxvk/commit/624635c6a75e65daec38a81f6cf4c45c84d26e4d) - [d3d8] Use new ScopedDeviceLock for device lock - [Deduplicate D3D8/D3D9 device lock](https://github.com/doitsujin/dxvk/pull/5903)
+
+[878473b](https://github.com/doitsujin/dxvk/commit/878473bafd6e0595ffd71eff0e6b2d9e45f00a20) - [util] Enable cached dynamic resources for Skyrim SE
+
+[911f1dc](https://github.com/doitsujin/dxvk/commit/911f1dc74d59642fb72c7a9f6400479377f97235) - [meta] Set working directory as safe for git in CI
+
+[260237c](https://github.com/doitsujin/dxvk/commit/260237cdce4dd9cd6c7d266de57aa31cf5997ef4) - [util] Use one-arg pthread_setname_np on macOS
+
+[dc7f97d](https://github.com/doitsujin/dxvk/commit/dc7f97df8a52656d24e286fe3ccde3049445a5bb) - [d3d9] Return -1 from D3DPERF_BeginEvent/EndEvent when not annotating
+
+[3dbf33c](https://github.com/doitsujin/dxvk/commit/3dbf33cb2205dd0d573cbc7a65e3855d97a4800b) - [d3d11] Fix incorrect swapchain resize dimensions
+
+[efeb15e](https://github.com/doitsujin/dxvk/commit/efeb15edbd6dc913030f0846cbc1b587f6fb7c5d) - [dxvk] Fix lack of forward progress guarantee in presenter - [Fix possible presenter deadlock (hopefully)](https://github.com/doitsujin/dxvk/pull/4682)
+
+[b128f9f](https://github.com/doitsujin/dxvk/commit/b128f9f44b60bb2d5ae19733df02c569474641e7) - [dxvk] Work around gamescope bug w.r.t. present fence signaling
+
+[d495b30](https://github.com/doitsujin/dxvk/commit/d495b308461f833aaebd68fe6d47bbe3681fd929) - [dxvk] Replace frame queue with fixed-size ring buffer - [Present timing](https://github.com/doitsujin/dxvk/pull/5869)
+
+[3b40b91](https://github.com/doitsujin/dxvk/commit/3b40b914913b2ef8f340a6ea193ac9d3eec7ccdf) - [dxvk] Use GetSurfaceCapabilities2 functionality if available - [Present timing](https://github.com/doitsujin/dxvk/pull/5869)
+
+[40e0164](https://github.com/doitsujin/dxvk/commit/40e01640396d03f9fddeb697f5ee00ae893ecb75) - [dxvk] End render pass before recording frame capture markers
+
+[b419e80](https://github.com/doitsujin/dxvk/commit/b419e808552c2f666ec1f17e50096317407aff28) - [d3d9] Initialize the device child device pointer - [[d3d8] Cleanup of shader declaration/function translation](https://github.com/doitsujin/dxvk/pull/5926)
+
+[96dfda2](https://github.com/doitsujin/dxvk/commit/96dfda2eaa9348dc6b07672b6516f2e2755d0032) - [d3d8] Use standard masks and shifts in encodeDestRegister - [[d3d8] Cleanup of shader declaration/function translation](https://github.com/doitsujin/dxvk/pull/5926)
+
+[0abbe8a](https://github.com/doitsujin/dxvk/commit/0abbe8a466dbf22af00054d99cb0fa63f0933095) - [d3d8] Encode float constant destination registers as D3DSPR_CONST - [[d3d8] Cleanup of shader declaration/function translation](https://github.com/doitsujin/dxvk/pull/5926)
+
+[3c40ca1](https://github.com/doitsujin/dxvk/commit/3c40ca1b946b293078f55dcd780100073f7ab75c) - [dxvk] Move EXT_swapchain_colorspace to instance extensions
+
+[5cbf108](https://github.com/doitsujin/dxvk/commit/5cbf10835ec21e23d6aaeccfa4cffc5630276dc4) - [dxvk] Disable dual-source blending if fragment shader only has one export
+
+[271ad46](https://github.com/doitsujin/dxvk/commit/271ad46d4b3edede876d56a017de47199a6003c2) - [d3d9] Clean up repeated 9Ex usage checks - [Misc. mini changes for D3D9](https://github.com/doitsujin/dxvk/pull/5937)
+
+[a25e33e](https://github.com/doitsujin/dxvk/commit/a25e33e95be59f7522cbab1e7b0f5e5876e24abb) - [d3d9] Improve GetRenderTargetData validation - [Misc. mini changes for D3D9](https://github.com/doitsujin/dxvk/pull/5937)
+
+[e2c890c](https://github.com/doitsujin/dxvk/commit/e2c890ca4bdaf11f1440b6ad4fbb3ea865aae51b) - [d3d9] Don't clear imported textures - [Misc. mini changes for D3D9](https://github.com/doitsujin/dxvk/pull/5937)
+
+[c51f443](https://github.com/doitsujin/dxvk/commit/c51f443f9645d6bb90fe84cabc14afcae998ec56) - [dxvk] Remove tryInvalidateDeviceLocalBuffer - [Misc. mini changes for D3D9](https://github.com/doitsujin/dxvk/pull/5937)
+
+[ec93112](https://github.com/doitsujin/dxvk/commit/ec93112f33244ef060151e02717eb2c1a5895255) - [d3d9] Fix oversight with systemmem surfaces - [[d3d9] Fix oversight with systemmem surfaces](https://github.com/doitsujin/dxvk/pull/5938)
+
+[6853015](https://github.com/doitsujin/dxvk/commit/685301564ea3486a7098bd37194020da84299617) - [d3d9] Check the correct surface for multisampling in GetRTData - [[d3d9] Fix oversight with systemmem surfaces](https://github.com/doitsujin/dxvk/pull/5938)
+
+[4bdfb9a](https://github.com/doitsujin/dxvk/commit/4bdfb9a17a7dcee2ab0e367aefe4714fd6266708) - [util] Enable more workarounds for Total War Pharaoh
+
+[9b6cdd1](https://github.com/doitsujin/dxvk/commit/9b6cdd17f1df00ad994a17d257121e2c738fc909) - [dxvk] Handle duplicate signals in signal tracker - [Rework staging buffer logic for D3D11 resource initialization](https://github.com/doitsujin/dxvk/pull/5936)
+
+[35f1123](https://github.com/doitsujin/dxvk/commit/35f1123f3e3045dd372f9f5c7851ffd7a2c5813e) - [d3d9] Always align constant buffer slices to full cache lines - [Rework D3D9 shader constant management](https://github.com/doitsujin/dxvk/pull/5686)
+
+[9d0f002](https://github.com/doitsujin/dxvk/commit/9d0f0023aa04eb9475ca93c5a15ed34ce0e60f1f) - [d3d9] Add fast path for recursive device lock - [Rework D3D9 shader constant management](https://github.com/doitsujin/dxvk/pull/5686)
+
+[ba2b59c](https://github.com/doitsujin/dxvk/commit/ba2b59c8315cf128d04af75485a9fdd6b4ab2138) - [d3d9] Explicitly call ExecuteFlush from locked contexts - [Rework D3D9 shader constant management](https://github.com/doitsujin/dxvk/pull/5686)
+
+[94967a3](https://github.com/doitsujin/dxvk/commit/94967a3c355467e1804bcc3467d852a6ee3ea73c) - [dxvk] Add support for partial asynchronous buffer uploads - [Rework D3D9 shader constant management](https://github.com/doitsujin/dxvk/pull/5686) - [Rework D3D9 constant buffers](https://github.com/doitsujin/dxvk/pull/5689)
+
+[850a013](https://github.com/doitsujin/dxvk/commit/850a013cd3686f4d52cf526d67ad2d941e9e337b) - [d3d11] Revise locking logic in device initializer - [Rework staging buffer logic for D3D11 resource initialization](https://github.com/doitsujin/dxvk/pull/5936)
+
+[97a2061](https://github.com/doitsujin/dxvk/commit/97a20610abc79b56acdeae13991be6acede023f4) - [d3d11] Bump limits for staging memory in flight - [Rework staging buffer logic for D3D11 resource initialization](https://github.com/doitsujin/dxvk/pull/5936)
+
+[d6e0e94](https://github.com/doitsujin/dxvk/commit/d6e0e94742c53715c076dd08dba3f7d0ed09db05) - [d3d11] Serialize staging buffer allocation requests in initializer - [Rework staging buffer logic for D3D11 resource initialization](https://github.com/doitsujin/dxvk/pull/5936)
+
+[3200bb1](https://github.com/doitsujin/dxvk/commit/3200bb10771bb0a88ce3a3700ce467ff90190a02) - [d3d11] Fix infinite loop in AllocStagingBuffer
+
+[984bc31](https://github.com/doitsujin/dxvk/commit/984bc316f97ed177ae77a5ade0104282cd9925ac) - [d3d11] Fix submission synchronization with VR interop interfaces - [Frame memes](https://github.com/doitsujin/dxvk/pull/5954)
+
+[f20f363](https://github.com/doitsujin/dxvk/commit/f20f363191c019cbf0d792e4e8f660d46ebecb6c) - [dxvk] Avoid recreating resolve image on first use - [Frame memes](https://github.com/doitsujin/dxvk/pull/5954)
+
+[ac912ba](https://github.com/doitsujin/dxvk/commit/ac912ba4a2075cd09fef10ace0cd29a3f89cd2cc) - [dxvk] Also allocate reflex frame ID on rendersubmit start - [Reflex memes](https://github.com/doitsujin/dxvk/pull/5955)
+
+[5b94142](https://github.com/doitsujin/dxvk/commit/5b94142f68c775fab1e35c45154aac91ceaa2b06) - [dxvk] Handle TRIGGER_FLASH reflex marker - [Reflex memes](https://github.com/doitsujin/dxvk/pull/5955)
+
+[0e10259](https://github.com/doitsujin/dxvk/commit/0e10259b225934aa7be6558adde718f7b0e2fdff) - [d3d11] Support converting d3d12 texture info in D3D11Device::ConvertRuntimeDescriptor().
+
+[852d454](https://github.com/doitsujin/dxvk/commit/852d454f6a023f04453a164e0981785fd5802cc9) - [dxvk] Improve hang detection
+
+[71ec7b5](https://github.com/doitsujin/dxvk/commit/71ec7b5be6c517db39bcca4d38f38a63f6ddbc56) - [dxvk] Fix broken negative timeout for keyed mutex
+
+[2c94c5f](https://github.com/doitsujin/dxvk/commit/2c94c5f25cf75c313ef2a55b2e0c9276d67c28d6) - [util] Only spoof vendor id in New Vegas
+
+**List of ported and adapted upstream DXVK Low Latency commits**:
+
+[7f35548](https://github.com/netborg-afps/dxvk-low-latency/commit/7f35548c732dcf456f8660c0efd29003c1f7220f) - [dxvk] Fix edge case in ringbuffer allocator
+
+[e394d0c](https://github.com/netborg-afps/dxvk-low-latency/commit/e394d0c644327056902730cee143b03f2485f47c) - Revert "[dxvk] Optimize DxvkCsChunkPool"
+
+[cfc119b](https://github.com/netborg-afps/dxvk-low-latency/commit/cfc119b67d07b9691ea7ee24f4f83808a6a05529) - [dxvk] Drop 64-bit requirement for GPU timestamps
+
+**List of ported and adapted DXVK-GPLALL fork commits**:
+
+[791fd08](https://github.com/KaitouJoker/dxvk-gplall/commit/791fd0828b3751879a6492bc8f3da7ccbc743351) - [perf] util: Optimize timer resolution to 0.5ms and reduce sleep threshold for Windows
+
+[4661d2e](https://github.com/KaitouJoker/dxvk-gplall/commit/4661d2ed4efd8e58d6bb08bab66f3dbfa24a2fbe) - [wsi] Conditionally exclude non-Win32 WSI sources on Windows builds
+
+[aed8771](https://github.com/KaitouJoker/dxvk-gplall/commit/aed8771b6b384c2419b4914df593e28351e872cb) - [wsi] win32: Add WS_EX_NOREDIRECTIONBITMAP to bypass DWM composition in fullscreen/borderless
+
+[ddc5004](https://github.com/KaitouJoker/dxvk-gplall/commit/ddc500420a4ed103e7a56e40c7685c1ec0bc0ea2) - [presenter] Default allowFse to true and apply WS_POPUP for Windows Independent Flip (iFlip)
+
+[d48768b](https://github.com/KaitouJoker/dxvk-gplall/commit/d48768bd2853596a4ef04b0daa7e31de4c359fe1) - [dxvk] presenter: Add dxvk.minSwapchainLatency option to prevent forced triple-buffering
+
+**List of ported and adapted upstream DXVK's forks commits**:
+
+[a08a24d](https://github.com/nanomatters/dxvk-salkim/commit/a08a24dc6a71164261e6d489a28e25c8664be01a) - [wsi] Query monitor advanced color state.
+
+[90c221f](https://github.com/nanomatters/dxvk-salkim/commit/90c221fb3162164735c3cdd1e1670a8cb48654cf) - [wsi] Select monitors from the client area.
+
+[4d2e22b](https://github.com/nanomatters/dxvk-salkim/commit/4d2e22bf29b336b4c50f2e48016fdb6b283cd6f8) - [dxgi] Detect HDR state per monitor.
+
+[9a72818](https://github.com/nanomatters/dxvk-salkim/commit/9a7281889329ca4dae8fc03e149cf2e7e103d76c) - [d3d11] Align Reflex latency reports
+
+[8a4b12b](https://github.com/nanomatters/dxvk-salkim/commit/8a4b12b3e6411c6158882e1ced0b9103c66ba3e8) - [wsi] Read HDR metadata from all CTA extensions
+
+[fc32e39](https://github.com/nanomatters/dxvk-salkim/commit/fc32e395d56c0ecda16791b3ace80e6a655bfe69) - [dxgi] Export CompatValue with no compatibility overrides
+
+[d36d8aa](https://github.com/nanomatters/dxvk-salkim/commit/d36d8aa92130aa35d4b0d5550e1e43fd42001aa2) - [dxvk] Avoid worker self-waits during queue error recovery
+
+[6c7ca87](https://github.com/nanomatters/dxvk-salkim/commit/6c7ca877ab20afbf574228abb918f8a403fe3bcd) - [dxvk] Check Reflex sleep and semaphore wait results
+
+[990267a](https://github.com/nanomatters/dxvk-salkim/commit/990267a87b11cab21f592779753c43bc6ed4106b) - [dxvk] Preserve Reflex frame mappings when reusing ring slots
+
+[abb7b7b](https://github.com/nanomatters/dxvk-salkim/commit/abb7b7bdcbe689dce982772523079875a6aa3edc) - [dxvk] Preserve unavailable Reflex timestamps
+
+[3f240ba](https://github.com/nanomatters/dxvk-salkim/commit/3f240ba6d09a11696ba8724136e6a64b93382985) - [util] Handle long environment variable values
+
+[596df02](https://github.com/nanomatters/dxvk-salkim/commit/596df023dd37908f62fbfb518bcfbdca6cf12f27) - [presenter] Skip unchanged HDR metadata
+
+[3b8cbfe](https://github.com/nanomatters/dxvk-salkim/commit/3b8cbfebbe926be9a4fda600d3ac4ca257e0173d) - [dxvk] Acquire swapchain images on the application thread
+
+[4488d28](https://github.com/nanomatters/dxvk-salkim/commit/4488d28c8032bda8e59df27ccb17a6592257f6e0) - [dxvk] Restore early swapchain image acquisition
+
+[f3673ea](https://github.com/community-shaders/dxvk/commit/f3673ea9e6c2f6218ee246eaa0c94bf0f9c5ff8b) - perf(d3d11): cut Skyrim render-thread translation cost
+
+[6f9fa87](https://github.com/community-shaders/dxvk/commit/6f9fa8729303109609fcdc7066af8350d7d9073c) - wip(perf): session-4 exterior optimizations (keep-alive, array-batch cache, adopt) - **Note**: Reverted - [dxvk] Port DXVK Low Latency changes - [dxvk] Optimize DxvkSharedAllocationCache::freeAllocation - https://github.com/Digger1955/dxvk-gplall/commit/9e07b8626d59bb036c75f9b4b00b01c8196ba7e4
+
+[0b50e2a](https://github.com/community-shaders/dxvk/commit/0b50e2ade100dc3545e0f0f1ed559f0de61578e7) - fix(d3d11): use-after-free crash during cell streaming (heap corruption)
+
+[42ea6b7](https://github.com/community-shaders/dxvk/commit/42ea6b7bce02327ce9039b0657ed9eef416c6d71) - perf(d3d11): non-owning bindings, made safe via deferred wrapper destruction
+
+[d7f4cc0](https://github.com/community-shaders/dxvk/commit/d7f4cc0344db9e4dc5e6430c31de74aa65ca6638) - refactor(dxvk): production cleanup + minimize FSE divergence - **Note**: Ported part of commit
+
+[24440bb](https://github.com/community-shaders/dxvk/commit/24440bbcd8a7520c7e7da019417d3df4f2d5bd47) - docs(dxvk): genericize comments for standalone use - **Note**: Ported part of commit
+
+[44539f9](https://github.com/community-shaders/dxvk/commit/44539f933e920a696aad37962411774180b7613d) - perf(memory): deepen small dynamic-alloc recycling (BatchCapacity 64->256)
+
+[f089c5f](https://github.com/community-shaders/dxvk/commit/f089c5fa042c849e44e9c4688e00b7e13503c358) - perf(cs): tune DxvkCsChunkSize to the swept sweet spot (64K->32K)
+
+[8f7153a](https://github.com/chen121207/l4d2-dxvk-optimize/commit/8f7153a80df5ae86bf644c9784a49b69319a72f6) - [d3d9] Fix Left 4 Dead 2 dynamic buffer uploads
+
 ## DXVK-GPLALL 2.6.8-2 (DXVK-GPLAsync-LowLatency 2.6.8-2)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7, DXVK 2.7.1 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7.1-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/main/patches/dxvk-gplasync-2.7.1-1.patch?ref_type=heads), DXVK Low Latency 2.7.1-[commit 9659672](https://github.com/netborg-afps/dxvk-low-latency/commit/96596727c97d7df016d7d3df87b36fe25afa9532).
