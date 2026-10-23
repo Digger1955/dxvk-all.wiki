@@ -14,15 +14,15 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
   - Compiler: `MSVC`
 
-    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide#important-note-about-msvc-builds)
+    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplall/wiki/Builds-Reference-Guide#important-note-about-msvc-builds)
 
       - Recommended build, if you have: 
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O2-LTCG`/`SSE2-O1_Oi_Ob3-LTCG`
+        a) Any CPU older than AMD Zen 3 or Intel Skylake: `SSE2-O2-LTCG`/`SSE2-O1_Oi_Ob3-LTCG`
 
-        b) AMD CPU, such as AMD Zen (Zen1) and newer: `AVX2-O2-LTCG-AMD64`/`AVX2-O1_Oi_Ob3-LTCG-AMD64`
+        b) AMD CPU, such as AMD Zen 3 and newer: `AVX2-O2-LTCG-AMD64`/`AVX2-O1_Oi_Ob3-LTCG-AMD64`
 
-        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O2-LTCG-INTEL64`/`SSE4.2-O1_Oi_Ob3-LTCG-INTEL64`
+        c) Intel CPU, such as Intel Skylake and newer: `SSE4.2-O2-LTCG-INTEL64`/`SSE4.2-O1_Oi_Ob3-LTCG-INTEL64`
 
   - Compiler: `GCC`
 
@@ -30,11 +30,11 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
       - Recommended build, if you have: 
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O3-LTO`
+        a) Any CPU older than AMD Zen 3 or Intel Skylake: `SSE2-O3-LTO`
 
-        b) AMD CPU, such as AMD Zen (Zen1) and newer: `SSE4.2-O3-LTO-GENERIC`
+        b) AMD CPU, such as AMD Zen 3 and newer: `SSE4.2-O3-LTO-GENERIC`/`SSE4.2-O3-LTO-ZEN3`
 
-        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O3-LTO-INTEL`
+        c) Intel CPU, such as Intel Skylake and newer: `SSE4.2-O3-LTO-INTEL`/`SSE4.2-O3-LTO-SKYLAKE`
 
 ### **IMPORTANT NOTE ABOUT `MSVC` BUILDS:**
 
@@ -50,8 +50,8 @@ Use case - Development of native or port application.
 
       - Recommended build, if you target:
 
-        a) Any CPU older than AMD Zen (Zen1) or Intel Haswell: `SSE2-O3-LTO`
+        a) Any CPU older than AMD Zen 3 or Intel Skylake: `SSE2-O3-LTO`
 
-        b) Any up-to-date CPU, such as AMD Zen (Zen1) and newer, or Intel Haswell and newer: `SSE4.2-O3-LTO-GENERIC`
+        b) AMD CPU, such as AMD Zen 3 and newer: `SSE4.2-O3-LTO-GENERIC`/`SSE4.2-O3-LTO-ZEN3`
 
-        c) Intel CPU, such as Intel Haswell and newer: `SSE4.2-O3-LTO-INTEL`
+        c) Intel CPU, such as Intel Skylake and newer: `SSE4.2-O3-LTO-INTEL`/`SSE4.2-O3-LTO-SKYLAKE`
