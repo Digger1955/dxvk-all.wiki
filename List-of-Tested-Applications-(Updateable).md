@@ -47,7 +47,7 @@ List of Applications that have been tested (i.e. completed) by Digger1955 with p
 | Chains of Freedom                             | 1.0.3 - SteamDB 18894568     | Unity Engine 2022.3  |                                                                             |
 | Red Solstice 2: Survivors                     | 2.999 - SteamDB 12546450     | Unreal Engine 4.27.2 |                                                                             |
 | Wolcen: Lords of Mayhem                       | 1.1.7.16 - SteamDB 11748300  | CryEngine 3.8.6      |                                                                             |
-| System Shock Remake                           | 1.2.18898 - SteamDB 14321957 | Unreal Engine 4.27.2 |                                                                             |
+| System Shock Remake                           | 1.2.18898 - SteamDB 14321957 | Unreal Engine 4.27.2 | Missing/black objects. *Reason:* `d3d11.relaxedBarriers = True`             |
 | StarCraft Remastered                          | 1.23.9.10756                 |                      |                                                                             |
 | Classified: France '44                        | 1.03 - SteamDB 14361058      | Unity Engine 2021.3  |                                                                             |
 | Act of Aggression                             | SteamDB 4170236              | IRISZOOM             |                                                                             |
