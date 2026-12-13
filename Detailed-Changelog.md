@@ -1,3 +1,342 @@
+## DXVK-ALL 2.6.10-1 (DXVK-Async-LowLatency 2.6.10-1)
+
+Based on DXVK 2.6.2 and commits from DXVK 2.7 and later, DXVK-Async 1.10.3 and DXVK GPLAsync 2.7.1-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/main/patches/dxvk-gplasync-2.7.1-1.patch?ref_type=heads), DXVK Low Latency 2.7.1-[commit cfc119b](https://github.com/netborg-afps/dxvk-low-latency/commit/cfc119b67d07b9691ea7ee24f4f83808a6a05529).
+
+It consists of:
+ - DXVK-ALL-GCC-WinMacLinux-SSE2-O3-LTO 2.6.10-1
+ - DXVK-ALL-GCC-WinMacLinux-SSE4.2-O3-LTO-ZEN3 2.6.10-1
+ - DXVK-ALL-GCC-WinMacLinux-SSE4.2-O3-LTO-SKYLAKE 2.6.10-1
+ - DXVK-ALL-MSVC-Windows-SSE2-O1_Oi_Ob3-LTCG 2.6.10-1
+ - DXVK-ALL-MSVC-Windows-AVX2-O1_Oi_Ob3-LTCG-AMD64 2.6.10-1
+ - DXVK-ALL-MSVC-Windows-SSE4.2-O1_Oi_Ob3-LTCG-INTEL64 2.6.10-1
+ - DXVK Native-ALL-GCC-SSE2-O3-LTO 2.6.10-1
+ - DXVK Native-ALL-GCC-SSE4.2-O3-LTO-ZEN3 2.6.10-1
+ - DXVK Native-ALL-GCC-SSE4.2-O3-LTO-SKYLAKE 2.6.10-1
+ - Source Code
+ - dxvk.conf
+
+**Release Notes:**
+
+Eighth maintenance release of 2.6.x branch.
+
+**IMPORTANT:** Project's [Wiki](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide) has been globally updated. 
+ - Please refer to [Quick Start Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#quick-start-guide) and [Builds Reference Guide](https://github.com/Digger1955/dxvk-all/wiki/Builds-Reference-Guide) to achieve the best results on the end-user system.
+
+**DXVK-GPLALL becomes DXVK-ALL - DXVK-Async-LowLatency**
+
+ - This release replaces Graphics Pipeline Library (GPL) and State Cache features, with the `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase.
+   - *Reasons*:
+     - https://github.com/Sporif/dxvk-async/issues/55 - State Cache never functioned properly with Async and did not allow to use GPU Shader Cache.
+     - GPL was blocking the ability to properly implement Async, and since GPL feature has its own [issues on different devices](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ)#q-why-gpl-is-not-used) - it was removed.
+ - Since GPL is no longer implemented in this project, it was renamed to **DXVK-ALL** - **DXVK-Async-LowLatency**.
+   - It is **HIGHLY RECOMMENDED** to read (https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide) to find out how to properly configure Async (which is now configurable) for each application.
+
+ - **Significant changes**:
+    - `ALL`: Implemented `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase, which replaces upstream DXVK's Graphics Pipeline Library (GPL) and State Cache implementations.
+      - GPL and State Cache features and their related options are removed.
+      - Both Synchronous and Asynchronous pipeline compilation implementations were rewritten, simplified and improved as much as possible. GPL removal allowed to have different, specififcally tuned implementations of Synchronous and Asynchronous pipeline compilation, in order to get the best possible performance.
+      - Number of CPU logical threads, that are used for pipeline compilation cannot be configured now - `dxvk.numCompilerThreads` option is removed. Instead, number of compiler threads is:
+         - 2 for Synchronous Pipeline Compilation - due to the fact, that this process by nature does not get any benefit from higher amount of threads;
+         - `coreCount > 8 ? std::clamp(coreCount - 6, 2u, 8u) : 2u;` for Asynchronous Pipeline Compilation, which means that:
+           - Any system, that has more than 8 CPU logical threads, will have 6 threads unused (in order not to degrade OS/Application runtime performance), and will use from 2 to 8 CPU logical threads (depending on the number of available CPU logical threads);
+           - Any system, that has 8 or less CPU logical threads will use 2 CPU logical threads.
+         - This automatic configuration is focused on providing the best user experience by balancing out application performance vs pipeline compilation performance. Calculated number of compiler threads is the most efficient amount of threads for both Synchronous and Asynchronous pipeline compilation.
+      - `dxvk.asyncCompileThreshold` config option is introduced, which controls the amount of pipelines, which will be compiled asynchronously. This option allows to tune `Async` per-application in order to get the best possible pipeline compilation times for any end-user system. **Default** value is: `dxvk.asyncCompileThreshold = 2`. **Additional Info**: [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide).
+      - `DXVK_ASYNC` environment variable is removed; `dxvk.enableAsync` config option is not affected and is fully functional.
+      - Improves pipeline compilation times, reduces overhead of pipeline compilation, **SIGNIFICANTLY** simplifies code and reduces DLLs size.
+    - `DXVK`: [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006) - [Avoid duplicate resource relocation requests](https://github.com/doitsujin/dxvk/pull/6043) - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097) - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+      - Significantly improves performance under severe VRAM pressure.
+    - `DXVK`: [Throttle CS chunks and command submissions](https://github.com/doitsujin/dxvk/pull/6016)
+      - Improves CPU-bound performance, reduces RAM usage, improves `Alt+Tab` behaviour under stressful conditions.
+    - `ALL`: `MaxNumQueuedCommandBuffers` and `MaxQueuedCsChunks` values were changed to `8` and `64u` respectively.
+      - Improves CPU-bound performance, reduces RAM usage, improves `Alt+Tab` behaviour under stressful conditions.
+    - `ALL`:  Impelemented Relative Frame Time FPS Limiter with EWMA-correction algorithm.
+      - Replaces Deadline FPS Limiter, which has a problem of maintaing stable frame times on GPUs that dynamically change GPU Clock. Also, new implementation allows to further simpify and optimize FPS limiter logic - so it has lower overhead.
+      - **SIGNIFICANTLY** improves frame pacing, image smoothness, precision, robustness, when FPS limiter is used. Works properly under stress conditions, `d3d9/d3d11.maxFrameLatency = 1` and `dxvk.minimizeSwapchainLatency = True`.
+    - `ALL`: Enabled `VK_KHR_maintenance4` on `AMDVLK` driver on Windows and Linux.
+      - It was disabled previously in upstream DXVK due to some reports, that it was negatively affecting performance in some cases. Testing showed no regressions on the test system and small improvements in some cases.
+      - Minor CPU-bound performance improvements.
+
+Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
+
+**List of ported and adapted upstream DXVK commits**:
+
+[57d5a1e](https://github.com/doitsujin/dxvk/commit/57d5a1e48eb1776ed8aa0d91bc256b7b4735aa79) - [dxvk] Remove state cache
+
+[822a7fc](https://github.com/doitsujin/dxvk/commit/822a7fca2830a8e2e72f3e90d2bf6274eff454f9) - [dxvk] Use COM instead of dynamic_cast for D3D11 Views
+
+[434e2ce](https://github.com/doitsujin/dxvk/commit/434e2ce744ad70c00643da3365e718cf64dbba61) - [d3d8] Properly handle X1R5G5B5 in CheckDeviceType - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[b2c2622](https://github.com/doitsujin/dxvk/commit/b2c2622c4f512af18bd5d7b0867ff807e8e5d8d5) - [d3d9] Fix window handle device resets in fullscreen mode - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[496d635](https://github.com/doitsujin/dxvk/commit/496d635a82ac0148ceb2fab5eafd9cb4e4b59820) - [d3d8] Use static casts for DWORD backed enum conversions - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[3c9e4c3](https://github.com/doitsujin/dxvk/commit/3c9e4c3c7846c23765e41f8ff4070f5ea035e75b) - [d3d8] Use switch statements in all format helpers - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947) with D3D9-part of [118094c](https://github.com/doitsujin/dxvk/commit/118094c0b3e8507868f8c1e30c0b59fb16130c35) - [d3d8/9] General and format helpers cleanup
+
+[17a85e6](https://github.com/doitsujin/dxvk/commit/17a85e6b9f5a2addb867d43aa05f4e4f3979fd66) - [d3d9] Fix POSTBLENDSRGBCONVERT cap reporting and RS placement - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[a57923a](https://github.com/doitsujin/dxvk/commit/a57923a956c46f2273e26d21b8636e402430fd9f) - [d3d9] Leave device in a not reset state on validation failure - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[098e41a](https://github.com/doitsujin/dxvk/commit/098e41a323d4e212f1b485ad010dd005027fe5b2) - [d3d9] Ignore SetLOD calls on non-MANAGED textures - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[66f252f](https://github.com/doitsujin/dxvk/commit/66f252f0ce298200bb3975b53704e6d35b2a3025) - [d3d9] Report full constant set when in SWVP mode - [Another batch of D3D8 cleaning (with some D3D9 stuff)](https://github.com/doitsujin/dxvk/pull/5947)
+
+[6753e0c](https://github.com/doitsujin/dxvk/commit/6753e0c4bac285accfb76bffadd96c147bf7c02a) - [d3d9] Slightly clean StretchRect - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[44d1e38](https://github.com/doitsujin/dxvk/commit/44d1e38d8b1e4df70af46c245fa5daacd5f3a97d) - [d3d9] Remove automatic resolving in LockImage - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[d263e09](https://github.com/doitsujin/dxvk/commit/d263e09059025aebc647fb86138a95facbafe050) - [d3d9] Stretch rect merge fast path EmitCs calls - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[2ebe9a6](https://github.com/doitsujin/dxvk/commit/2ebe9a6fb5a1f643a7f6662d6bfe425ac613a55b) - [d3d9] Improve GetMipSize naming - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[9692a69](https://github.com/doitsujin/dxvk/commit/9692a69ef016b3534a4c1bb658d57d2ba4d6ed83) - [d3d9] Move size padding to Getter - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[39e5367](https://github.com/doitsujin/dxvk/commit/39e5367f2f669228f5c32c6857f6cdd07943b06e) - [d3d9] Improve naming of late mapping buffer creation function - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[7bcd023](https://github.com/doitsujin/dxvk/commit/7bcd0231a26caad5f9c38eaa6aeab6eb00575925) - [d3d9] Prevent creation of MANAGED surfaces - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[67fc6eb](https://github.com/doitsujin/dxvk/commit/67fc6eb25e4eb7f5def888135d8562a9b2b248de) - [d3d9] Correct typo - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[40b2ed2](https://github.com/doitsujin/dxvk/commit/40b2ed20ee637c3b20b91042bb43fc762ae85b93) - [d3d9] Validate texture dimensions - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[89e9eca](https://github.com/doitsujin/dxvk/commit/89e9eca935f6b05d7775a56186a2d1b937f66bc9) - [d3d9] Align cubemap face mapping data to 16 bytes - [Another batch of D3D9 cleaning](https://github.com/doitsujin/dxvk/pull/5945)
+
+[649c4bc](https://github.com/doitsujin/dxvk/commit/649c4bc0f0e303fcf9e21fad1c36e30ebce79b02) - [meta] Workaround a crash in EA anti cheat code signing checks.
+
+[a78a467](https://github.com/doitsujin/dxvk/commit/a78a467cadb22bee928904290cf8e7921b121851) - [dxvk] Avoid requiring "" Vulkan extension in VR interop for empty extension string
+
+[0847af3](https://github.com/doitsujin/dxvk/commit/0847af33b77bf4006667530d0929b04a69864bdf) - [dxvk] Lock allocator when creating imported and sparse allocations
+
+[89b5490](https://github.com/doitsujin/dxvk/commit/89b5490ff970b1a3a0aa9a9d81a40144f14d9816) - [d3d9] Mark texture as uploaded in FlushImage - [CopyRects 2.0](https://github.com/doitsujin/dxvk/pull/5969)
+
+[6cd3cbc](https://github.com/doitsujin/dxvk/commit/6cd3cbc99bdc1df82578c89398c9ed47e5ac525b) - [d3d9] Add warning for stalls in UpdateTextureFromBuffer - [CopyRects 2.0](https://github.com/doitsujin/dxvk/pull/5969)
+
+[3a71f3c](https://github.com/doitsujin/dxvk/commit/3a71f3cc74ba2d7976a95184cbaccc7caa8dca85) - [d3d9] Switch texture map data to buffers early - [CopyRects 2.0](https://github.com/doitsujin/dxvk/pull/5969)
+
+[2d0499f](https://github.com/doitsujin/dxvk/commit/2d0499f5602c42463f13f041fb7b587986c2f8ae) - [util] Fix building memory mapped file code for 64bit - [CopyRects 2.0](https://github.com/doitsujin/dxvk/pull/5969)
+
+[227b83b](https://github.com/doitsujin/dxvk/commit/227b83b3af7b7efe85d6d1352ca12c4fbb1df366) - [d3d8] Reimplement CopyRects in the d3d8<->d3d9 bridge directly - [CopyRects 2.0](https://github.com/doitsujin/dxvk/pull/5969)
+
+[2f0a0f6](https://github.com/doitsujin/dxvk/commit/2f0a0f6216b0384590af870fbdb3782f96781f28?w=1) - [d3d8] Clean up CopyRects related helpers
+
+[e2d619f](https://github.com/doitsujin/dxvk/commit/e2d619fb107d705e809cd6ed9f5b217c8556a131) - [dxvk] Rename method to create allocation for sparse page table - [Shader cache race memes](https://github.com/doitsujin/dxvk/pull/5983)
+
+[c8679a5](https://github.com/doitsujin/dxvk/commit/c8679a55c37b67a8e97b09958801f2371786dc25) - [dxvk] Pass null timeout to D3DKMTAcquireKeyedMutex on INFINITE wait
+
+[d744290](https://github.com/doitsujin/dxvk/commit/d744290a405ec542f7b59b91ed11128be797104f) - [dxvk] Fix native build issues
+
+[1de51b9](https://github.com/doitsujin/dxvk/commit/1de51b9d854ab0d037f6f44553ed010b28093ee7) - [dxvk] Pop smallest item from fence queue first instead of largest - [Variety of mini fixes](https://github.com/doitsujin/dxvk/pull/5991)
+
+[7e03c54](https://github.com/doitsujin/dxvk/commit/7e03c5493e39a556e4581b59c40e0af3adde4d9e) - [dxvk] Notify all threads waiting for the CS thread - [Variety of mini fixes](https://github.com/doitsujin/dxvk/pull/5991)
+
+[224969e](https://github.com/doitsujin/dxvk/commit/224969e29300876ba6fba7449b970b9c97484d0e) - D3D11Device::SetExceptionMode fake success.
+
+[2cb4018](https://github.com/doitsujin/dxvk/commit/2cb40186c43d617b5bd349a3756721aa4bd24b6d) - [util] Allow AVX builds with clang
+
+[ef3ef87](https://github.com/doitsujin/dxvk/commit/ef3ef8712ecfd619775662ee8d2778bf7db89af4) - [d3d11] Fix losing D3D11_RASTERIZER_DESC1 ForcedSampleCount
+
+[c640935](https://github.com/doitsujin/dxvk/commit/c640935915b87c59170daff0f106348a18e06819) - [util] Revive ticket lock implementation - [More present timing fixes](https://github.com/doitsujin/dxvk/pull/5997)
+
+[cb253e0](https://github.com/doitsujin/dxvk/commit/cb253e0c2ecb78471624622097b36a36cf39c2d3) - [dxvk] Fix command buffer splitting
+
+[29dd21b](https://github.com/doitsujin/dxvk/commit/29dd21b37a1e97f2341850c1b02c1a2975ed58ae) - [dxvk] Don't use 0.0 memory priority for HVV allocations
+
+[02e2028](https://github.com/doitsujin/dxvk/commit/02e2028c3fe954c8913b1f39bce2f581739f0c41) - [dxgi] Advertize fake nonlocal heap on integrated graphics
+
+[ed73f1f](https://github.com/doitsujin/dxvk/commit/ed73f1f2945fc6bbf10d53d4747179ab66582568) - [util] Remove textureMemory config from Dark Sector
+
+[cbd2206](https://github.com/doitsujin/dxvk/commit/cbd2206d72d3d9dd9941d5d868bb03a858e85f9b) - [native] Find the executable and the Vulkan loader on macOS
+
+[9c51dd8](https://github.com/doitsujin/dxvk/commit/9c51dd8b5d67ee3236b7839e6e8827b1f78075c9) - [dxvk] Change eviction strategy to keep one chunk free - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[884835c](https://github.com/doitsujin/dxvk/commit/884835c556480c588243274cf2d8909da55b5cdb) - [dxvk] Deprioritize HVV when freeing unused memory chunks - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[534f0a1](https://github.com/doitsujin/dxvk/commit/534f0a126f83427b099c14fd9acce8fe347c7d79) - [dxvk] Only free small chunks when actually allocating memory - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[f4c7433](https://github.com/doitsujin/dxvk/commit/f4c7433927b2923034974e54129e8b71e224bac4) - [dxvk] Introduce "promoted" residency status for resources - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[e197a8a](https://github.com/doitsujin/dxvk/commit/e197a8a576de2748e40dcdbfd7a4a81a326115ce) - [dxvk] Traverse relocation list in order - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[bd395bf](https://github.com/doitsujin/dxvk/commit/bd395bf055e69943e74f869581301ed24cf16b53) - [dxvk] Also consider dead chunks for eviction - [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006)
+
+[9c5551c](https://github.com/doitsujin/dxvk/commit/9c5551cbefa8a6782d1b94554e254a2ff483e254) - [d3d9] Fix integer divisions in YUV conversion
+
+[0cfe089](https://github.com/doitsujin/dxvk/commit/0cfe0898289fb11e3d8d0e1c62cd344b825b7d57) - [dxvk] Fix DxvkGraphicsPipelineVertexInputState::eq
+
+[c555cc9](https://github.com/doitsujin/dxvk/commit/c555cc9c87f5a55ede36092870c88c59c8ffc8ca) - [dxvk] Simplify command list ring buffer - [Throttle CS chunks and command submissions](https://github.com/doitsujin/dxvk/pull/6016)
+
+[508ad04](https://github.com/doitsujin/dxvk/commit/508ad04fa3adde978df64a4c9c88a48edf1e227c) - [dxvk] Throttle CS chunk submission - [Throttle CS chunks and command submissions](https://github.com/doitsujin/dxvk/pull/6016)
+
+[cf0a0d9](https://github.com/doitsujin/dxvk/commit/cf0a0d90f8965147741ad17dcd0b263817572ab3) - [dxvk] Don't pass shared handle type for images that aren't shared
+
+[60f8ee0](https://github.com/doitsujin/dxvk/commit/60f8ee09ce33a1ed91ec379a012fe44d194125f5) - [dxvk] Give out no shared handle for a fence that cannot be exported
+
+[7aead30](https://github.com/doitsujin/dxvk/commit/7aead30b39ad89a9d47f9c725a29af4fff41831e) - [wsi] Handle attached but not drawn menus in getWindowSize
+
+[d148404](https://github.com/doitsujin/dxvk/commit/d148404a913eff6fe9a694b4ec08d9fb583a4fb0) - [dxvk] Avoid duplicate resource relocation requests - [Avoid duplicate resource relocation requests](https://github.com/doitsujin/dxvk/pull/6043)
+
+[d490533](https://github.com/doitsujin/dxvk/commit/d4905331f323374ecf550f130e5c9d5a352635e2) - [dxvk] Properly lock resource LUT in evictResources - [Avoid duplicate resource relocation requests](https://github.com/doitsujin/dxvk/pull/6043)
+
+[3e65fd3](https://github.com/doitsujin/dxvk/commit/3e65fd34fd7890a510ee2639a41a4eb14c4b4113) - [dxvk] Fix broken loop over layers during resource relocation - [Avoid duplicate resource relocation requests](https://github.com/doitsujin/dxvk/pull/6043)
+
+[71bf4ba](https://github.com/doitsujin/dxvk/commit/71bf4bad427dd6a6a338d6768812110c61bb4503) - [dxvk] Update allocation resource index on assignment
+
+[0115a52](https://github.com/doitsujin/dxvk/commit/0115a52e04f38f7157f7d1471955626360f340ca) - [d3d9] Tweak reported D3D9/9Ex caps - [[d3d9] Tweak reported D3D9/9Ex caps](https://github.com/doitsujin/dxvk/pull/6003)
+
+[d7541a6](https://github.com/doitsujin/dxvk/commit/d7541a63e682a463185963f7d039256266bcb197) - [d3d9] Validate volume textures against MaxVolumeExtent - [[d3d9] Tweak reported D3D9/9Ex caps](https://github.com/doitsujin/dxvk/pull/6003)
+
+[c6f453f](https://github.com/doitsujin/dxvk/commit/c6f453f710a6be3246e893068b44ec5136929d8e) - [dxgi] Add DXVK_HOTPATCHABLE to swapchain dispatcher (Round #2)
+
+[ad73cfe](https://github.com/doitsujin/dxvk/commit/ad73cfe0480be1b95fd2992e5f418ca2d0483cdb) - [dxgi] Rework Intel XeSS workaround
+
+[d9af364](https://github.com/doitsujin/dxvk/commit/d9af36496fef7a5b24f0b916bfd578b9f875d9b1) - [util] Add Package Installer and catch all to Sims 2 pile
+
+[ef894ad](https://github.com/doitsujin/dxvk/commit/ef894ad2f58e787da841fec81a65678c41e51dcb) - [wsi] Add external configuration for xlib. xcb, wayland - [[wsi] Add external configuration for xlib. xcb, wayland](https://github.com/doitsujin/dxvk/pull/5927)
+
+[aabbf00](https://github.com/doitsujin/dxvk/commit/aabbf004b397edb18867fd5f4a1d641cbc73e9a2) - [wsi] Split external into xcb/wayland, remove xlib - [[wsi] Add external configuration for xlib. xcb, wayland](https://github.com/doitsujin/dxvk/pull/5927)
+
+[ae66aac](https://github.com/doitsujin/dxvk/commit/ae66aacb12a8b70638ff77bec8d9358e77f243ec) - [d3d11] Release the device DC used to create GDI surfaces
+
+[e9524e7](https://github.com/doitsujin/dxvk/commit/e9524e7b45d519be8e481c0345208a31f3a08d60) - [dxvk] Use VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT for HUD buffers
+
+[9fff8ae](https://github.com/doitsujin/dxvk/commit/9fff8aee35c0030bd16e677d29621395281e4e2d) - [dxvk] Use minimnal render area in render passes without rasterization
+
+[2fd91e3](https://github.com/doitsujin/dxvk/commit/2fd91e368db893c9fdb62f797129ccf76ed0469c) - [d3d8] Drop selective draw call batching
+
+[6c737a0](https://github.com/doitsujin/dxvk/commit/6c737a0ca437984eeb69e0a2c6dae8106c4a926e) - [d3d9] Only warn once about invalid gamma ramps
+
+[c5a1e63](https://github.com/doitsujin/dxvk/commit/c5a1e6355114b03cea7782f9eb14abd129e218e3) - [d3d9] Tighten up StretchRect conditions
+
+[736e80b](https://github.com/doitsujin/dxvk/commit/736e80bedeb48a74c882fef0f96745eacd694b4e) - [dxvk] Defer queue thread initialization
+
+[edd9e3f](https://github.com/doitsujin/dxvk/commit/edd9e3f418f893eb618fd3a583fe7ff31c3bc425) - [d3d9] Compare texture formats before releasing the old texture (#6094)
+
+[04891d8](https://github.com/doitsujin/dxvk/commit/04891d8a9206b57c35c5549860289453289ff135) - [d3d8] Allow surfaces with different sizes in CopyRects
+
+[069a0ce](https://github.com/doitsujin/dxvk/commit/069a0ce158b54319d29efdf89d847346624755d4) - [d3d11] Also allow newer interfaces in CreateDeviceContextState
+
+[71d98f3](https://github.com/doitsujin/dxvk/commit/71d98f3199069b9f553e7c4e7c25a359b07e65a7) - [dxvk] Factor out allocation list - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097)
+
+[bf7cb2e](https://github.com/doitsujin/dxvk/commit/bf7cb2e621da76e628a873d3d4419c383a833373) - [dxvk] Introduce list of dedicated allocations - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097)
+
+[06ecdaa](https://github.com/doitsujin/dxvk/commit/06ecdaa28da8ba07f7853d397040f7cc00207caa) - [dxvk] Also try evicting dedicated allocations - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097)
+
+[036edb1](https://github.com/doitsujin/dxvk/commit/036edb125c8102a18c60583b0746b9d3a17b7c84) - [util] Replace small_vector implementation with that of dxbc_spirv - [Implement dxbc-spirv shader compilation](https://github.com/doitsujin/dxvk/pull/5184)
+
+[ac01fce](https://github.com/doitsujin/dxvk/commit/ac01fcec0d7d0ecd526694bcf6bbe1dd51f4e7b6) - vkd3d: Avoid evicting huge resources.
+
+[6497e09](https://github.com/doitsujin/dxvk/commit/6497e09c9cd44e39bf3d9741ccb6b17163e1395b) - [d3d9] Mirror to imported pointer at sync points - [D3D9: Sync data to imported pointer](https://github.com/doitsujin/dxvk/pull/5972)
+
+[f3e3c26](https://github.com/doitsujin/dxvk/commit/f3e3c260760428bd398d08586a336de3f40afc72) - [d3d9] Sync imported pointer when writing offscreen surface - [D3D9: Sync data to imported pointer](https://github.com/doitsujin/dxvk/pull/5972)
+
+[b29e492](https://github.com/doitsujin/dxvk/commit/b29e49201543c872a4d9c53ec5b862c4df7ae0ae) - [dxvk] Clean up extension detection for architecture-specific hacks
+
+[4e89ac3](https://github.com/doitsujin/dxvk/commit/4e89ac3885be2362e8a4b5721487e63050b15d38) - [hud] Properly display fallback allocation in grey even on cached memory type
+
+[011cf71](https://github.com/doitsujin/dxvk/commit/011cf712f039b92e27dc91a5db354d2d4d38029f) - [dxvk] Reuse driver memory budget for 10ms in getMemoryHeapInfo - **Note**: Changed from 10 ms to 500 ms - same as timer precision.
+
+[3c7f396](https://github.com/doitsujin/dxvk/commit/3c7f396e22cab5a010ae1baf8c851081833c03fa) - [dxvk] Also enforce budget for non-shared dedicated allocations - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+
+[9c0e276](https://github.com/doitsujin/dxvk/commit/9c0e276a3bf53c6d95fde3f759fa75c16a390466) - [dxvk] Add flag to explicitly mark fallback allocations - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+
+[0c666c9](https://github.com/doitsujin/dxvk/commit/0c666c9d083ed4933aacad08eb5c4930ad8d70e8) - [dxvk] Add allocation mode to enforce dedicated allocations - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+
+[a05ef14](https://github.com/doitsujin/dxvk/commit/a05ef14d88c9153350e6c9be3c7e071565b1d7a5) - [dxvk] Introduce suboptimal residency states - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+
+[4d3dc57](https://github.com/doitsujin/dxvk/commit/4d3dc578a658d2601fc0b464faba5c1932ca21bf) - [dxvk] Use new residency and allocation states - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
+
+[167f9de](https://github.com/doitsujin/dxvk/commit/167f9de161a4f1b71a5e53f6202ac3d241952ae1) - [dxvk] Fix DxvkEq return type derp
+
+[c125318](https://github.com/doitsujin/dxvk/commit/c125318187e75279870cbffea1541974bddf9924) - [d3d9] Pessimize several swapchain validations
+
+**List of reverted upstream DXVK commits**:
+
+[af05265](https://github.com/Digger1955/dxvk-gplall/commit/af05265cb62e663e97f81e1ece1fed3f87ae3d53) - [dxvk] Set thread priority for background workers - Reverted
+
+[3a84838](https://github.com/Digger1955/dxvk-gplall/commit/3a84838ac40bd24da64f76ad76ed65f4ec8aadcd) - [hud] Display approximate progress when compiling shaders - Reverted
+
+[c978e62](https://github.com/Digger1955/dxvk-gplall/commit/c978e62ec8616031a028f2ffa2b5bf3a6b3662cc) - [dxvk] Implement better priority system for background shader compiles - Reverted
+
+[1752910](https://github.com/Digger1955/dxvk-gplall/commit/17529101d55bcfecd951611f2c24bd182b607a9d) - [dxvk] Allow creating pipeline libraries with more than one shader - Reverted
+
+[f9ff96d](https://github.com/Digger1955/dxvk-gplall/commit/f9ff96d727fc36b684d073db587fe0de11fbe891) - [dxvk] Implement checks for pre-raster pipeline library compatibility - Reverted
+
+[4869b0d](https://github.com/Digger1955/dxvk-gplall/commit/4869b0defacc7806cc76d490252b941263294c03) - [dxvk] Fix race condition requestCompileShader - Reverted
+
+[673797c](https://github.com/Digger1955/dxvk-gplall/commit/673797c36af91037ea2f16750c8d55dcdf8b6686) - [dxvk] Fix hang on exit with high priority queue - Reverted
+
+[c3a5312](https://github.com/Digger1955/dxvk-gplall/commit/c3a53127d746a597d2cfab68d833d134976d6fbd) - [dxvk] Add high-priority queue for shader compiles - Reverted
+
+[ab1d629](https://github.com/Digger1955/dxvk-gplall/commit/ab1d629961c7902d1171f6c6fc08ad275b47058d) - [dxvk] Implement lifetime tracking for graphics pipelines - Reverted
+
+[6537379](https://github.com/Digger1955/dxvk-gplall/commit/65373792d2918fc7ce81d30d4da0b77cc6ceb527) - [dxvk] Forward link flags when using shader identifiers - Reverted
+
+[f09f11a](https://github.com/Digger1955/dxvk-gplall/commit/f09f11aad04f2bad15d3305ccf3581fa536e6b80) - [dxvk] Track pipeline library compile for each shader - Reverted
+
+[764de6f](https://github.com/doitsujin/dxvk/commit/764de6ff82d187362d9b4964111662f76d4eadb5) - [dxvk] Add use counter to pipeline libraries - Reverted
+
+[4bc2d71](https://github.com/doitsujin/dxvk/commit/4bc2d713fbbba2950af81105e7e07602f0bf67a4) - [dxvk] Destroy shader pipeline libraries after initial compile on 32-bit - Reverted
+
+[915b03b](https://github.com/doitsujin/dxvk/commit/915b03ba7b0ec1a99c24a2493dfbcf1ff6b5f1d7) - [dxvk] Add option to control pipeline lifetime tracking - Reverted
+
+[a1c3df7](https://github.com/Digger1955/dxvk-gplall/commit/a1c3df7750854c633d540a5f508dcfedffcf76f4) - [dxvk] Always pre-compile compute shaders - Reverted
+
+[2832083](https://github.com/doitsujin/dxvk/commit/2832083fe569b5ba380099cb27b32dcd1af74fcd) - [dxvk] Properly log pipeline state on error - Reverted
+
+[52cc0a3](https://github.com/doitsujin/dxvk/commit/52cc0a366e6d00b4937c8e1690c52218a0b9cc3b) - [dxvk] Query shader module identifiers from shader pipeline libraries - Reverted
+
+[645886d](https://github.com/doitsujin/dxvk/commit/645886db8d977e73dbe12e62caa90814d99e9c04) - [hud] Display pipeline library count in HUD - Reverted
+
+[3552983](https://github.com/doitsujin/dxvk/commit/35529830842ec4657460ce03deb6512ec0b70e07) - [dxvk] Add stat counter for pipeline libraries - Reverted
+
+[4535fdc](https://github.com/doitsujin/dxvk/commit/4535fdc336aacd42d837fba1ef8640eb4c9b7b3c) - [dxvk] Pass pipeline manager to pipeline library constructor - Reverted
+
+[498444f](https://github.com/doitsujin/dxvk/commit/498444f1a8926f44f0bd8a94272f815f720524dc) - [dxvk] Reuse linked base pipelines if possible - Reverted
+
+[5e15695](https://github.com/doitsujin/dxvk/commit/5e1569593aee57afac34a1090ad2dda0bb19ee1f) - [dxvk] Create full pipeline layout with INDEPENDENT_SETS_BIT - Partially Reverted
+
+[6256ab2](https://github.com/doitsujin/dxvk/commit/6256ab2a191c447ac95cafae0f54fc3986bad643) - [dxvk] Use pipeline libraries to link base pipelines if possible - Partially Reverted
+
+[00eaec1](https://github.com/Digger1955/dxvk-gplall/commit/00eaec1619ca734ad76a802339d89df187f8a487) - [dxvk] Use normalized state to look up optimized graphics pipelines - Reverted
+
+[7f9a04f](https://github.com/doitsujin/dxvk/commit/7f9a04fd59627c0ce6c6b3c9887c22def834c10c) - [dxvk] Don't keep pipeline locked when building optimized variant - Reverted
+
+[cc1575e](https://github.com/doitsujin/dxvk/commit/cc1575e8b7dab0f25a8b89b86704b490dd06e6e5) - [dxvk] Compile optimized graphics pipelines on worker threads if necessary - Reverted
+
+[b50ed2c](https://github.com/doitsujin/dxvk/commit/b50ed2ceca7232089130125caf719b53f8df50c7) - [dxvk] Deal with multiple pipeline handles for graphics pipeline instances - Reverted
+
+[4cab5fb](https://github.com/Digger1955/dxvk-gplall/commit/4cab5fb578ff55f1b70f415ae7b69c40c1a01570) - [dxvk] Introduce DxvkGraphicsPipelineHandle - Reverted
+
+[9045443](https://github.com/doitsujin/dxvk/commit/90454438b2fb2392ba0686e64f79bb70b858bb17) - [dxvk] Introduce distinction between base and optimized pipelines - Reverted
+
+[a683ecd](https://github.com/doitsujin/dxvk/commit/a683ecd525a119a88b8e5971245e0e606f255a8a) - [dxvk] Create pipeline library for null shader - Reverted
+
+[a0d1ef7](https://github.com/doitsujin/dxvk/commit/a0d1ef7f619a330ea2807fb0eb6c5e55c438b470) - [dxvk] Handle null shader in DxvkShaderPipelineLibrary - Reverted
+
+[a72bf02](https://github.com/doitsujin/dxvk/commit/a72bf023741de5d8c57253a848ec12aa3c4c2508) - [dxvk] Pass VS and FS libraries to graphics pipelines - Reverted
+
+[cb56e16](https://github.com/doitsujin/dxvk/commit/cb56e16a4b6743e43e1c2ed783e4a58830b5caf6) - [dxvk] Use precompiled compute pipelines whenever possible - Reverted
+
+[5019ce4](https://github.com/doitsujin/dxvk/commit/5019ce4b9c92390541f738d348a8fbb4fb4f65cf) - [dxvk] Compile pipeline libraries in registerShader if supported - Reverted
+
+[a6b0783](https://github.com/doitsujin/dxvk/commit/a6b0783a5108aca10b54908d6a76e9d0649d9d61) - [dxvk] Add config option for graphics pipeline library enablement - Reverted
+
+[f2f1f86](https://github.com/doitsujin/dxvk/commit/f2f1f86500b1dd85ec8ef46806f8bfea1d845be9) - [dxvk] Use new worker thread system in state cache - Reverted
+
+[02e6a21](https://github.com/doitsujin/dxvk/commit/02e6a212bbb85825afe1ce9c2c3e9c5a4554954b) - [dxvk] Introduce new pipeline manager worker thread system - Reverted
+
+[a22d70e](https://github.com/Digger1955/dxvk-gplall/commit/a22d70e184b2ef930fee55f9b7e2be1d161d6ade) - [dxvk] Remove unused compileComputePipeline function - Reverted
+
+[dbcd033](https://github.com/doitsujin/dxvk/commit/dbcd0333d9a6c2f4a2a8b6eb7118d814a5d73c38) - [dxvk] Implement shader-based pipeline libraries - Reverted
+
+[3b10efb](https://github.com/doitsujin/dxvk/commit/3b10efbc3034da8dbd8ef2f476093c8a6b004682) - [dxvk] Implement fragment output pipeline libraries - Partially Reverted
+
+[578c136](https://github.com/doitsujin/dxvk/commit/578c136239b86e3f3cb6bdc40188346898df266f) - [dxvk] Implement vertex input pipeline libraries - Reverted
+
+[6c756c2](https://github.com/doitsujin/dxvk/commit/6c756c2dbee0f46ff1d7f13a5c994ce5e2ba9a31) - [dxvk] Add check whether graphics pipeline libraries can be used - Reverted
+
+[d6afe36](https://github.com/doitsujin/dxvk/commit/d6afe365921e53f67cd6eafedaabde9f02109f72) - [dxvk] Enable VK_EXT_graphics_pipeline_library if supported - Reverted
+
 ## DXVK-GPLALL 2.6.9-1 (DXVK-GPLAsync-LowLatency 2.6.9-1)
 
 Based on DXVK 2.6.2 and commits from DXVK 2.7 and later, DXVK GPLAsync 2.6.2 and DXVK GPLAsync 2.7.1-[patch](https://gitlab.com/Ph42oN/dxvk-gplasync/-/blob/main/patches/dxvk-gplasync-2.7.1-1.patch?ref_type=heads), DXVK Low Latency 2.7.1-[commit cfc119b](https://github.com/netborg-afps/dxvk-low-latency/commit/cfc119b67d07b9691ea7ee24f4f83808a6a05529).
