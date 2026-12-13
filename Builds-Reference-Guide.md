@@ -1,6 +1,6 @@
 # Builds Reference Guide
 
-The purpose of this guide is to explain difference between various builds of `DXVK-GPLALL` and to provide recommendations on which build type to use depending on use case, OS and CPU.
+The purpose of this guide is to explain difference between various builds and to provide recommendations on which build type to use depending on use case, OS and CPU.
 
 Builds that are provided are the most efficient (highest perormance with lowest power draw) for every target Compiler+OS+CPU.
 
@@ -10,11 +10,11 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
 [MSVC Redistributable Runtimes](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) - to update MSVC to the latest version.
 
-## `DXVK-GPLALL`
+## `DXVK-GPLALL`/`DXVK-ALL`
 
   - Compiler: `MSVC`
 
-    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-gplall/wiki/Builds-Reference-Guide#important-note-about-msvc-builds)
+    - Operating System: `Windows` - [**IMPORTANT NOTE**](https://github.com/Digger1955/dxvk-all/wiki/Builds-Reference-Guide#important-note-about-msvc-builds)
 
       - Recommended build, if you have: 
 
@@ -38,9 +38,9 @@ Builds that are provided are the most efficient (highest perormance with lowest 
 
 ### **IMPORTANT NOTE ABOUT `MSVC` BUILDS:**
 
-It is possible to use `MSVC` builds of `DXVK` on `Linux` systems with `Wine` and they might be more performant than `GCC` builds - [Proof](https://flightlessmango.com/games/25831/logs/681). But in order to use `MSVC` builds of `DXVK-GPLALL` on `Linux` systems the user must have latest [MSVCRT](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) in their `Wine` prefix.
+It is possible to use `MSVC` builds of `DXVK` on `Linux` systems with `Wine` and they might be more performant than `GCC` builds - [Proof](https://flightlessmango.com/games/25831/logs/681). But in order to use `MSVC` builds on `Linux` systems the user must have latest [MSVCRT](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) in their `Wine` prefix.
 
-## `DXVK Native-GPLALL`
+## `DXVK Native-GPLALL`/`DXVK Native-ALL`
 
 Use case - Development of native or port application.
 
