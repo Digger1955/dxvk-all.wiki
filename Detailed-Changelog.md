@@ -221,8 +221,6 @@ Next maintenance releases will have less changes, due to more significant incomp
 
 [06ecdaa](https://github.com/doitsujin/dxvk/commit/06ecdaa28da8ba07f7853d397040f7cc00207caa) - [dxvk] Also try evicting dedicated allocations - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097)
 
-[036edb1](https://github.com/doitsujin/dxvk/commit/036edb125c8102a18c60583b0746b9d3a17b7c84) - [util] Replace small_vector implementation with that of dxbc_spirv - [Implement dxbc-spirv shader compilation](https://github.com/doitsujin/dxvk/pull/5184)
-
 [ac01fce](https://github.com/doitsujin/dxvk/commit/ac01fcec0d7d0ecd526694bcf6bbe1dd51f4e7b6) - vkd3d: Avoid evicting huge resources.
 
 [6497e09](https://github.com/doitsujin/dxvk/commit/6497e09c9cd44e39bf3d9741ccb6b17163e1395b) - [d3d9] Mirror to imported pointer at sync points - [D3D9: Sync data to imported pointer](https://github.com/doitsujin/dxvk/pull/5972)
