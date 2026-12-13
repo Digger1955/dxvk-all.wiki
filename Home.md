@@ -1,26 +1,26 @@
-## Welcome to the DXVK-GPLAsync-LowLatency (DXVK-GPLALL) wiki!
+## Welcome to the DXVK-ALL (DXVK-Async-LowLatency) wiki!
 
 Vulkan 1.3-based implementation of D3D8, D3D9, D3D10, D3D11 with "Async" and "Low Latency" features for real-world usage.
 
 ### Useful Links:
 
-[Releases](https://github.com/Digger1955/dxvk-gplasync-lowlatency/releases)
+[Releases](https://github.com/Digger1955/dxvk-all/releases)
 
 [Upstream DXVK Wiki](https://github.com/doitsujin/dxvk/wiki)
 
-[Builds Reference Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Builds-Reference-Guide)
+[Builds Reference Guide](https://github.com/Digger1955/dxvk-all/wiki/Builds-Reference-Guide)
 
-[Detailed Changelog](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Detailed-Changelog)
+[Detailed Changelog](https://github.com/Digger1955/dxvk-all/wiki/Detailed-Changelog)
 
-[Benchmarks](https://github.com/Digger1955/dxvk-gplall/wiki/Benchmarks)
+[Benchmarks](https://github.com/Digger1955/dxvk-all/wiki/Benchmarks)
 
-[Contributing Guidelines](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Contributing-Guidelines)
+[Contributing Guidelines](https://github.com/Digger1955/dxvk-all/wiki/Contributing-Guidelines)
 
-[dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide)
+[dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide)
 
-[Frequently Asked Questions (FAQ)](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/Frequently-Asked-Questions-(FAQ))
+[Frequently Asked Questions (FAQ)](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ))
 
-[List of Tested Applications (Updateable)](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/List-of-Tested-Applications-(Updateable))
+[List of Tested Applications (Updateable)](https://github.com/Digger1955/dxvk-all/wiki/List-of-Tested-Applications-(Updateable))
 
 [CPU Database](https://www.techpowerup.com/cpu-specs/)
 
