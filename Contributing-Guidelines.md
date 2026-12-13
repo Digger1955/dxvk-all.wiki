@@ -1,27 +1,27 @@
 # Contributing Guidelines
 
-The purpose of these guidelines is to explain how to properly contribute to the development process of `DXVK-GPLALL` project.
+The purpose of these guidelines is to explain how to properly contribute to the development process of `DXVK-ALL` project.
 
 ## Bug Report
 
-If you wish to report an issue that occurs with `DXVK-GPLALL`, but does not occur with `upstream DXVK`/`DXVK GPLAsync`/`DXVK Low Latency`, you need to provide:
+If you wish to report an issue that occurs with `DXVK-ALL`, but does not occur with `upstream DXVK`/`DXVK GPLAsync`/`DXVK Low Latency`, you need to provide:
 
 1. Application Info in which issue occurs: Name, Graphics API, Version, Settings related to the issue.
-2. `DXVK-GPLALL` version and build type.
+2. `DXVK-ALL` version and build type.
 3. OS, GPU, GPU Driver version, Wine/Proton version (if used).
 4. Detailed Info about issue and how to repeatedly reproduce it on your configuration.
-5. `DXVK-GPLALL` log files.
+5. `DXVK-ALL` log files.
 
 Use [upstream DXVK bug report template](https://github.com/doitsujin/dxvk/blob/master/.github/ISSUE_TEMPLATE/bug_report.md) as a template if possible.
 
 ## Changes to the source code
 
-If you wish to add or change source code in `DXVK-GPLALL` project you need to:
+If you wish to add or change source code in `DXVK-ALL` project you need to:
 
-1. Create a fork of `DXVK-GPLALL` repository.
-2. Select `test` branch as a target for your changes. Example: `GPLALL-2.7-test` branch.
-3. Create a pull request with your proposal that targets corresponding `test` branch in original `DXVK-GPLALL` repository. 
-    - If you target `master` branches or `AVX2-AMD64` or `SSE4.2-INTEL64` branches, you will be asked to close your pull request and create a new one that targets corresponding `test` branch. Example: `GPLALL-2.7-test` branch, `GPLALL-2.7-AVX2-AMD64-test` branch, `GPLALL-2.7-SSE4.2-INTEL64-test` branch.
+1. Create a fork of `DXVK-ALL` repository.
+2. Select `test` branch as a target for your changes. Example: `ALL-2.6.10-test` branch.
+3. Create a pull request with your proposal that targets corresponding `test` branch in original `DXVK-ALL` repository. 
+    - If you target `master` branches or `AVX2-AMD64` or `SSE4.2-INTEL64` branches, you will be asked to close your pull request and create a new one that targets corresponding `test` branch. Example: `ALL-2.6.10-test` branch, `ALL-2.6.10-AVX2-AMD64-test` branch, `ALL-2.6.10-SSE4.2-INTEL64-test` branch.
 4. If your pull request have been approved and merged, you will have to create a pull requests for `AVX2-AMD64-test` and `SSE4.2-INTEL64-test` branches to save proper PRs/commits history.
 
 ### Common practices
