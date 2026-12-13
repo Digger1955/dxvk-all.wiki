@@ -1,14 +1,14 @@
 # Frequently Asked Questions (FAQ)
 
-## Q: I am a Wine/Proton fork developer, how can I properly integrate and provide DXVK-GPLALL as a part of Wine/Proton fork distribution?
+## Q: I am a Wine/Proton fork developer, how can I properly integrate and provide DXVK-ALL as a part of Wine/Proton fork distribution?
 
 ### A: Solution:
 
-1. You should not change DXVK-GPLALL default settings. Its default settings are aimed at the widest possible compatibility.
+1. You should not change DXVK-ALL default settings. Its default settings are aimed at the widest possible compatibility.
 
-2. For users that want to change DXVK-GPLALL settings, you should recommend to use [`DXVK_CONFIG` environment variable or usage of `dxvk.conf` configuration file](https://github.com/Digger1955/dxvk-gplasync-lowlatency?tab=readme-ov-file#dxvkconf-config-file-location). They both are using the same syntax and provide access to the same settings. DXVK-GPLALL fully implements upstream DXVK, DXVK-GPLAsync and DXVK Low Latency and their respective settings, which can be configured using `DXVK_CONFIG` environment variable or `dxvk.conf` configuration file.
+2. For users that want to change DXVK-ALL settings, you should recommend to use [`DXVK_CONFIG` environment variable or usage of `dxvk.conf` configuration file](https://github.com/Digger1955/dxvk-all?tab=readme-ov-file#dxvkconf-config-file-location). They both are using the same syntax and provide access to the same settings.
 
-3. You should always provide link to the [dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-gplasync-lowlatency/wiki/dxvk.conf-Options-Guide), so the user can fine-tune DXVK-GPLALL for specific needs.
+3. You should always provide link to the [dxvk.conf Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide), so the user can fine-tune DXVK-ALL for specific needs.
 
 ## Q: How to run applications with DXVK on Windows 10/11 with NVIDIA GPUs?
 
@@ -35,7 +35,7 @@ This question was asked by upstream DXVK users to upstream DXVK developers - [Li
 
 Short answer is - there is no way to make AA solution that will always work proprely from quality, performance and compatibility standpoint and such solution is out of scope for DXVK.
 
-DXVK-GPLALL is a fork of DXVK, so it is bound by what DXVK developers do in many aspects, in order to not break compatibility and provide GPLALL features.
+DXVK-ALL is a fork of DXVK, so it is bound by what DXVK developers do in many aspects, in order to not break compatibility and provide its features.
 
 But there is a solution you can try in order to force MSAA in some games - combine [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) with DXVK. Example for D3D9 x32 application:
 
@@ -111,7 +111,7 @@ Here are the files you should see in the game folder when using DX9 games:
  - `dxwrapper.ini` - *(from dxwrapper)*
  - `d3d9_dxvk.dll` - *(from DXVK)*
 
-## Q: Why is GPL disabled by default?
+## Q: Why GPL is not used?
 
 ### A: *Reasons:*
 
@@ -123,7 +123,13 @@ Here are the files you should see in the game folder when using DX9 games:
 
 4. Use of GPL requires proper implementation of `VK_EXT_graphics_pipeline_library` extension which is not available on all devices/drivers. - "*GPL broke on all RDNA GPUs sometimes during 2025, can't remember which drivers, could've been between May to August.*" - [Message Link at Guru3D forums](https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/post-6399825). Additional Info: https://forums.guru3d.com/threads/dx9-dxvks-shader-compilation-seems-broken-in-rdna-4-gpus.459451/
 
-**Note**: GPL is disabled by default since 2.6.1-4. GPL still can be enabled by setting `dxvk.enableGraphicsPipelineLibrary = Auto` in `dxvk.conf`.
+**Note**: GPL is disabled by default since 2.6.1-4. GPL is removed since 2.6.10-1.
+
+## Q: Why State Cache is not used?
+
+### A: *Reasons:*
+
+ - https://github.com/Sporif/dxvk-async/issues/55 - It never functioned properly with Async and did not allow to use GPU Shader Cache.
 
 ## Q: Why is there no `AVX512` (`x86-64-v4`) build?
 
@@ -148,7 +154,7 @@ and etc... Log size is 22 MB.
 
 2. `AVX512` instruction set works best only on CPUs with 512 bit datapath. The only such consumer CPUs are AMD Zen 5. And even on them any use of `AVX512` instructions leads to [severe downclocking](https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/#power_transitions), which will lead to lower in-game performance, especially in stock.
 
-3. DXVK-GPLALL developers do not have CPUs with `AVX512` support, so they cannot test such builds. Untested builds will not be provided.
+3. DXVK-ALL developers do not have CPUs with `AVX512` support, so they cannot test such builds. Untested builds will not be provided.
 
 4. GCC-MinGW toolchain has a known bug, which leads to crashes in applications, when DXVK is compiled with `AVX2` with more than 128 bit datapath and optimizations. It is [acknowledged](https://github.com/doitsujin/dxvk/pull/5038) by upstream DXVK developers.
 
@@ -170,7 +176,7 @@ If this bug will be fixed, GCC `AVX2` `-march=x86-64-v3` build will be added.
 
 ### A: *Reasons:*
 
-In order to provide DXVK-GPLALL builds GitHub Actions infrastructure of upstream DXVK is used. Upstream DXVK only provides GCC and MSVC builds and DXVK-GPLALL limited by upstream DXVK. If upstream DXVK starts to provide LLVM/Clang builds, they will be provided too.
+In order to provide DXVK-ALL builds GitHub Actions infrastructure of upstream DXVK is used. Upstream DXVK only provides GCC and MSVC builds and DXVK-ALL limited by upstream DXVK. If upstream DXVK starts to provide LLVM/Clang builds, they will be provided too.
 
 ## Q: Why is there no `/arch:SSE4.2` `/favor:AMD64` MSVC build?
 
@@ -190,4 +196,4 @@ https://skatterbencher.com/intel-avx-ratio-offset/ - Intel `AVX` Ratio Offset - 
 
 https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/#throttling - Zen5 Article, Intel's Approach section - information about why workaround is needed and is still used in some form.
 
-In short, there are Intel CPUs that fully affected by `AVX` downclocking (up to Rocket Lake) and that are partially affected by `AVX` downclocking (Alder Lake and newer). And any Intel CPU still will throttle enough to lower its clock rate, which will lead in lower performance for user that is using DXVK-GPLALL `/arch:AVX2 /favor:INTEL64` build on Intel CPU, espescially, if the application for which DXVK-GPLALL is used, does not use `AVX` at all (D3D8, D3D9, D3D10 games do not use `AVX` at all, and the number of D3D11 games which use `AVX` is rather small).
+In short, there are Intel CPUs that fully affected by `AVX` downclocking (up to Rocket Lake) and that are partially affected by `AVX` downclocking (Alder Lake and newer). And any Intel CPU still will throttle enough to lower its clock rate, which will lead in lower performance for user that is using DXVK-ALL `/arch:AVX2 /favor:INTEL64` build on Intel CPU, espescially, if the application for which DXVK-ALL is used, does not use `AVX` at all (D3D8, D3D9, D3D10 games do not use `AVX` at all, and the number of D3D11 games which use `AVX` is rather small).
