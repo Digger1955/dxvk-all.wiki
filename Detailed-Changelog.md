@@ -29,7 +29,7 @@ Eighth maintenance release of 2.6.x branch.
      - https://github.com/Sporif/dxvk-async/issues/55 - State Cache never functioned properly with Async and did not allow to use GPU Shader Cache.
      - GPL was blocking the ability to properly implement Async, and since GPL feature has its own [issues on different devices](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ)#q-why-gpl-is-not-used) - it was removed.
  - Since GPL is no longer implemented in this project, it was renamed to **DXVK-ALL** - **DXVK-Async-LowLatency**.
-   - It is **HIGHLY RECOMMENDED** to read (https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide) to find out how to properly configure Async (which is now configurable) for each application.
+   - It is **HIGHLY RECOMMENDED** to read [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#dxvkasynccompilethreshold) to find out how to properly configure Async (which is now configurable) for each application.
 
  - **Significant changes**:
     - `ALL`: Implemented `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase, which replaces upstream DXVK's Graphics Pipeline Library (GPL) and State Cache implementations.
@@ -41,7 +41,7 @@ Eighth maintenance release of 2.6.x branch.
            - Any system, that has more than 8 CPU logical threads, will have 6 threads unused (in order not to degrade OS/Application runtime performance), and will use from 2 to 8 CPU logical threads (depending on the number of available CPU logical threads);
            - Any system, that has 8 or less CPU logical threads will use 2 CPU logical threads.
          - This automatic configuration is focused on providing the best user experience by balancing out application performance vs pipeline compilation performance. Calculated number of compiler threads is the most efficient amount of threads for both Synchronous and Asynchronous pipeline compilation.
-      - `dxvk.asyncCompileThreshold` config option is introduced, which controls the amount of pipelines, which will be compiled asynchronously. This option allows to tune `Async` per-application in order to get the best possible pipeline compilation times for any end-user system. **Default** value is: `dxvk.asyncCompileThreshold = 2`. **Additional Info**: [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide).
+      - `dxvk.asyncCompileThreshold` config option is introduced, which controls the amount of pipelines, which will be compiled asynchronously. This option allows to tune `Async` per-application in order to get the best possible pipeline compilation times for any end-user system. **Default** value is: `dxvk.asyncCompileThreshold = 2`. **Additional Info**: [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#dxvkasynccompilethreshold).
       - `DXVK_ASYNC` environment variable is removed; `dxvk.enableAsync` config option is not affected and is fully functional.
       - Improves pipeline compilation times, reduces overhead of pipeline compilation, **SIGNIFICANTLY** simplifies code and reduces DLLs size.
     - `DXVK`: [Eviction rework](https://github.com/doitsujin/dxvk/pull/6006) - [Avoid duplicate resource relocation requests](https://github.com/doitsujin/dxvk/pull/6043) - [Also evict dedicated allocations](https://github.com/doitsujin/dxvk/pull/6097) - [More memory management memes](https://github.com/doitsujin/dxvk/pull/6104)
