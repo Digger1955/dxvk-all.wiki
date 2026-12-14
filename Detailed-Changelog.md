@@ -17,6 +17,8 @@ It consists of:
 
 **Release Notes:**
 
+### **!!! ATTENTION !!!** **GPU Shader Cache created on previous 2.6.x versions is incompatible with this release. Clear Vulkan GPU Shader Cache before using this release, in order to avoid GPU hangs on applications startup. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
+
 Eighth maintenance release of 2.6.x branch.
 
 **IMPORTANT:** Project's [Wiki](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide) has been globally updated. 
@@ -27,9 +29,11 @@ Eighth maintenance release of 2.6.x branch.
  - This release replaces Graphics Pipeline Library (GPL) and State Cache features, with the `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase.
    - *Reasons*:
      - https://github.com/Sporif/dxvk-async/issues/55 - State Cache never functioned properly with Async and did not allow to use GPU Shader Cache.
-     - GPL was blocking the ability to properly implement Async, and since GPL feature has its own [issues on different devices](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ)#q-why-gpl-is-not-used) - it was removed.
+     - GPL was blocking the ability to properly implement Async, and since GPL feature has its own [issues on different devices](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ)#q-why-gpl-is-not-used) - it was removed and there are no plans to re-implement it.
  - Since GPL is no longer implemented in this project, it was renamed to **DXVK-ALL** - **DXVK-Async-LowLatency**.
    - It is **HIGHLY RECOMMENDED** to read [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#dxvkasynccompilethreshold) to find out how to properly configure Async (which is now configurable) for each application.
+
+### **!!! ATTENTION !!!** **GPU Shader Cache created on previous 2.6.x versions is incompatible with this release. Clear Vulkan GPU Shader Cache before using this release, in order to avoid GPU hangs on applications startup. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
 
  - **Significant changes**:
     - `ALL`: Implemented `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase, which replaces upstream DXVK's Graphics Pipeline Library (GPL) and State Cache implementations.
@@ -48,14 +52,9 @@ Eighth maintenance release of 2.6.x branch.
       - Significantly improves performance under severe VRAM pressure.
     - `DXVK`: [Throttle CS chunks and command submissions](https://github.com/doitsujin/dxvk/pull/6016)
       - Improves CPU-bound performance, reduces RAM usage, improves `Alt+Tab` behaviour under stressful conditions.
-    - `ALL`: `MaxNumQueuedCommandBuffers` and `MaxQueuedCsChunks` values were changed to `8` and `64u` respectively.
-      - Improves CPU-bound performance, reduces RAM usage, improves `Alt+Tab` behaviour under stressful conditions.
     - `ALL`:  Impelemented Relative Frame Time FPS Limiter with EWMA-correction algorithm.
       - Replaces Deadline FPS Limiter, which has a problem of maintaing stable frame times on GPUs that dynamically change GPU Clock. Also, new implementation allows to further simpify and optimize FPS limiter logic - so it has lower overhead.
       - **SIGNIFICANTLY** improves frame pacing, image smoothness, precision, robustness, when FPS limiter is used. Works properly under stress conditions, `d3d9/d3d11.maxFrameLatency = 1` and `dxvk.minimizeSwapchainLatency = True`.
-    - `ALL`: Enabled `VK_KHR_maintenance4` on `AMDVLK` driver on Windows and Linux.
-      - It was disabled previously in upstream DXVK due to some reports, that it was negatively affecting performance in some cases. Testing showed no regressions on the test system and small improvements in some cases.
-      - Minor CPU-bound performance improvements.
 
 Next maintenance releases will have less changes, due to more significant incompatibilities between DXVK 2.6.x and next DXVK versions.
 
