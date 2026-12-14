@@ -17,7 +17,7 @@ It consists of:
 
 **Release Notes:**
 
-### **!!! ATTENTION !!!** **GPU Shader Cache created on previous 2.6.x versions is incompatible with this release. Clear Vulkan GPU Shader Cache before using this release, in order to avoid GPU hangs on applications startup. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
+**!!! ATTENTION !!! GPU SHADER CACHE CREATED ON PREVIOUS 2.6.x VERSIONS IS INCOMPATIBLE WITH THIS RELEASE. CLEAR VULKAN GPU SHADER CACHE BEFORE USING THIS RELEASE, IN ORDER TO AVOID GPU HANGS ON APPLICATIONS STARTUP. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
 
 Eighth maintenance release of 2.6.x branch.
 
@@ -33,7 +33,7 @@ Eighth maintenance release of 2.6.x branch.
  - Since GPL is no longer implemented in this project, it was renamed to **DXVK-ALL** - **DXVK-Async-LowLatency**.
    - It is **HIGHLY RECOMMENDED** to read [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#dxvkasynccompilethreshold) to find out how to properly configure Async (which is now configurable) for each application.
 
-### **!!! ATTENTION !!!** **GPU Shader Cache created on previous 2.6.x versions is incompatible with this release. Clear Vulkan GPU Shader Cache before using this release, in order to avoid GPU hangs on applications startup. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
+**!!! ATTENTION !!! GPU SHADER CACHE CREATED ON PREVIOUS 2.6.x VERSIONS IS INCOMPATIBLE WITH THIS RELEASE. CLEAR VULKAN GPU SHADER CACHE BEFORE USING THIS RELEASE, IN ORDER TO AVOID GPU HANGS ON APPLICATIONS STARTUP. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
 
  - **Significant changes**:
     - `ALL`: Implemented `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase, which replaces upstream DXVK's Graphics Pipeline Library (GPL) and State Cache implementations.
