@@ -17,7 +17,12 @@ It consists of:
 
 **Release Notes:**
 
-**!!! ATTENTION !!! GPU SHADER CACHE CREATED ON PREVIOUS 2.6.x VERSIONS IS INCOMPATIBLE WITH THIS RELEASE. CLEAR VULKAN GPU SHADER CACHE BEFORE USING THIS RELEASE, IN ORDER TO AVOID GPU HANGS ON APPLICATIONS STARTUP. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
+**!!! ATTENTION !!!**
+
+ - **GPU SHADER CACHE CREATED ON PREVIOUS 2.6.x VERSIONS IS INCOMPATIBLE WITH THIS RELEASE**.
+ - **CLEAR VULKAN GPU SHADER CACHE BEFORE USING THIS RELEASE, IN ORDER TO AVOID GPU HANGS ON APPLICATIONS STARTUP.**
+ - **DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
+ - **DO NOT TRY TO RUN DXVK-GPLALL WITH NEW DXVK-ALL VULKAN SHADER CACHE.**
 
 Eighth maintenance release of 2.6.x branch.
 
@@ -32,8 +37,6 @@ Eighth maintenance release of 2.6.x branch.
      - GPL was blocking the ability to properly implement Async, and since GPL feature has its own [issues on different devices](https://github.com/Digger1955/dxvk-all/wiki/Frequently-Asked-Questions-(FAQ)#q-why-gpl-is-not-used) - it was removed and there are no plans to re-implement it.
  - Since GPL is no longer implemented in this project, it was renamed to **DXVK-ALL** - **DXVK-Async-LowLatency**.
    - It is **HIGHLY RECOMMENDED** to read [`dxvk.conf` Options Guide](https://github.com/Digger1955/dxvk-all/wiki/dxvk.conf-Options-Guide#dxvkasynccompilethreshold) to find out how to properly configure Async (which is now configurable) for each application.
-
-**!!! ATTENTION !!! GPU SHADER CACHE CREATED ON PREVIOUS 2.6.x VERSIONS IS INCOMPATIBLE WITH THIS RELEASE. CLEAR VULKAN GPU SHADER CACHE BEFORE USING THIS RELEASE, IN ORDER TO AVOID GPU HANGS ON APPLICATIONS STARTUP. DO NOT TRY TO RUN DXVK-ALL WITH OLD DXVK-GPLALL VULKAN SHADER CACHE.**
 
  - **Significant changes**:
     - `ALL`: Implemented `DXVK-Async 1.10.3-like` asynchronous pipeline compilation (Async) for the DXVK 2.6.x codebase, which replaces upstream DXVK's Graphics Pipeline Library (GPL) and State Cache implementations.
